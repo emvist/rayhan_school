@@ -4,7 +4,7 @@
 
 **Version:** 1.0
 **Last updated:** 3 December 2026
-**Current stage:** Step 1 in progress. T1.1 to T1.4 done. The next task is T1.5.
+**Current stage:** Step 1 in progress. T1.1 to T1.5 done. The next task is T1.6.
 **Governing specification:** `../rayhan-school-college-v3/` (old site and `backend/` design, reference only) and `docs/ARCHITECTURE.md`
 
 ---
@@ -113,7 +113,7 @@ This file is the human dashboard. Claude updates it but does not read it in full
 - [x] T1.2 Write the HTML-to-TSX converter with tests, and generate the 34 pages.
 - [x] T1.3 Build `SiteLayout`, the language switch and the active menu.
 - [x] T1.4 Port `site.js` to `lib/site-behaviors.ts`.
-- [ ] T1.5 Check the prerender output.
+- [x] T1.5 Check the prerender output.
 - [ ] T1.6 Run the visual diff and fix it until every page passes.
 - [ ] T1.7 Add `.htaccess` redirects for the old URLs. (Deferred to launch. Step 1 is done without it.)
 
@@ -152,9 +152,9 @@ These are planned when Step 3 is done. They follow sections 7 to 10.
 
 # 13. CURRENT TASK AND NEXT TASK
 
-**Last completed:** T1.4, `site.js` ported to `lib/site-behaviors.ts` (menu, slider, gallery filter, lightbox, forms, teacher table, reveal on scroll, year), run from `SiteLayout` on each route with cleanup.
+**Last completed:** T1.5, prerender output checked: `npm run build` exits 0, 34 `index.html` files in `build/client`, Bangla text and per-page title and meta present in the static HTML.
 
-**Next task:** T1.5, check the prerender output.
+**Next task:** T1.6, run the visual diff and fix it until every page passes.
 
 **Open issue:** React Router 8 warns that it requires Node above 22.22.0 (installed: 22.18.0). The build passes. Upgrade Node soon.
 

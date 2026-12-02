@@ -79,3 +79,10 @@ Entry format:
 - Added `prettier` (dev, root). The root `convert` script now runs `prettier --write` on `web/src/pages/site` and `web/src/components/site` after `tools/convert-site.mjs`, so the pages stay readable after every conversion.
 - Formatted all 34 pages, `pages.ts`, `routes.ts` and the 6 layout parts. A second `npm run convert` changes nothing.
 - Checked: the prerendered HTML of all 34 pages is the same as before. The only difference was React's empty `<!-- -->` text marker, which is not visible, once whitespace is collapsed the way the browser does. Tests pass 29/29 and `tsc` is clean.
+
+## T1.5: Prerender check (2026-12-03)
+
+- `npm run build` exits 0. No code changes were needed.
+- 34 `index.html` files are in `build/client` (17 bn + 17 en), plus `__spa-fallback.html`.
+- `build/client/about/index.html` contains "রায়হান", so page text is in the static HTML.
+- Spot check: each page has its own `<title>` and `<meta name="description">`, and exactly one `id="main"`.
