@@ -7,6 +7,7 @@ import HeaderEn from "../components/site/HeaderEn";
 import TopbarBn from "../components/site/TopbarBn";
 import TopbarEn from "../components/site/TopbarEn";
 import { langFromPath, otherLangPath, pageFromPath } from "../lib/paths";
+import { initSiteBehaviors } from "../lib/site-behaviors";
 
 export default function SiteLayout() {
   const { pathname, hash } = useLocation();
@@ -19,6 +20,9 @@ export default function SiteLayout() {
     setClientHash(hash);
     if (hash) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
   }, [pathname, hash]);
+
+  // Menu, slider, gallery, lightbox, forms, table search, reveal, year: re-run on each page.
+  useEffect(() => initSiteBehaviors(document.body, en ? "en" : "bn"), [pathname, en]);
 
   const switchHref = otherLangPath(pathname, clientHash);
 

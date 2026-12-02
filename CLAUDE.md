@@ -1,6 +1,6 @@
 # Rayhan School & College rebuild
 
-**Next task:** T1.4, port `site.js` to `lib/site-behaviors.ts`. Plan: `docs/plans/phase-1-website-port.md`, `### Task 4`.
+**Next task:** T1.5, check the prerender output. Plan: `docs/plans/phase-1-website-port.md`, `### Task 5`.
 
 ## Start of a session
 - Read only the next task's section of its plan, plus that plan's `## Global Constraints` section. Find both with grep, then read with offset/limit.

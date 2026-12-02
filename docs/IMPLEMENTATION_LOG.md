@@ -61,3 +61,11 @@ Entry format:
 - Bug (also on the old site): `/about#intro` and menu links to sections scrolled the heading under the sticky header (`style.css:62`, 84px tall), because nothing reserved space for it.
 - Added `web/public/site-fixes.css` (`[id] { scroll-margin-top: 100px; }`), linked after `style.css` in `root.tsx`. `style.css` stays unchanged. The file sits outside `assets/` so `copy-assets.mjs` does not delete it.
 - Verification in Chrome: header bottom 84px; `#intro` on load and `#vision` after a menu click both stop at 100px.
+
+## T1.4: Port site.js to lib/site-behaviors.ts (2026-12-03)
+- `web/src/lib/site-behaviors.ts`: `initSiteBehaviors(root, lang)` ports the old `site.js` with the same selectors and classes: mobile menu, hero slider, gallery filters, lightbox, demo forms, teacher table search and filter, reveal on scroll, year. It returns a cleanup that removes listeners, the slider timer and the observer.
+- `SiteLayout` runs it in a `useEffect` keyed on the pathname, so each route change starts fresh without stacking listeners.
+- Dropped on purpose: localStorage for form data, the notice feed from the portal demo, and "remember language". Forms only show the thank-you text until the API exists (Phase 3).
+- `web/src/lib/digits.ts`: `toBnDigits`. Added `jsdom` (dev) for DOM tests.
+- Tests: `site-behaviors.test.ts` (7 tests). The full suite passes 29/29. `tsc` and `npm run build` are clean.
+- Checked in Chrome: menu toggle, mobile dropdowns, slider dots and caption, reveal (the hidden "Facilities at a glance" items now show), Bangla year, gallery filter, lightbox (open, next, arrow keys, Escape), teacher filter and search, and the admission form thank-you text. The only console error is hydration noise from browser extensions.
