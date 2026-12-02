@@ -30,3 +30,15 @@ Entry format:
 - Added `tools/copy-assets.mjs` and a root `package.json` with no dependencies (the dev tools are added when their task needs them).
 - Verification: `node tools/copy-assets.mjs` → 91 files, style.css PASS. `git diff --no-index` on style.css → exit 0. `npm run build` → exit 0, `build/client/index.html` prerendered with `lang="bn"`, `lang-bn`, the CSS link and the Bangla text. `npm run typecheck` → exit 0.
 - Open: React Router 8 warns that it needs Node above 22.22.0 (installed: 22.18.0).
+
+## 2026-12-03: T1.2 HTML-to-TSX converter and generated pages
+
+**Status:** done.
+
+- Added `tools/html2jsx.mjs` (`htmlToJsx`, `rewriteUrl`) with 17 Vitest tests in `tools/html2jsx.test.mjs`: the 6 plan cases plus links between bn/en/portal, external links, comments, bare attributes, whitespace, tables, CSS variables, numeric props and `>`.
+- Whitespace: HTML whitespace between tags becomes `{" "}`, so inline spacing matches the old site. Table rows and selects get none (React rejects it there).
+- Added `tools/convert-site.mjs`. It generates the 34 page files, `pages.ts` (`PAGES`, `META`, `pagePath`, `pageMeta` with og and hreflang tags), `Topbar/Header/Footer` Bn/En (with `is-active` removed) and `routes.ts`.
+- Added a stub `web/src/layouts/SiteLayout.tsx` (topbar, header, main, footer by language) so the build works. Task 3 replaces it.
+- The empty `<div data-notice-feed>` stays in the markup; it renders nothing.
+- Root `package.json`: added `node-html-parser` and `vitest`, and the scripts `convert` and `test`.
+- Verification: `npm test` → 17 passed. `node tools/convert-site.mjs` → `34 pages, 6 layout parts`, no warnings. `npx tsc --noEmit` → 0 errors. `npm run build` → exit 0, 34 `index.html` files. No relative or `.html` links left in the generated TSX. `/about` and `/en/teachers` have the right `lang`, title, header, footer and main.
