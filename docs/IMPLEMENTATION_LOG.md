@@ -86,3 +86,12 @@ Entry format:
 - 34 `index.html` files are in `build/client` (17 bn + 17 en), plus `__spa-fallback.html`.
 - `build/client/about/index.html` contains "রায়হান", so page text is in the static HTML.
 - Spot check: each page has its own `<title>` and `<meta name="description">`, and exactly one `id="main"`.
+
+## T1.6: Visual diff (2026-12-03)
+
+- Added `tools/visual-diff.mjs`. It compares the old site (`npx serve ../rayhan-school-college-v3 -l 5500`) with `web/build/client` (`npx serve web/build/client -l 5501`) at 1280 and 375. It freezes the clock before load, forces `.reveal` to `in`, waits for fonts and images, and runs pixelmatch (threshold 0.1, limit 1%). Failing diffs go to `tools/out/`.
+- Added root dev dependencies `playwright`, `pixelmatch`, `pngjs` and `serve`, plus Chromium via `npx playwright install chromium`.
+- First run: 68 of 68 PASS, but every 375 row was 0.13% to 0.96%. The cause was the fixed mobile quick bar (`nav.mobile-bar`: Home, Notice, Call, Admission), which the converter never extracted.
+- Fix: `tools/convert-site.mjs` now also extracts `nav.mobile-bar` into `MobileBarBn.tsx` and `MobileBarEn.tsx` (the bar is identical on all 17 pages of each language). `SiteLayout` renders it after the footer. The regenerated pages were unchanged.
+- Final run: 68 of 68 PASS, every row 0.00%. `tsc` and `npm run build` are clean.
+- Step 1 is done. T1.7 (redirects) stays deferred to launch.

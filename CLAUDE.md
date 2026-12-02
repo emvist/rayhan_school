@@ -1,6 +1,6 @@
 # Rayhan School & College rebuild
 
-**Next task:** T1.6, run the visual diff and fix it until every page passes. Plan: `docs/plans/phase-1-website-port.md`, `### Task 6`.
+**Next task:** T2.1, scaffold `api/` (Laravel 13, Sanctum, Pest) on local MySQL. No plan yet: write `docs/plans/phase-2-api-foundation.md` first, then verify MySQL.
 
 ## Start of a session
 - Read only the next task's section of its plan, plus that plan's `## Global Constraints` section. Find both with grep, then read with offset/limit.

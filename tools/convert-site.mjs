@@ -66,7 +66,7 @@ ${body}
     pageCount++;
 
     if (page !== "index") continue;
-    const parts = { Topbar: "div.topbar", Header: "header.site-header", Footer: "footer.site-footer" };
+    const parts = { Topbar: "div.topbar", Header: "header.site-header", Footer: "footer.site-footer", MobileBar: "nav.mobile-bar" };
     for (const [name, selector] of Object.entries(parts)) {
       const el = one(root, selector, rel);
       for (const active of el.querySelectorAll(".is-active")) {

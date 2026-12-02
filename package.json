@@ -10,7 +10,11 @@
   "devDependencies": {
     "jsdom": "^29.1.1",
     "node-html-parser": "^9.0.7",
+    "pixelmatch": "^8.0.0",
+    "playwright": "^1.65.2",
+    "pngjs": "^7.0.0",
     "prettier": "^3.10.1",
+    "serve": "^14.2.8",
     "vitest": "^5.1.2"
   }
 }

@@ -4,7 +4,7 @@
 
 **Version:** 1.0
 **Last updated:** 3 December 2026
-**Current stage:** Step 1 in progress. T1.1 to T1.5 done. The next task is T1.6.
+**Current stage:** Step 1 done (T1.7 deferred to launch). The next task is T2.1, after the Step 2 plan is written.
 **Governing specification:** `../rayhan-school-college-v3/` (old site and `backend/` design, reference only) and `docs/ARCHITECTURE.md`
 
 ---
@@ -52,7 +52,7 @@ Status: Not started. Detailed plan: `docs/plans/phase-1-website-port.md`.
 - [ ] Language switch keeps the page and the section.
 - [ ] Menu, slider, gallery, lightbox, table search and reveal work as before.
 - [ ] Pages prerendered to static HTML with their own title and meta.
-- [ ] Visual diff under 1% on every page at 1280 and 375.
+- [x] Visual diff under 1% on every page at 1280 and 375.
 - [ ] Old `.html` URLs redirect. (Deferred to launch.)
 
 # 5. PHASE 2: API FOUNDATION
@@ -114,7 +114,7 @@ This file is the human dashboard. Claude updates it but does not read it in full
 - [x] T1.3 Build `SiteLayout`, the language switch and the active menu.
 - [x] T1.4 Port `site.js` to `lib/site-behaviors.ts`.
 - [x] T1.5 Check the prerender output.
-- [ ] T1.6 Run the visual diff and fix it until every page passes.
+- [x] T1.6 Run the visual diff and fix it until every page passes.
 - [ ] T1.7 Add `.htaccess` redirects for the old URLs. (Deferred to launch. Step 1 is done without it.)
 
 ## Step 2: API foundation (Phase 2)
@@ -152,9 +152,9 @@ These are planned when Step 3 is done. They follow sections 7 to 10.
 
 # 13. CURRENT TASK AND NEXT TASK
 
-**Last completed:** T1.5, prerender output checked: `npm run build` exits 0, 34 `index.html` files in `build/client`, Bangla text and per-page title and meta present in the static HTML.
+**Last completed:** T1.6, visual diff (`tools/visual-diff.mjs`): 68 of 68 rows PASS at 0.00% (34 pages at 1280 and 375). Fixed: the mobile quick bar (`nav.mobile-bar`) was missing, now `MobileBarBn/En` in `SiteLayout`.
 
-**Next task:** T1.6, run the visual diff and fix it until every page passes.
+**Next task:** T2.1, scaffold `api/` (Laravel 13, Sanctum, Pest) on local MySQL. First write the Step 2 plan in `docs/plans/` and verify MySQL.
 
 **Open issue:** React Router 8 warns that it requires Node above 22.22.0 (installed: 22.18.0). The build passes. Upgrade Node soon.
 

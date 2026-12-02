@@ -4,6 +4,8 @@ import FooterBn from "../components/site/FooterBn";
 import FooterEn from "../components/site/FooterEn";
 import HeaderBn from "../components/site/HeaderBn";
 import HeaderEn from "../components/site/HeaderEn";
+import MobileBarBn from "../components/site/MobileBarBn";
+import MobileBarEn from "../components/site/MobileBarEn";
 import TopbarBn from "../components/site/TopbarBn";
 import TopbarEn from "../components/site/TopbarEn";
 import { langFromPath, otherLangPath, pageFromPath } from "../lib/paths";
@@ -35,6 +37,7 @@ export default function SiteLayout() {
         <Outlet />
       </main>
       {en ? <FooterEn /> : <FooterBn />}
+      {en ? <MobileBarEn /> : <MobileBarBn />}
       <div className="lightbox" role="dialog" aria-modal="true"><button className="lb-close" aria-label="Close">✕</button><button className="lb-prev" aria-label="Previous">‹</button><img alt="" /><button className="lb-next" aria-label="Next">›</button><p></p></div>
     </>
   );
