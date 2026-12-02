@@ -4,7 +4,7 @@
 
 **Version:** 1.0
 **Last updated:** 3 December 2026
-**Current stage:** Step 1 in progress. T1.1 and T1.2 done. The next task is T1.3.
+**Current stage:** Step 1 in progress. T1.1 to T1.3 done. The next task is T1.4.
 **Governing specification:** `../rayhan-school-college-v3/` (old site and `backend/` design, reference only) and `docs/ARCHITECTURE.md`
 
 ---
@@ -111,7 +111,7 @@ This file is the human dashboard. Claude updates it but does not read it in full
 
 - [x] T1.1 Scaffold `web/` (Vite + React Router v7 + TS) and copy the assets. (React Router 8 used: the current template.)
 - [x] T1.2 Write the HTML-to-TSX converter with tests, and generate the 34 pages.
-- [ ] T1.3 Build `SiteLayout`, the language switch and the active menu.
+- [x] T1.3 Build `SiteLayout`, the language switch and the active menu.
 - [ ] T1.4 Port `site.js` to `lib/site-behaviors.ts`.
 - [ ] T1.5 Check the prerender output.
 - [ ] T1.6 Run the visual diff and fix it until every page passes.
@@ -152,9 +152,9 @@ These are planned when Step 3 is done. They follow sections 7 to 10.
 
 # 13. CURRENT TASK AND NEXT TASK
 
-**Last completed:** T1.2, HTML-to-TSX converter (17 tests) and the 34 generated pages, 6 layout parts and routes. All 34 pages prerender.
+**Last completed:** T1.3, `SiteLayout` with skip link, lightbox, active menu (same as the old site on all 34 pages) and a language switch that keeps the page and the section.
 
-**Next task:** T1.3, build `SiteLayout`, the language switch and the active menu. `SiteLayout.tsx` is a stub until then.
+**Next task:** T1.4, port `site.js` to `lib/site-behaviors.ts`.
 
 **Open issue:** React Router 8 warns that it requires Node above 22.22.0 (installed: 22.18.0). The build passes. Upgrade Node soon.
 

@@ -9,10 +9,11 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
+import { langFromPath } from "./lib/paths";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
-  const lang = pathname.startsWith("/en") ? "en" : "bn";
+  const lang = langFromPath(pathname);
 
   return (
     <html lang={lang}>

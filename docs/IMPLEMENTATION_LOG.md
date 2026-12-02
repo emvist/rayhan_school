@@ -42,3 +42,14 @@ Entry format:
 - The empty `<div data-notice-feed>` stays in the markup; it renders nothing.
 - Root `package.json`: added `node-html-parser` and `vitest`, and the scripts `convert` and `test`.
 - Verification: `npm test` → 17 passed. `node tools/convert-site.mjs` → `34 pages, 6 layout parts`, no warnings. `npx tsc --noEmit` → 0 errors. `npm run build` → exit 0, 34 `index.html` files. No relative or `.html` links left in the generated TSX. `/about` and `/en/teachers` have the right `lang`, title, header, footer and main.
+
+## 2026-12-03: T1.3 SiteLayout, language switch, active menu
+
+**Status:** done.
+
+- `web/src/lib/paths.ts`: `otherLangPath` (drops a trailing slash, since prerender renders `/about/`), `pageFromPath`, `langFromPath`. `root.tsx` uses `langFromPath`.
+- `web/src/lib/menu.ts`: `menuClass(page, item)`. Some pages mark two top-level items active, as on the old site (messages: Home + About; teachers: Administration + Academics).
+- Header/Topbar Bn/En take `{ active, switchHref }` (Topbar: `switchHref` only). Wired with a one-off script that asserted every target. `convert-site.mjs` no longer overwrites existing layout parts.
+- `SiteLayout.tsx`: skip link, topbar, header, `<main id="main">`, footer, lightbox. The hash is added to the switch link after hydration (it is unknown at prerender), and the layout scrolls to it.
+- Tests run from the root: `npm test` (`vitest run`) covers `tools/` and `web/src/lib/`.
+- Verification: `npm test` → 22 passed. `tsc` → 0 errors. `npm run build` → exit 0. A script comparing the build with the old site → 34/34 pages OK (active items, both switch links, skip link, one lightbox). In Chrome (dev server): `/about#vision` scrolls to the section and its switch link is `/en/about#vision`; clicking it opens `/en/about#vision` in English at the section; `/en/teachers` marks Administration + Academics. The only hydration warning came from browser extensions (`bis_skin_checked`, Grammarly); the server HTML matched the client.

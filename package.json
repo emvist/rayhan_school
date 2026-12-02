@@ -5,7 +5,7 @@
   "scripts": {
     "copy-assets": "node tools/copy-assets.mjs",
     "convert": "node tools/convert-site.mjs",
-    "test": "vitest run tools"
+    "test": "vitest run"
   },
   "devDependencies": {
     "node-html-parser": "^9.0.7",

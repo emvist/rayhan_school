@@ -1,6 +1,6 @@
 # Rayhan School & College rebuild
 
-**Next task:** T1.3, `SiteLayout`, language switch and active menu. Plan: `docs/plans/phase-1-website-port.md`, `### Task 3`.
+**Next task:** T1.4, port `site.js` to `lib/site-behaviors.ts`. Plan: `docs/plans/phase-1-website-port.md`, `### Task 4`.
 
 ## Start of a session
 - Read only the next task's section of its plan, plus that plan's `## Global Constraints` section. Find both with grep, then read with offset/limit.

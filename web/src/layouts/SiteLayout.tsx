@@ -1,5 +1,4 @@
-// Minimal stub so the site builds after T1.2. Task 3 replaces it with the real layout
-// (skip link, active menu, language switch, lightbox, hash scrolling).
+import { useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router";
 import FooterBn from "../components/site/FooterBn";
 import FooterEn from "../components/site/FooterEn";
@@ -7,17 +6,32 @@ import HeaderBn from "../components/site/HeaderBn";
 import HeaderEn from "../components/site/HeaderEn";
 import TopbarBn from "../components/site/TopbarBn";
 import TopbarEn from "../components/site/TopbarEn";
+import { langFromPath, otherLangPath, pageFromPath } from "../lib/paths";
 
 export default function SiteLayout() {
-  const en = useLocation().pathname.startsWith("/en");
+  const { pathname, hash } = useLocation();
+  const en = langFromPath(pathname) === "en";
+  const active = pageFromPath(pathname);
+
+  // The hash is unknown when pages are prerendered, so add it only after hydration.
+  const [clientHash, setClientHash] = useState("");
+  useEffect(() => {
+    setClientHash(hash);
+    if (hash) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+  }, [pathname, hash]);
+
+  const switchHref = otherLangPath(pathname, clientHash);
+
   return (
     <>
-      {en ? <TopbarEn /> : <TopbarBn />}
-      {en ? <HeaderEn /> : <HeaderBn />}
+      <a className="sr-only" href="#main">{en ? "Skip to content" : "মূল বিষয়বস্তুতে যান"}</a>
+      {en ? <TopbarEn switchHref={switchHref} /> : <TopbarBn switchHref={switchHref} />}
+      {en ? <HeaderEn active={active} switchHref={switchHref} /> : <HeaderBn active={active} switchHref={switchHref} />}
       <main id="main">
         <Outlet />
       </main>
       {en ? <FooterEn /> : <FooterBn />}
+      <div className="lightbox" role="dialog" aria-modal="true"><button className="lb-close" aria-label="Close">✕</button><button className="lb-prev" aria-label="Previous">‹</button><img alt="" /><button className="lb-next" aria-label="Next">›</button><p></p></div>
     </>
   );
 }
