@@ -1,0 +1,8 @@
+{
+  "name": "rayhan",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "copy-assets": "node tools/copy-assets.mjs"
+  }
+}

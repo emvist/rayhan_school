@@ -1,6 +1,6 @@
 # Rayhan School & College rebuild
 
-**Next task:** T1.1, scaffold `web/` and copy the assets. Plan: `docs/plans/phase-1-website-port.md`, `### Task 1`.
+**Next task:** T1.2, HTML-to-TSX converter and the 34 generated pages. Plan: `docs/plans/phase-1-website-port.md`, `### Task 2`.
 
 ## Start of a session
 - Read only the next task's section of its plan, plus that plan's `## Global Constraints` section. Find both with grep, then read with offset/limit.
