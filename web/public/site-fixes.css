@@ -2,3 +2,14 @@
 
 /* Section links (/about#intro) stop below the sticky header (84px desktop, 72px mobile), not under it. */
 [id] { scroll-margin-top: 100px; }
+
+/* Top menu words are links to their page. On mobile a separate caret button opens the submenu. */
+.main-nav .drop-toggle { display: none; }
+@media (max-width: 1020px) {
+  .main-nav .has-drop { display: flex; flex-wrap: wrap; align-items: center; }
+  .main-nav .has-drop > a { flex: 1; width: auto; }
+  .main-nav .has-drop > a .caret { display: none; }
+  .main-nav .has-drop > .drop-toggle { display: flex; width: auto; padding: 14px 12px; }
+  .main-nav .has-drop > .drop-toggle .caret { display: block; }
+  .main-nav .has-drop > .dropdown { flex-basis: 100%; }
+}

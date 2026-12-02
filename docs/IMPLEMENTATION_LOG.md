@@ -69,3 +69,8 @@ Entry format:
 - `web/src/lib/digits.ts`: `toBnDigits`. Added `jsdom` (dev) for DOM tests.
 - Tests: `site-behaviors.test.ts` (7 tests). The full suite passes 29/29. `tsc` and `npm run build` are clean.
 - Checked in Chrome: menu toggle, mobile dropdowns, slider dots and caption, reveal (the hidden "Facilities at a glance" items now show), Bangla year, gallery filter, lightbox (open, next, arrow keys, Escape), teacher filter and search, and the admission form thank-you text. The only console error is hydration noise from browser extensions.
+
+## Fix: top menu words are links (2026-12-03)
+- At the user's request, the seven dropdown words (Home, About, Administration, Academics, Admission, Co-curricular, Notice) in `HeaderBn.tsx` and `HeaderEn.tsx` are now links to their page (the first dropdown item). This differs from the old site, where they were buttons.
+- Mobile: a separate caret button (`.drop-toggle`) opens the submenu, so `site-behaviors.ts` needs no change. Styles are in `web/public/site-fixes.css`; `style.css` is unchanged.
+- Checked in Chrome: clicking "About" opens `/en/about` with About active. The caret button is hidden on desktop. In a 375px frame, the caret opens the dropdown and `aria-expanded` becomes true. `tsc` is clean and 29/29 tests pass.
