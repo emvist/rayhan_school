@@ -6,10 +6,629 @@ export const meta = () => pageMeta("bn", "gallery");
 export default function Page() {
   return (
     <>
-<section className="page-hero"><img src="/assets/images/photos/boishakh-kids.jpg" alt="" aria-hidden="true" />{" "}
-<div className="wrap"><div className="crumb"><a href="/">হোম</a><span>/</span>গ্যালারি</div><h1>গ্যালারি</h1><p>প্রতিষ্ঠানের বিভিন্ন আনুষ্ঠানিকতার স্থির চিত্র ও ভিডিও</p></div></section>{" "}
-<section className="section" id="photos"><div className="wrap"><div className="section-head"><div><span className="kicker">স্থির চিত্র</span><h2>ছবির গ্যালারি</h2></div></div><div className="filters" role="toolbar"><button type="button" data-filter="all" className="is-active">সব ছবি</button><button type="button" data-filter="events">অনুষ্ঠান ও দিবস</button><button type="button" data-filter="science">বিজ্ঞান মেলা</button><button type="button" data-filter="culture">সাংস্কৃতিক</button><button type="button" data-filter="classroom">শ্রেণিকক্ষ</button><button type="button" data-filter="preprimary">প্রাক-প্রাথমিক</button><button type="button" data-filter="archive">আর্কাইভ</button></div><div className="masonry" data-lightbox=""><figure data-cat="events"><img src="/assets/images/photos/festive-group.jpg" alt="উৎসবের দিনে শিক্ষক-শিক্ষার্থী" loading="lazy" /><figcaption>উৎসবের দিনে শিক্ষক-শিক্ষার্থী</figcaption></figure><figure data-cat="science"><img src="/assets/images/photos/fest-innovation-kids.jpg" alt="জ্ঞান ও উদ্ভাবন উৎসব ২০২৬" loading="lazy" /><figcaption>জ্ঞান ও উদ্ভাবন উৎসব ২০২৬</figcaption></figure><figure data-cat="science"><img src="/assets/images/photos/science-fair-visit.jpg" alt="প্রকল্প পরিদর্শন" loading="lazy" /><figcaption>প্রকল্প পরিদর্শন</figcaption></figure><figure data-cat="culture"><img src="/assets/images/photos/dance-kids-1.jpg" alt="সাংস্কৃতিক সপ্তাহে নৃত্য" loading="lazy" /><figcaption>সাংস্কৃতিক সপ্তাহে নৃত্য</figcaption></figure><figure data-cat="classroom"><img src="/assets/images/photos/exam-primary-class.jpg" alt="শ্রেণিকক্ষে পরীক্ষা" loading="lazy" /><figcaption>শ্রেণিকক্ষে পরীক্ষা</figcaption></figure><figure data-cat="events preprimary"><img src="/assets/images/photos/boishakh-kids.jpg" alt="বাংলা নববর্ষ" loading="lazy" /><figcaption>বাংলা নববর্ষ</figcaption></figure><figure data-cat="classroom"><img src="/assets/images/photos/library-reading.jpg" alt="লাইব্রেরি" loading="lazy" /><figcaption>লাইব্রেরি</figcaption></figure><figure data-cat="preprimary"><img src="/assets/images/photos/preprimary-craft-happy.jpg" alt="হাতের কাজে আনন্দ" loading="lazy" /><figcaption>হাতের কাজে আনন্দ</figcaption></figure><figure data-cat="science"><img src="/assets/images/photos/science-human-heart.jpg" alt="মানব হৃদপিণ্ড পোস্টার" loading="lazy" /><figcaption>মানব হৃদপিণ্ড পোস্টার</figcaption></figure><figure data-cat="events"><img src="/assets/images/photos/scouts-scarf.jpg" alt="স্কাউটিং" loading="lazy" /><figcaption>স্কাউটিং</figcaption></figure><figure data-cat="events"><img src="/assets/images/photos/teachers-staff-group.jpg" alt="শিক্ষক ও কর্মকর্তাবৃন্দ" loading="lazy" /><figcaption>শিক্ষক ও কর্মকর্তাবৃন্দ</figcaption></figure><figure data-cat="culture"><img src="/assets/images/photos/prize-cultural-wide.jpg" alt="বিজয়ীদের সনদ প্রদান" loading="lazy" /><figcaption>বিজয়ীদের সনদ প্রদান</figcaption></figure><figure data-cat="classroom"><img src="/assets/images/photos/college-classroom.jpg" alt="কলেজের শ্রেণিকক্ষ" loading="lazy" /><figcaption>কলেজের শ্রেণিকক্ষ</figcaption></figure><figure data-cat="preprimary events"><img src="/assets/images/photos/preprimary-dino-party.jpg" alt="ডিনো পার্টি" loading="lazy" /><figcaption>ডিনো পার্টি</figcaption></figure><figure data-cat="science"><img src="/assets/images/photos/science-judging.jpg" alt="প্রকল্প মূল্যায়ন" loading="lazy" /><figcaption>প্রকল্প মূল্যায়ন</figcaption></figure><figure data-cat="culture"><img src="/assets/images/photos/recitation-girl.jpg" alt="আবৃত্তি" loading="lazy" /><figcaption>আবৃত্তি</figcaption></figure><figure data-cat="classroom science"><img src="/assets/images/photos/lab-chemistry.jpg" alt="রসায়ন ব্যবহারিক" loading="lazy" /><figcaption>রসায়ন ব্যবহারিক</figcaption></figure><figure data-cat="events"><img src="/assets/images/photos/art-class-shaheed-minar.jpg" alt="মাতৃভাষা দিবসের চিত্রাঙ্কন" loading="lazy" /><figcaption>মাতৃভাষা দিবসের চিত্রাঙ্কন</figcaption></figure><figure data-cat="preprimary"><img src="/assets/images/photos/kg-girls-uniform.jpg" alt="কেজির শিক্ষার্থীরা" loading="lazy" /><figcaption>কেজির শিক্ষার্থীরা</figcaption></figure><figure data-cat="science"><img src="/assets/images/photos/science-projects-1.jpg" alt="বিজ্ঞান প্রকল্প" loading="lazy" /><figcaption>বিজ্ঞান প্রকল্প</figcaption></figure><figure data-cat="culture"><img src="/assets/images/photos/dance-teachers-1.jpg" alt="শিক্ষকদের পরিবেশনা" loading="lazy" /><figcaption>শিক্ষকদের পরিবেশনা</figcaption></figure><figure data-cat="preprimary"><img src="/assets/images/photos/playgroup-lotus.jpg" alt="প্লে গ্রুপের সহশিক্ষা" loading="lazy" /><figcaption>প্লে গ্রুপের সহশিক্ষা</figcaption></figure><figure data-cat="events"><img src="/assets/images/photos/auditorium-assembly.jpg" alt="অডিটোরিয়ামে সমাবেশ" loading="lazy" /><figcaption>অডিটোরিয়ামে সমাবেশ</figcaption></figure><figure data-cat="classroom"><img src="/assets/images/photos/art-girl-drawing.jpg" alt="চিত্রাঙ্কন" loading="lazy" /><figcaption>চিত্রাঙ্কন</figcaption></figure><figure data-cat="culture"><img src="/assets/images/photos/winners-group.jpg" alt="প্রতিযোগিতার বিজয়ীরা" loading="lazy" /><figcaption>প্রতিযোগিতার বিজয়ীরা</figcaption></figure><figure data-cat="science"><img src="/assets/images/photos/science-ai-human.jpg" alt="AI বনাম মানুষ" loading="lazy" /><figcaption>AI বনাম মানুষ</figcaption></figure><figure data-cat="preprimary classroom"><img src="/assets/images/photos/playgroup-craft-teacher.jpg" alt="শিক্ষিকার সঙ্গে হাতের কাজ" loading="lazy" /><figcaption>শিক্ষিকার সঙ্গে হাতের কাজ</figcaption></figure><figure data-cat="events"><img src="/assets/images/photos/scouts-assembly.jpg" alt="স্কাউট সমাবেশ" loading="lazy" /><figcaption>স্কাউট সমাবেশ</figcaption></figure><figure data-cat="events"><img src="/assets/images/photos/book-fair.jpg" alt="বই মেলা" loading="lazy" /><figcaption>বই মেলা</figcaption></figure><figure data-cat="culture"><img src="/assets/images/photos/dance-kids-2.jpg" alt="নৃত্য পরিবেশনা" loading="lazy" /><figcaption>নৃত্য পরিবেশনা</figcaption></figure><figure data-cat="classroom science"><img src="/assets/images/photos/class-cell-poster.jpg" alt="দলগত কাজ" loading="lazy" /><figcaption>দলগত কাজ</figcaption></figure><figure data-cat="events"><img src="/assets/images/photos/teachers-pitha.jpg" alt="পিঠা উৎসব" loading="lazy" /><figcaption>পিঠা উৎসব</figcaption></figure><figure data-cat="preprimary"><img src="/assets/images/photos/preprimary-round-table.jpg" alt="গোল টেবিলে খুদেরা" loading="lazy" /><figcaption>গোল টেবিলে খুদেরা</figcaption></figure><figure data-cat="culture"><img src="/assets/images/photos/prize-boys-1.jpg" alt="বিজয়ী শিক্ষার্থী" loading="lazy" /><figcaption>বিজয়ী শিক্ষার্থী</figcaption></figure><figure data-cat="science"><img src="/assets/images/photos/student-moon-phases.jpg" alt="চাঁদের দশা" loading="lazy" /><figcaption>চাঁদের দশা</figcaption></figure><figure data-cat="classroom"><img src="/assets/images/photos/art-boy-flag.jpg" alt="পতাকার ছবি" loading="lazy" /><figcaption>পতাকার ছবি</figcaption></figure><figure data-cat="culture"><img src="/assets/images/photos/stage-teachers.jpg" alt="মঞ্চে শিক্ষকবৃন্দ" loading="lazy" /><figcaption>মঞ্চে শিক্ষকবৃন্দ</figcaption></figure><figure data-cat="preprimary"><img src="/assets/images/photos/kg-coloring.jpg" alt="রং করা" loading="lazy" /><figcaption>রং করা</figcaption></figure><figure data-cat="science"><img src="/assets/images/photos/science-projects-2.jpg" alt="পরিবেশবান্ধব প্রকল্প" loading="lazy" /><figcaption>পরিবেশবান্ধব প্রকল্প</figcaption></figure><figure data-cat="culture"><img src="/assets/images/photos/singing-boys.jpg" alt="সংগীত পরিবেশনা" loading="lazy" /><figcaption>সংগীত পরিবেশনা</figcaption></figure><figure data-cat="classroom"><img src="/assets/images/photos/teacher-checks-poster.jpg" alt="পোস্টার যাচাই" loading="lazy" /><figcaption>পোস্টার যাচাই</figcaption></figure><figure data-cat="events"><img src="/assets/images/photos/auditorium-podium.jpg" alt="৭ই নভেম্বর" loading="lazy" /><figcaption>৭ই নভেম্বর</figcaption></figure><figure data-cat="science"><img src="/assets/images/photos/innovation-banner.jpg" alt="উৎসবের ব্যানার" loading="lazy" /><figcaption>উৎসবের ব্যানার</figcaption></figure><figure data-cat="culture"><img src="/assets/images/photos/prize-boys-3.jpg" alt="পুরস্কার বিতরণ" loading="lazy" /><figcaption>পুরস্কার বিতরণ</figcaption></figure><figure data-cat="science"><img src="/assets/images/photos/science-tech-poster.jpg" alt="বিজ্ঞান ও প্রযুক্তি" loading="lazy" /><figcaption>বিজ্ঞান ও প্রযুক্তি</figcaption></figure><figure data-cat="culture"><img src="/assets/images/photos/dance-kids-3.jpg" alt="খুদে শিল্পীরা" loading="lazy" /><figcaption>খুদে শিল্পীরা</figcaption></figure><figure data-cat="culture"><img src="/assets/images/photos/teachers-female-group.jpg" alt="শিক্ষিকাবৃন্দ" loading="lazy" /><figcaption>শিক্ষিকাবৃন্দ</figcaption></figure><figure data-cat="science"><img src="/assets/images/photos/student-universe.jpg" alt="মহাবিশ্ব পোস্টার" loading="lazy" /><figcaption>মহাবিশ্ব পোস্টার</figcaption></figure><figure data-cat="culture"><img src="/assets/images/photos/prize-kids-3.jpg" alt="খুদে বিজয়ীরা" loading="lazy" /><figcaption>খুদে বিজয়ীরা</figcaption></figure><figure data-cat="culture"><img src="/assets/images/photos/teacher-award.jpg" alt="শিক্ষক সম্মাননা" loading="lazy" /><figcaption>শিক্ষক সম্মাননা</figcaption></figure><figure data-cat="culture"><img src="/assets/images/photos/prize-cultural-1.jpg" alt="বই পুরস্কার" loading="lazy" /><figcaption>বই পুরস্কার</figcaption></figure><figure data-cat="culture"><img src="/assets/images/photos/prize-cultural-2.jpg" alt="সনদ হাতে বিজয়ীরা" loading="lazy" /><figcaption>সনদ হাতে বিজয়ীরা</figcaption></figure><figure data-cat="archive"><img src="/assets/images/school-01.jpg" alt="আর্কাইভ" loading="lazy" /><figcaption>আর্কাইভ</figcaption></figure><figure data-cat="archive"><img src="/assets/images/school-02.jpg" alt="আর্কাইভ" loading="lazy" /><figcaption>আর্কাইভ</figcaption></figure><figure data-cat="archive"><img src="/assets/images/school-03.jpg" alt="আর্কাইভ" loading="lazy" /><figcaption>আর্কাইভ</figcaption></figure><figure data-cat="archive"><img src="/assets/images/school-04.jpg" alt="আর্কাইভ" loading="lazy" /><figcaption>আর্কাইভ</figcaption></figure><figure data-cat="archive"><img src="/assets/images/school-05.jpg" alt="আর্কাইভ" loading="lazy" /><figcaption>আর্কাইভ</figcaption></figure><figure data-cat="archive"><img src="/assets/images/school-06.jpg" alt="আর্কাইভ" loading="lazy" /><figcaption>আর্কাইভ</figcaption></figure><figure data-cat="archive"><img src="/assets/images/school-07.jpg" alt="আর্কাইভ" loading="lazy" /><figcaption>আর্কাইভ</figcaption></figure><figure data-cat="archive"><img src="/assets/images/school-08.jpg" alt="আর্কাইভ" loading="lazy" /><figcaption>আর্কাইভ</figcaption></figure><figure data-cat="archive"><img src="/assets/images/school-09.jpg" alt="আর্কাইভ" loading="lazy" /><figcaption>আর্কাইভ</figcaption></figure><figure data-cat="archive"><img src="/assets/images/school-10.jpg" alt="আর্কাইভ" loading="lazy" /><figcaption>আর্কাইভ</figcaption></figure><figure data-cat="archive"><img src="/assets/images/school-11.jpg" alt="আর্কাইভ" loading="lazy" /><figcaption>আর্কাইভ</figcaption></figure><figure data-cat="archive"><img src="/assets/images/school-12.jpg" alt="আর্কাইভ" loading="lazy" /><figcaption>আর্কাইভ</figcaption></figure><figure data-cat="archive"><img src="/assets/images/school-13.jpg" alt="আর্কাইভ" loading="lazy" /><figcaption>আর্কাইভ</figcaption></figure><figure data-cat="archive"><img src="/assets/images/school-14.jpg" alt="আর্কাইভ" loading="lazy" /><figcaption>আর্কাইভ</figcaption></figure><figure data-cat="archive"><img src="/assets/images/school-15.jpg" alt="আর্কাইভ" loading="lazy" /><figcaption>আর্কাইভ</figcaption></figure><figure data-cat="archive"><img src="/assets/images/school-16.jpg" alt="আর্কাইভ" loading="lazy" /><figcaption>আর্কাইভ</figcaption></figure><figure data-cat="archive"><img src="/assets/images/school-17.jpg" alt="আর্কাইভ" loading="lazy" /><figcaption>আর্কাইভ</figcaption></figure></div></div></section>{" "}
-<section className="section soft" id="videos"><div className="wrap"><div className="section-head"><div><span className="kicker">ভিডিও চিত্র</span><h2>ভিডিও গ্যালারি</h2></div></div><div className="note">প্রতিষ্ঠানের বিভিন্ন আনুষ্ঠানিকতার ভিডিও ক্লিপ পর্যায়ক্রমে আপলোড করা হবে। ততক্ষণ আমাদের ফেসবুক পাতায় দেখুন: <a href="https://facebook.com/rscinfo" target="_blank" rel="noopener">facebook.com/rscinfo</a></div></div></section>
+      <section className="page-hero">
+        <img
+          src="/assets/images/photos/boishakh-kids.jpg"
+          alt=""
+          aria-hidden="true"
+        />{" "}
+        <div className="wrap">
+          <div className="crumb">
+            <a href="/">হোম</a>
+            <span>/</span>গ্যালারি
+          </div>
+          <h1>গ্যালারি</h1>
+          <p>প্রতিষ্ঠানের বিভিন্ন আনুষ্ঠানিকতার স্থির চিত্র ও ভিডিও</p>
+        </div>
+      </section>{" "}
+      <section className="section" id="photos">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <span className="kicker">স্থির চিত্র</span>
+              <h2>ছবির গ্যালারি</h2>
+            </div>
+          </div>
+          <div className="filters" role="toolbar">
+            <button type="button" data-filter="all" className="is-active">
+              সব ছবি
+            </button>
+            <button type="button" data-filter="events">
+              অনুষ্ঠান ও দিবস
+            </button>
+            <button type="button" data-filter="science">
+              বিজ্ঞান মেলা
+            </button>
+            <button type="button" data-filter="culture">
+              সাংস্কৃতিক
+            </button>
+            <button type="button" data-filter="classroom">
+              শ্রেণিকক্ষ
+            </button>
+            <button type="button" data-filter="preprimary">
+              প্রাক-প্রাথমিক
+            </button>
+            <button type="button" data-filter="archive">
+              আর্কাইভ
+            </button>
+          </div>
+          <div className="masonry" data-lightbox="">
+            <figure data-cat="events">
+              <img
+                src="/assets/images/photos/festive-group.jpg"
+                alt="উৎসবের দিনে শিক্ষক-শিক্ষার্থী"
+                loading="lazy"
+              />
+              <figcaption>উৎসবের দিনে শিক্ষক-শিক্ষার্থী</figcaption>
+            </figure>
+            <figure data-cat="science">
+              <img
+                src="/assets/images/photos/fest-innovation-kids.jpg"
+                alt="জ্ঞান ও উদ্ভাবন উৎসব ২০২৬"
+                loading="lazy"
+              />
+              <figcaption>জ্ঞান ও উদ্ভাবন উৎসব ২০২৬</figcaption>
+            </figure>
+            <figure data-cat="science">
+              <img
+                src="/assets/images/photos/science-fair-visit.jpg"
+                alt="প্রকল্প পরিদর্শন"
+                loading="lazy"
+              />
+              <figcaption>প্রকল্প পরিদর্শন</figcaption>
+            </figure>
+            <figure data-cat="culture">
+              <img
+                src="/assets/images/photos/dance-kids-1.jpg"
+                alt="সাংস্কৃতিক সপ্তাহে নৃত্য"
+                loading="lazy"
+              />
+              <figcaption>সাংস্কৃতিক সপ্তাহে নৃত্য</figcaption>
+            </figure>
+            <figure data-cat="classroom">
+              <img
+                src="/assets/images/photos/exam-primary-class.jpg"
+                alt="শ্রেণিকক্ষে পরীক্ষা"
+                loading="lazy"
+              />
+              <figcaption>শ্রেণিকক্ষে পরীক্ষা</figcaption>
+            </figure>
+            <figure data-cat="events preprimary">
+              <img
+                src="/assets/images/photos/boishakh-kids.jpg"
+                alt="বাংলা নববর্ষ"
+                loading="lazy"
+              />
+              <figcaption>বাংলা নববর্ষ</figcaption>
+            </figure>
+            <figure data-cat="classroom">
+              <img
+                src="/assets/images/photos/library-reading.jpg"
+                alt="লাইব্রেরি"
+                loading="lazy"
+              />
+              <figcaption>লাইব্রেরি</figcaption>
+            </figure>
+            <figure data-cat="preprimary">
+              <img
+                src="/assets/images/photos/preprimary-craft-happy.jpg"
+                alt="হাতের কাজে আনন্দ"
+                loading="lazy"
+              />
+              <figcaption>হাতের কাজে আনন্দ</figcaption>
+            </figure>
+            <figure data-cat="science">
+              <img
+                src="/assets/images/photos/science-human-heart.jpg"
+                alt="মানব হৃদপিণ্ড পোস্টার"
+                loading="lazy"
+              />
+              <figcaption>মানব হৃদপিণ্ড পোস্টার</figcaption>
+            </figure>
+            <figure data-cat="events">
+              <img
+                src="/assets/images/photos/scouts-scarf.jpg"
+                alt="স্কাউটিং"
+                loading="lazy"
+              />
+              <figcaption>স্কাউটিং</figcaption>
+            </figure>
+            <figure data-cat="events">
+              <img
+                src="/assets/images/photos/teachers-staff-group.jpg"
+                alt="শিক্ষক ও কর্মকর্তাবৃন্দ"
+                loading="lazy"
+              />
+              <figcaption>শিক্ষক ও কর্মকর্তাবৃন্দ</figcaption>
+            </figure>
+            <figure data-cat="culture">
+              <img
+                src="/assets/images/photos/prize-cultural-wide.jpg"
+                alt="বিজয়ীদের সনদ প্রদান"
+                loading="lazy"
+              />
+              <figcaption>বিজয়ীদের সনদ প্রদান</figcaption>
+            </figure>
+            <figure data-cat="classroom">
+              <img
+                src="/assets/images/photos/college-classroom.jpg"
+                alt="কলেজের শ্রেণিকক্ষ"
+                loading="lazy"
+              />
+              <figcaption>কলেজের শ্রেণিকক্ষ</figcaption>
+            </figure>
+            <figure data-cat="preprimary events">
+              <img
+                src="/assets/images/photos/preprimary-dino-party.jpg"
+                alt="ডিনো পার্টি"
+                loading="lazy"
+              />
+              <figcaption>ডিনো পার্টি</figcaption>
+            </figure>
+            <figure data-cat="science">
+              <img
+                src="/assets/images/photos/science-judging.jpg"
+                alt="প্রকল্প মূল্যায়ন"
+                loading="lazy"
+              />
+              <figcaption>প্রকল্প মূল্যায়ন</figcaption>
+            </figure>
+            <figure data-cat="culture">
+              <img
+                src="/assets/images/photos/recitation-girl.jpg"
+                alt="আবৃত্তি"
+                loading="lazy"
+              />
+              <figcaption>আবৃত্তি</figcaption>
+            </figure>
+            <figure data-cat="classroom science">
+              <img
+                src="/assets/images/photos/lab-chemistry.jpg"
+                alt="রসায়ন ব্যবহারিক"
+                loading="lazy"
+              />
+              <figcaption>রসায়ন ব্যবহারিক</figcaption>
+            </figure>
+            <figure data-cat="events">
+              <img
+                src="/assets/images/photos/art-class-shaheed-minar.jpg"
+                alt="মাতৃভাষা দিবসের চিত্রাঙ্কন"
+                loading="lazy"
+              />
+              <figcaption>মাতৃভাষা দিবসের চিত্রাঙ্কন</figcaption>
+            </figure>
+            <figure data-cat="preprimary">
+              <img
+                src="/assets/images/photos/kg-girls-uniform.jpg"
+                alt="কেজির শিক্ষার্থীরা"
+                loading="lazy"
+              />
+              <figcaption>কেজির শিক্ষার্থীরা</figcaption>
+            </figure>
+            <figure data-cat="science">
+              <img
+                src="/assets/images/photos/science-projects-1.jpg"
+                alt="বিজ্ঞান প্রকল্প"
+                loading="lazy"
+              />
+              <figcaption>বিজ্ঞান প্রকল্প</figcaption>
+            </figure>
+            <figure data-cat="culture">
+              <img
+                src="/assets/images/photos/dance-teachers-1.jpg"
+                alt="শিক্ষকদের পরিবেশনা"
+                loading="lazy"
+              />
+              <figcaption>শিক্ষকদের পরিবেশনা</figcaption>
+            </figure>
+            <figure data-cat="preprimary">
+              <img
+                src="/assets/images/photos/playgroup-lotus.jpg"
+                alt="প্লে গ্রুপের সহশিক্ষা"
+                loading="lazy"
+              />
+              <figcaption>প্লে গ্রুপের সহশিক্ষা</figcaption>
+            </figure>
+            <figure data-cat="events">
+              <img
+                src="/assets/images/photos/auditorium-assembly.jpg"
+                alt="অডিটোরিয়ামে সমাবেশ"
+                loading="lazy"
+              />
+              <figcaption>অডিটোরিয়ামে সমাবেশ</figcaption>
+            </figure>
+            <figure data-cat="classroom">
+              <img
+                src="/assets/images/photos/art-girl-drawing.jpg"
+                alt="চিত্রাঙ্কন"
+                loading="lazy"
+              />
+              <figcaption>চিত্রাঙ্কন</figcaption>
+            </figure>
+            <figure data-cat="culture">
+              <img
+                src="/assets/images/photos/winners-group.jpg"
+                alt="প্রতিযোগিতার বিজয়ীরা"
+                loading="lazy"
+              />
+              <figcaption>প্রতিযোগিতার বিজয়ীরা</figcaption>
+            </figure>
+            <figure data-cat="science">
+              <img
+                src="/assets/images/photos/science-ai-human.jpg"
+                alt="AI বনাম মানুষ"
+                loading="lazy"
+              />
+              <figcaption>AI বনাম মানুষ</figcaption>
+            </figure>
+            <figure data-cat="preprimary classroom">
+              <img
+                src="/assets/images/photos/playgroup-craft-teacher.jpg"
+                alt="শিক্ষিকার সঙ্গে হাতের কাজ"
+                loading="lazy"
+              />
+              <figcaption>শিক্ষিকার সঙ্গে হাতের কাজ</figcaption>
+            </figure>
+            <figure data-cat="events">
+              <img
+                src="/assets/images/photos/scouts-assembly.jpg"
+                alt="স্কাউট সমাবেশ"
+                loading="lazy"
+              />
+              <figcaption>স্কাউট সমাবেশ</figcaption>
+            </figure>
+            <figure data-cat="events">
+              <img
+                src="/assets/images/photos/book-fair.jpg"
+                alt="বই মেলা"
+                loading="lazy"
+              />
+              <figcaption>বই মেলা</figcaption>
+            </figure>
+            <figure data-cat="culture">
+              <img
+                src="/assets/images/photos/dance-kids-2.jpg"
+                alt="নৃত্য পরিবেশনা"
+                loading="lazy"
+              />
+              <figcaption>নৃত্য পরিবেশনা</figcaption>
+            </figure>
+            <figure data-cat="classroom science">
+              <img
+                src="/assets/images/photos/class-cell-poster.jpg"
+                alt="দলগত কাজ"
+                loading="lazy"
+              />
+              <figcaption>দলগত কাজ</figcaption>
+            </figure>
+            <figure data-cat="events">
+              <img
+                src="/assets/images/photos/teachers-pitha.jpg"
+                alt="পিঠা উৎসব"
+                loading="lazy"
+              />
+              <figcaption>পিঠা উৎসব</figcaption>
+            </figure>
+            <figure data-cat="preprimary">
+              <img
+                src="/assets/images/photos/preprimary-round-table.jpg"
+                alt="গোল টেবিলে খুদেরা"
+                loading="lazy"
+              />
+              <figcaption>গোল টেবিলে খুদেরা</figcaption>
+            </figure>
+            <figure data-cat="culture">
+              <img
+                src="/assets/images/photos/prize-boys-1.jpg"
+                alt="বিজয়ী শিক্ষার্থী"
+                loading="lazy"
+              />
+              <figcaption>বিজয়ী শিক্ষার্থী</figcaption>
+            </figure>
+            <figure data-cat="science">
+              <img
+                src="/assets/images/photos/student-moon-phases.jpg"
+                alt="চাঁদের দশা"
+                loading="lazy"
+              />
+              <figcaption>চাঁদের দশা</figcaption>
+            </figure>
+            <figure data-cat="classroom">
+              <img
+                src="/assets/images/photos/art-boy-flag.jpg"
+                alt="পতাকার ছবি"
+                loading="lazy"
+              />
+              <figcaption>পতাকার ছবি</figcaption>
+            </figure>
+            <figure data-cat="culture">
+              <img
+                src="/assets/images/photos/stage-teachers.jpg"
+                alt="মঞ্চে শিক্ষকবৃন্দ"
+                loading="lazy"
+              />
+              <figcaption>মঞ্চে শিক্ষকবৃন্দ</figcaption>
+            </figure>
+            <figure data-cat="preprimary">
+              <img
+                src="/assets/images/photos/kg-coloring.jpg"
+                alt="রং করা"
+                loading="lazy"
+              />
+              <figcaption>রং করা</figcaption>
+            </figure>
+            <figure data-cat="science">
+              <img
+                src="/assets/images/photos/science-projects-2.jpg"
+                alt="পরিবেশবান্ধব প্রকল্প"
+                loading="lazy"
+              />
+              <figcaption>পরিবেশবান্ধব প্রকল্প</figcaption>
+            </figure>
+            <figure data-cat="culture">
+              <img
+                src="/assets/images/photos/singing-boys.jpg"
+                alt="সংগীত পরিবেশনা"
+                loading="lazy"
+              />
+              <figcaption>সংগীত পরিবেশনা</figcaption>
+            </figure>
+            <figure data-cat="classroom">
+              <img
+                src="/assets/images/photos/teacher-checks-poster.jpg"
+                alt="পোস্টার যাচাই"
+                loading="lazy"
+              />
+              <figcaption>পোস্টার যাচাই</figcaption>
+            </figure>
+            <figure data-cat="events">
+              <img
+                src="/assets/images/photos/auditorium-podium.jpg"
+                alt="৭ই নভেম্বর"
+                loading="lazy"
+              />
+              <figcaption>৭ই নভেম্বর</figcaption>
+            </figure>
+            <figure data-cat="science">
+              <img
+                src="/assets/images/photos/innovation-banner.jpg"
+                alt="উৎসবের ব্যানার"
+                loading="lazy"
+              />
+              <figcaption>উৎসবের ব্যানার</figcaption>
+            </figure>
+            <figure data-cat="culture">
+              <img
+                src="/assets/images/photos/prize-boys-3.jpg"
+                alt="পুরস্কার বিতরণ"
+                loading="lazy"
+              />
+              <figcaption>পুরস্কার বিতরণ</figcaption>
+            </figure>
+            <figure data-cat="science">
+              <img
+                src="/assets/images/photos/science-tech-poster.jpg"
+                alt="বিজ্ঞান ও প্রযুক্তি"
+                loading="lazy"
+              />
+              <figcaption>বিজ্ঞান ও প্রযুক্তি</figcaption>
+            </figure>
+            <figure data-cat="culture">
+              <img
+                src="/assets/images/photos/dance-kids-3.jpg"
+                alt="খুদে শিল্পীরা"
+                loading="lazy"
+              />
+              <figcaption>খুদে শিল্পীরা</figcaption>
+            </figure>
+            <figure data-cat="culture">
+              <img
+                src="/assets/images/photos/teachers-female-group.jpg"
+                alt="শিক্ষিকাবৃন্দ"
+                loading="lazy"
+              />
+              <figcaption>শিক্ষিকাবৃন্দ</figcaption>
+            </figure>
+            <figure data-cat="science">
+              <img
+                src="/assets/images/photos/student-universe.jpg"
+                alt="মহাবিশ্ব পোস্টার"
+                loading="lazy"
+              />
+              <figcaption>মহাবিশ্ব পোস্টার</figcaption>
+            </figure>
+            <figure data-cat="culture">
+              <img
+                src="/assets/images/photos/prize-kids-3.jpg"
+                alt="খুদে বিজয়ীরা"
+                loading="lazy"
+              />
+              <figcaption>খুদে বিজয়ীরা</figcaption>
+            </figure>
+            <figure data-cat="culture">
+              <img
+                src="/assets/images/photos/teacher-award.jpg"
+                alt="শিক্ষক সম্মাননা"
+                loading="lazy"
+              />
+              <figcaption>শিক্ষক সম্মাননা</figcaption>
+            </figure>
+            <figure data-cat="culture">
+              <img
+                src="/assets/images/photos/prize-cultural-1.jpg"
+                alt="বই পুরস্কার"
+                loading="lazy"
+              />
+              <figcaption>বই পুরস্কার</figcaption>
+            </figure>
+            <figure data-cat="culture">
+              <img
+                src="/assets/images/photos/prize-cultural-2.jpg"
+                alt="সনদ হাতে বিজয়ীরা"
+                loading="lazy"
+              />
+              <figcaption>সনদ হাতে বিজয়ীরা</figcaption>
+            </figure>
+            <figure data-cat="archive">
+              <img
+                src="/assets/images/school-01.jpg"
+                alt="আর্কাইভ"
+                loading="lazy"
+              />
+              <figcaption>আর্কাইভ</figcaption>
+            </figure>
+            <figure data-cat="archive">
+              <img
+                src="/assets/images/school-02.jpg"
+                alt="আর্কাইভ"
+                loading="lazy"
+              />
+              <figcaption>আর্কাইভ</figcaption>
+            </figure>
+            <figure data-cat="archive">
+              <img
+                src="/assets/images/school-03.jpg"
+                alt="আর্কাইভ"
+                loading="lazy"
+              />
+              <figcaption>আর্কাইভ</figcaption>
+            </figure>
+            <figure data-cat="archive">
+              <img
+                src="/assets/images/school-04.jpg"
+                alt="আর্কাইভ"
+                loading="lazy"
+              />
+              <figcaption>আর্কাইভ</figcaption>
+            </figure>
+            <figure data-cat="archive">
+              <img
+                src="/assets/images/school-05.jpg"
+                alt="আর্কাইভ"
+                loading="lazy"
+              />
+              <figcaption>আর্কাইভ</figcaption>
+            </figure>
+            <figure data-cat="archive">
+              <img
+                src="/assets/images/school-06.jpg"
+                alt="আর্কাইভ"
+                loading="lazy"
+              />
+              <figcaption>আর্কাইভ</figcaption>
+            </figure>
+            <figure data-cat="archive">
+              <img
+                src="/assets/images/school-07.jpg"
+                alt="আর্কাইভ"
+                loading="lazy"
+              />
+              <figcaption>আর্কাইভ</figcaption>
+            </figure>
+            <figure data-cat="archive">
+              <img
+                src="/assets/images/school-08.jpg"
+                alt="আর্কাইভ"
+                loading="lazy"
+              />
+              <figcaption>আর্কাইভ</figcaption>
+            </figure>
+            <figure data-cat="archive">
+              <img
+                src="/assets/images/school-09.jpg"
+                alt="আর্কাইভ"
+                loading="lazy"
+              />
+              <figcaption>আর্কাইভ</figcaption>
+            </figure>
+            <figure data-cat="archive">
+              <img
+                src="/assets/images/school-10.jpg"
+                alt="আর্কাইভ"
+                loading="lazy"
+              />
+              <figcaption>আর্কাইভ</figcaption>
+            </figure>
+            <figure data-cat="archive">
+              <img
+                src="/assets/images/school-11.jpg"
+                alt="আর্কাইভ"
+                loading="lazy"
+              />
+              <figcaption>আর্কাইভ</figcaption>
+            </figure>
+            <figure data-cat="archive">
+              <img
+                src="/assets/images/school-12.jpg"
+                alt="আর্কাইভ"
+                loading="lazy"
+              />
+              <figcaption>আর্কাইভ</figcaption>
+            </figure>
+            <figure data-cat="archive">
+              <img
+                src="/assets/images/school-13.jpg"
+                alt="আর্কাইভ"
+                loading="lazy"
+              />
+              <figcaption>আর্কাইভ</figcaption>
+            </figure>
+            <figure data-cat="archive">
+              <img
+                src="/assets/images/school-14.jpg"
+                alt="আর্কাইভ"
+                loading="lazy"
+              />
+              <figcaption>আর্কাইভ</figcaption>
+            </figure>
+            <figure data-cat="archive">
+              <img
+                src="/assets/images/school-15.jpg"
+                alt="আর্কাইভ"
+                loading="lazy"
+              />
+              <figcaption>আর্কাইভ</figcaption>
+            </figure>
+            <figure data-cat="archive">
+              <img
+                src="/assets/images/school-16.jpg"
+                alt="আর্কাইভ"
+                loading="lazy"
+              />
+              <figcaption>আর্কাইভ</figcaption>
+            </figure>
+            <figure data-cat="archive">
+              <img
+                src="/assets/images/school-17.jpg"
+                alt="আর্কাইভ"
+                loading="lazy"
+              />
+              <figcaption>আর্কাইভ</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>{" "}
+      <section className="section soft" id="videos">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <span className="kicker">ভিডিও চিত্র</span>
+              <h2>ভিডিও গ্যালারি</h2>
+            </div>
+          </div>
+          <div className="note">
+            প্রতিষ্ঠানের বিভিন্ন আনুষ্ঠানিকতার ভিডিও ক্লিপ পর্যায়ক্রমে আপলোড করা হবে।
+            ততক্ষণ আমাদের ফেসবুক পাতায় দেখুন:{" "}
+            <a
+              href="https://facebook.com/rscinfo"
+              target="_blank"
+              rel="noopener"
+            >
+              facebook.com/rscinfo
+            </a>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

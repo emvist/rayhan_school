@@ -6,18 +6,327 @@ export const meta = () => pageMeta("en", "rules");
 export default function Page() {
   return (
     <>
-<section className="page-hero"><img src="/assets/images/photos/college-classroom.jpg" alt="" aria-hidden="true" />{" "}
-<div className="wrap"><div className="crumb"><a href="/en">Home</a><span>/</span>Rules & Regulations</div><h1>Rules & Regulations</h1><p>Discipline, human qualities, dress, fees, transfer, leave, fines and visiting hours</p></div></section>{" "}
-<section className="section"><div className="wrap content-grid"><div className="prose">{" "}
-<h2 id="discipline">Disciplinary rules</h2><ul><li>Attend regularly and on time — at least 15 minutes before class starts.</li><li>Wear clean, ironed uniform every day.</li><li>Do not wear any jewellery.</li><li>Do not use unfair means in exams or class.</li><li>Do not insult teachers or students, throw things, make noise or fight.</li><li>Do not write on benches, desks, chairs, tables, whiteboards, walls or toilets, or damage any property.</li><li>Do not bring knives, blades, razors, matches, mobile phones, tabs, iPads, laptops, unnecessary books, leaflets or any prohibited items.</li><li>Do not touch other students' books, notebooks, bags or food.</li><li>Wear the institution's ID card round your neck at all times during school hours.</li><li>Do not bring sports equipment.</li><li>Boys' hair no longer than half an inch; girls' hair plaited; nails short and teeth clean.</li><li>After school, go straight home — no loitering near the campus or trouble with outsiders.</li><li>Show proper respect to teachers, parents and fellow students.</li><li>Pay monthly tuition and other fees on time; pay any late fine without argument.</li><li>Parents must attend on time when called by the authority in the student's interest.</li><li>Accept any change, revision or addition to the rules.</li><li>Do not submit group petitions to the authority; apply individually through the class representative.</li><li>Do not enter another class's room without permission.</li><li>Do not deliberately boycott any class or exam.</li><li>Do not be absent from the assembly.</li><li>Refrain from all kinds of lies.</li><li>No political activity on campus.</li><li>No smoking or drugs.</li><li>Parents must behave courteously with everyone at the institution.</li></ul>{" "}
-<h2 id="qualities" style={{marginTop:'50px'}}>Developing human qualities</h2><ul><li>Always strive to follow the Creator's commands and seek His pleasure.</li><li>Face worldly problems with firm faith.</li><li>Be open, flexible and spontaneous in learning and teaching.</li><li>Work for the country and people, inspired by patriotism.</li><li>Be punctual and help others be punctual.</li><li>Respect teachers and elders without hesitation.</li><li>Be firm and active in upholding justice.</li><li>Strictly follow all health rules.</li><li>Use fair and reasonable means to claim rights.</li><li>Practise self-control over greed, lust, anger and the other vices.</li><li>Speak out against all wrongdoing.</li><li>Be tireless in building peace.</li><li>Take timely steps to improve yourself.</li><li>Strengthen harmony with all, regardless of race, religion or colour.</li><li>Stay bound by unity and brotherhood.</li><li>Never hesitate to stand by the helpless.</li><li>Be determined to become an enlightened person.</li><li>Stand up against drugs and corruption.</li><li>Be aware and active in protecting nature.</li><li>Never hold back from public-welfare work.</li><li>Be ahead of everyone in cleanliness.</li></ul>{" "}
-<h2 id="dress" style={{marginTop:'50px'}}>Dress code</h2><p>See the full dress code on the <a href="/en/admission#dress">Admission page</a>. Summary:</p><ul><li><b>School (Bangla Version):</b> boys — ash trousers, white shirt, white socks, black shoes, black belt; girls — ash tunic and white blouse/shirt (PG–III) or ash kameez, white salwar and white orna (IV–X), white socks, black shoes, ash belt, hair plaited with white ribbon.</li><li><b>School (English Version):</b> navy-blue trousers with green-ash-navy striped shirt (boys) or striped frock (girls), white socks, black shoes.</li><li><b>College:</b> boys — ash full trousers, white shirt; girls — ash kameez, white trousers, white orna; white socks, black shoes.</li><li><b>Winter:</b> navy-blue sweater/pullover/cardigan. Colour samples must be collected from the authority; no variation is accepted.</li></ul>{" "}
-<h2 id="fees" style={{marginTop:'50px'}}>Tuition fee payment</h2><p>One year's session fee is paid at admission. Each student is given a receipt book for session and tuition fees. The collecting officer signs the completed receipt, keeps the office part and returns the book to the student/guardian; ledger entries are made from the office copy, and the receipt book is kept by the student as proof.</p><p><b>Monthly tuition must be paid between the 1st and 8th of each month.</b> After that, it must be paid by the 20th with a late fine of Tk 10 per day. After the 20th, it must be paid with the next month's fee plus the late fee.</p><p>Collection of admission, session and tuition fees through online and mobile banking is under consideration.</p>{" "}
-<h2 id="change" style={{marginTop:'50px'}}>Changing institution</h2><p>There are two processes for changing institution: one for pre-primary to lower secondary (PG–VIII), and another for secondary and higher secondary (IX–XII).</p><p><b>(a) PG – Class VIII:</b> the student applies for permission and a transfer certificate (TC), stating a valid reason. To receive the TC:</p><ul><li>The reason must be acceptable and reasonable to the authority.</li><li>All dues must be paid and clearance obtained from the accounts section.</li><li>Any library books must be returned and library clearance obtained.</li><li>The institution's ID card and shoulder badge must be returned when collecting the TC.</li></ul><p><b>(b) Class IX – XII:</b> changing institution is fully controlled by the education board. The student first applies to the Principal for a TC, then applies online within the board's deadline, naming the institution they wish to join; the two institutions act on the board's instructions. The institution's own rules continue to apply.</p>{" "}
-<h2 id="absence" style={{marginTop:'50px'}}>Absence, lateness and leave</h2><p><b>Late arrival:</b> every student must arrive at least 20 minutes before classes begin. Assembly starts 15 minutes before class — with exercise, the oath and the national anthem — after which students go to class. Late students may join after giving a satisfactory explanation to the teacher/officer in charge. Repeated lateness leads to the guardian being called; if it continues, strict action may be taken, including cancellation of admission.</p><p><b>Absence:</b> after one or more days' absence the student must come with a guardian and explain in writing. For illness, a medical certificate must be submitted, countersigned by the guardian, who must also attend. Regular absence will lead to strict action.</p><p><b>Leave:</b> when leave is truly necessary, apply in advance and get it approved on the recommendation of the guardian and class teacher.</p>{" "}
-<h2 id="fine" style={{marginTop:'50px'}}>Fines</h2><p>Fines apply for irregularities and for not following institutional rules.</p><ul><li><b>Late tuition fee:</b> monthly fees are due between the 1st and 8th; after that a late fee of Tk 10 per day applies.</li><li><b>Absence:</b> Tk 10 per day for absence without a valid reason or prior approval, collected with the next month's fee.</li><li>Other fines may apply for breaches of discipline and other reasons.</li></ul>{" "}
-<h2 id="visiting" style={{marginTop:'50px'}}>Visiting hours</h2><ul><li><b>Founder Chairman & CEO:</b> for special/urgent matters only, with prior permission — 10:00 am–12:00 noon and 3:00–4:00 pm.</li><li><b>Principal / Vice-Principal:</b> for complaints, suggestions or any matter concerning education or students — 9:00 am–12:00 noon and 3:00–4:00 pm.</li><li><b>Class teacher:</b> morning shift at 1:45 pm; day shift and college at 2:00 pm.</li></ul><p>All visiting parents and guests should come to the office floor on the second floor, where the officer in charge will arrange the meeting. Parents may not go to classrooms or wait outside them to meet class teachers.</p>{" "}
-</div><aside className="sticky"><div className="panel"><h3>On this page</h3><ul className="side-nav"><li><a href="#discipline">Discipline</a></li><li><a href="#qualities">Human qualities</a></li><li><a href="#dress">Dress code</a></li><li><a href="#fees">Fee payment</a></li><li><a href="#change">Changing institution</a></li><li><a href="#absence">Absence, late, leave</a></li><li><a href="#fine">Fines</a></li><li><a href="#visiting">Visiting hours</a></li></ul></div></aside></div></section>
+      <section className="page-hero">
+        <img
+          src="/assets/images/photos/college-classroom.jpg"
+          alt=""
+          aria-hidden="true"
+        />{" "}
+        <div className="wrap">
+          <div className="crumb">
+            <a href="/en">Home</a>
+            <span>/</span>Rules & Regulations
+          </div>
+          <h1>Rules & Regulations</h1>
+          <p>
+            Discipline, human qualities, dress, fees, transfer, leave, fines and
+            visiting hours
+          </p>
+        </div>
+      </section>{" "}
+      <section className="section">
+        <div className="wrap content-grid">
+          <div className="prose">
+            {" "}
+            <h2 id="discipline">Disciplinary rules</h2>
+            <ul>
+              <li>
+                Attend regularly and on time — at least 15 minutes before class
+                starts.
+              </li>
+              <li>Wear clean, ironed uniform every day.</li>
+              <li>Do not wear any jewellery.</li>
+              <li>Do not use unfair means in exams or class.</li>
+              <li>
+                Do not insult teachers or students, throw things, make noise or
+                fight.
+              </li>
+              <li>
+                Do not write on benches, desks, chairs, tables, whiteboards,
+                walls or toilets, or damage any property.
+              </li>
+              <li>
+                Do not bring knives, blades, razors, matches, mobile phones,
+                tabs, iPads, laptops, unnecessary books, leaflets or any
+                prohibited items.
+              </li>
+              <li>
+                Do not touch other students' books, notebooks, bags or food.
+              </li>
+              <li>
+                Wear the institution's ID card round your neck at all times
+                during school hours.
+              </li>
+              <li>Do not bring sports equipment.</li>
+              <li>
+                Boys' hair no longer than half an inch; girls' hair plaited;
+                nails short and teeth clean.
+              </li>
+              <li>
+                After school, go straight home — no loitering near the campus or
+                trouble with outsiders.
+              </li>
+              <li>
+                Show proper respect to teachers, parents and fellow students.
+              </li>
+              <li>
+                Pay monthly tuition and other fees on time; pay any late fine
+                without argument.
+              </li>
+              <li>
+                Parents must attend on time when called by the authority in the
+                student's interest.
+              </li>
+              <li>Accept any change, revision or addition to the rules.</li>
+              <li>
+                Do not submit group petitions to the authority; apply
+                individually through the class representative.
+              </li>
+              <li>Do not enter another class's room without permission.</li>
+              <li>Do not deliberately boycott any class or exam.</li>
+              <li>Do not be absent from the assembly.</li>
+              <li>Refrain from all kinds of lies.</li>
+              <li>No political activity on campus.</li>
+              <li>No smoking or drugs.</li>
+              <li>
+                Parents must behave courteously with everyone at the
+                institution.
+              </li>
+            </ul>{" "}
+            <h2 id="qualities" style={{ marginTop: "50px" }}>
+              Developing human qualities
+            </h2>
+            <ul>
+              <li>
+                Always strive to follow the Creator's commands and seek His
+                pleasure.
+              </li>
+              <li>Face worldly problems with firm faith.</li>
+              <li>
+                Be open, flexible and spontaneous in learning and teaching.
+              </li>
+              <li>Work for the country and people, inspired by patriotism.</li>
+              <li>Be punctual and help others be punctual.</li>
+              <li>Respect teachers and elders without hesitation.</li>
+              <li>Be firm and active in upholding justice.</li>
+              <li>Strictly follow all health rules.</li>
+              <li>Use fair and reasonable means to claim rights.</li>
+              <li>
+                Practise self-control over greed, lust, anger and the other
+                vices.
+              </li>
+              <li>Speak out against all wrongdoing.</li>
+              <li>Be tireless in building peace.</li>
+              <li>Take timely steps to improve yourself.</li>
+              <li>
+                Strengthen harmony with all, regardless of race, religion or
+                colour.
+              </li>
+              <li>Stay bound by unity and brotherhood.</li>
+              <li>Never hesitate to stand by the helpless.</li>
+              <li>Be determined to become an enlightened person.</li>
+              <li>Stand up against drugs and corruption.</li>
+              <li>Be aware and active in protecting nature.</li>
+              <li>Never hold back from public-welfare work.</li>
+              <li>Be ahead of everyone in cleanliness.</li>
+            </ul>{" "}
+            <h2 id="dress" style={{ marginTop: "50px" }}>
+              Dress code
+            </h2>
+            <p>
+              See the full dress code on the{" "}
+              <a href="/en/admission#dress">Admission page</a>. Summary:
+            </p>
+            <ul>
+              <li>
+                <b>School (Bangla Version):</b> boys — ash trousers, white
+                shirt, white socks, black shoes, black belt; girls — ash tunic
+                and white blouse/shirt (PG–III) or ash kameez, white salwar and
+                white orna (IV–X), white socks, black shoes, ash belt, hair
+                plaited with white ribbon.
+              </li>
+              <li>
+                <b>School (English Version):</b> navy-blue trousers with
+                green-ash-navy striped shirt (boys) or striped frock (girls),
+                white socks, black shoes.
+              </li>
+              <li>
+                <b>College:</b> boys — ash full trousers, white shirt; girls —
+                ash kameez, white trousers, white orna; white socks, black
+                shoes.
+              </li>
+              <li>
+                <b>Winter:</b> navy-blue sweater/pullover/cardigan. Colour
+                samples must be collected from the authority; no variation is
+                accepted.
+              </li>
+            </ul>{" "}
+            <h2 id="fees" style={{ marginTop: "50px" }}>
+              Tuition fee payment
+            </h2>
+            <p>
+              One year's session fee is paid at admission. Each student is given
+              a receipt book for session and tuition fees. The collecting
+              officer signs the completed receipt, keeps the office part and
+              returns the book to the student/guardian; ledger entries are made
+              from the office copy, and the receipt book is kept by the student
+              as proof.
+            </p>
+            <p>
+              <b>
+                Monthly tuition must be paid between the 1st and 8th of each
+                month.
+              </b>{" "}
+              After that, it must be paid by the 20th with a late fine of Tk 10
+              per day. After the 20th, it must be paid with the next month's fee
+              plus the late fee.
+            </p>
+            <p>
+              Collection of admission, session and tuition fees through online
+              and mobile banking is under consideration.
+            </p>{" "}
+            <h2 id="change" style={{ marginTop: "50px" }}>
+              Changing institution
+            </h2>
+            <p>
+              There are two processes for changing institution: one for
+              pre-primary to lower secondary (PG–VIII), and another for
+              secondary and higher secondary (IX–XII).
+            </p>
+            <p>
+              <b>(a) PG – Class VIII:</b> the student applies for permission and
+              a transfer certificate (TC), stating a valid reason. To receive
+              the TC:
+            </p>
+            <ul>
+              <li>
+                The reason must be acceptable and reasonable to the authority.
+              </li>
+              <li>
+                All dues must be paid and clearance obtained from the accounts
+                section.
+              </li>
+              <li>
+                Any library books must be returned and library clearance
+                obtained.
+              </li>
+              <li>
+                The institution's ID card and shoulder badge must be returned
+                when collecting the TC.
+              </li>
+            </ul>
+            <p>
+              <b>(b) Class IX – XII:</b> changing institution is fully
+              controlled by the education board. The student first applies to
+              the Principal for a TC, then applies online within the board's
+              deadline, naming the institution they wish to join; the two
+              institutions act on the board's instructions. The institution's
+              own rules continue to apply.
+            </p>{" "}
+            <h2 id="absence" style={{ marginTop: "50px" }}>
+              Absence, lateness and leave
+            </h2>
+            <p>
+              <b>Late arrival:</b> every student must arrive at least 20 minutes
+              before classes begin. Assembly starts 15 minutes before class —
+              with exercise, the oath and the national anthem — after which
+              students go to class. Late students may join after giving a
+              satisfactory explanation to the teacher/officer in charge.
+              Repeated lateness leads to the guardian being called; if it
+              continues, strict action may be taken, including cancellation of
+              admission.
+            </p>
+            <p>
+              <b>Absence:</b> after one or more days' absence the student must
+              come with a guardian and explain in writing. For illness, a
+              medical certificate must be submitted, countersigned by the
+              guardian, who must also attend. Regular absence will lead to
+              strict action.
+            </p>
+            <p>
+              <b>Leave:</b> when leave is truly necessary, apply in advance and
+              get it approved on the recommendation of the guardian and class
+              teacher.
+            </p>{" "}
+            <h2 id="fine" style={{ marginTop: "50px" }}>
+              Fines
+            </h2>
+            <p>
+              Fines apply for irregularities and for not following institutional
+              rules.
+            </p>
+            <ul>
+              <li>
+                <b>Late tuition fee:</b> monthly fees are due between the 1st
+                and 8th; after that a late fee of Tk 10 per day applies.
+              </li>
+              <li>
+                <b>Absence:</b> Tk 10 per day for absence without a valid reason
+                or prior approval, collected with the next month's fee.
+              </li>
+              <li>
+                Other fines may apply for breaches of discipline and other
+                reasons.
+              </li>
+            </ul>{" "}
+            <h2 id="visiting" style={{ marginTop: "50px" }}>
+              Visiting hours
+            </h2>
+            <ul>
+              <li>
+                <b>Founder Chairman & CEO:</b> for special/urgent matters only,
+                with prior permission — 10:00 am–12:00 noon and 3:00–4:00 pm.
+              </li>
+              <li>
+                <b>Principal / Vice-Principal:</b> for complaints, suggestions
+                or any matter concerning education or students — 9:00 am–12:00
+                noon and 3:00–4:00 pm.
+              </li>
+              <li>
+                <b>Class teacher:</b> morning shift at 1:45 pm; day shift and
+                college at 2:00 pm.
+              </li>
+            </ul>
+            <p>
+              All visiting parents and guests should come to the office floor on
+              the second floor, where the officer in charge will arrange the
+              meeting. Parents may not go to classrooms or wait outside them to
+              meet class teachers.
+            </p>{" "}
+          </div>
+          <aside className="sticky">
+            <div className="panel">
+              <h3>On this page</h3>
+              <ul className="side-nav">
+                <li>
+                  <a href="#discipline">Discipline</a>
+                </li>
+                <li>
+                  <a href="#qualities">Human qualities</a>
+                </li>
+                <li>
+                  <a href="#dress">Dress code</a>
+                </li>
+                <li>
+                  <a href="#fees">Fee payment</a>
+                </li>
+                <li>
+                  <a href="#change">Changing institution</a>
+                </li>
+                <li>
+                  <a href="#absence">Absence, late, leave</a>
+                </li>
+                <li>
+                  <a href="#fine">Fines</a>
+                </li>
+                <li>
+                  <a href="#visiting">Visiting hours</a>
+                </li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
     </>
   );
 }

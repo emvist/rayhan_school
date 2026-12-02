@@ -6,21 +6,457 @@ export const meta = () => pageMeta("bn", "administration");
 export default function Page() {
   return (
     <>
-<section className="page-hero"><img src="/assets/images/photos/teachers-staff-group.jpg" alt="" aria-hidden="true" />{" "}
-<div className="wrap"><div className="crumb"><a href="/">হোম</a><span>/</span>প্রশাসন</div><h1>প্রশাসন</h1><p>পদমর্যাদাক্রম, পরিচালনা পর্ষদ ও প্রশাসনিক কর্মকর্তাবৃন্দ</p></div></section>{" "}
-<section className="section" id="organogram"><div className="wrap"><div className="section-head"><div><span className="kicker">পদমর্যাদাক্রম</span><h2>প্রশাসনিক কাঠামো</h2></div></div><div className="org"><div className="org-row"><span className="org-box top">প্রতিষ্ঠাতা চেয়ারম্যান & CEO</span></div><div className="org-row"><span className="org-box top">অধ্যক্ষ</span></div><div className="org-row"><span className="org-box top">উপাধ্যক্ষ</span></div><div className="org-row"><span className="org-box">পরিচালক (পরিকল্পনা)</span></div><div className="org-row"><span className="org-box">কো-অর্ডিনেটর</span><span className="org-box">পরিচালক (অর্থ)</span><span className="org-box">শিফট ইনচার্জ (কলেজ)</span></div><div className="org-row"><span className="org-box">সহকারী অধ্যাপক</span><span className="org-box">পরীক্ষা নিয়ন্ত্রক</span></div><div className="org-row"><span className="org-box">শিফট ইনচার্জ (মাধ্যমিক)</span><span className="org-box">প্রভাষক</span></div><div className="org-row"><span className="org-box">প্রশাসনিক কর্মকর্তা</span><span className="org-box">সিনিয়র শিক্ষক</span><span className="org-box">শিফট ইনচার্জ (প্রাথমিক / ইংরেজি ভার্সন)</span><span className="org-box">প্রদর্শক</span></div><div className="org-row"><span className="org-box">ফ্লোর ম্যানেজমেন্ট</span><span className="org-box">সহকারী শিক্ষক</span><span className="org-box">সহকারী লাইব্রেরিয়ান</span></div><div className="org-row"><span className="org-box">অফিস সহকারী</span><span className="org-box">কম্পিউটার অপারেটর</span><span className="org-box">ড্রাইভার</span></div><div className="org-row"><span className="org-box">নিরাপত্তা কর্মী</span><span className="org-box">আয়া</span><span className="org-box">পিয়ন</span><span className="org-box">পরিচ্ছন্নতা কর্মী</span></div></div></div></section>{" "}
-<section className="section soft" id="governing"><div className="wrap split" style={{alignItems:'start'}}>{" "}
-<div className="reveal"><div className="section-head"><div><span className="kicker">পরিচালনা পর্ষদ</span><h2>পরিচালনা পর্ষদের গঠন</h2></div></div>{" "}
-<p>রায়হান স্কুল এন্ড কলেজ (EIIN: ১৩০৬৪২) “দি সোসাইটি রেজিস্ট্রেশন এ্যাক্ট-১৮৬০”-এর বিধান মোতাবেক “হাফিজুর রহমান এডুকেশন এন্ড হেল্থ ফাউন্ডেশন”-এর সংঘ স্মারক অনুযায়ী প্রতিষ্ঠিত ও স্ব-অর্থায়নে পরিচালিত একটি অনন্য শিক্ষা প্রতিষ্ঠান। এ প্রতিষ্ঠানের পরিচালনা পর্ষদ ফাউন্ডেশন পরিচালিত শিক্ষা প্রতিষ্ঠানের বিধান মোতাবেক গঠিত হয়। পর্ষদ গঠনের পর প্রথমে ফাউন্ডেশনের কার্যনির্বাহী পরিষদের অনুমোদন এবং পরবর্তীতে মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ডের অনুমোদন ও প্রজ্ঞাপন/অফিস আদেশ জারি সাপেক্ষে কার্যকর হয়।</p></div>{" "}
-<div className="reveal"><div className="table-wrap"><table className="table"><thead><tr><th>পদ</th><th>সদস্য</th></tr></thead><tbody><tr><td><b>সভাপতি</b></td><td>প্রতিষ্ঠাতা চেয়ারম্যান & CEO জনাব মোঃ হাফিজুর রহমান</td></tr><tr><td><b>শিক্ষক প্রতিনিধি (০২ জন)</b></td><td>শাহনাজ পারভীন (উপাধ্যক্ষ); রীপা পাল (সহকারী অধ্যাপক)</td></tr><tr><td><b>অভিভাবক প্রতিনিধি (০৩ জন)</b></td><td>মোঃ রিয়াদ কবির; মোঃ ওসমান হারুন; রুমা চৌহান</td></tr><tr><td><b>বিদ্যোৎসাহী সদস্য</b></td><td>জনাব মোঃ তারিকুর রহমান</td></tr><tr><td><b>সদস্য সচিব</b></td><td>অধ্যক্ষ প্রফেসর মোঃ হাবিবুর রহমান</td></tr></tbody></table></div></div>{" "}
-</div></section>{" "}
-<section className="section" id="profiles"><div className="wrap"><div className="section-head"><div><span className="kicker">প্রোফাইল</span><h2>প্রশাসনিক কর্মকর্তাবৃন্দ</h2></div></div><div className="profiles"><article className="profile reveal" id="p-founder"><img src="/assets/images/people/founder.jpg" alt="মোঃ হাফিজুর রহমান" loading="lazy" /><div><span className="kicker">প্রতিষ্ঠাতা চেয়ারম্যান & CEO</span><h3>মোঃ হাফিজুর রহমান</h3><ul><li>বিশিষ্ট শিক্ষানুরাগী, সমাজসেবক, স্বপ্নদ্রষ্টা ও একজন অনুসরণীয় ব্যক্তিত্ব। আলোকিত মানুষ গড়ার দৃঢ় প্রত্যয় ও স্বীয় প্রতিষ্ঠিত প্রতিষ্ঠানকে সেরা করার অদম্য বাসনা নিয়ে নিরন্তর কাজ করে চলেছেন।</li><li>চেয়ারম্যান: হাফিজুর রহমান এডুকেশন এন্ড হেল্থ ফাউন্ডেশন</li><li>বিবিধ ক্ষেত্র: একজন সফল চলচ্চিত্র ও নাটক প্রযোজক, নির্মাতা ও রচয়িতা। নাটক ও চলচ্চিত্রসমূহ দেশ-বিদেশে প্রদর্শিত হয়ে বহুল প্রশংসিত হয়েছে এবং একাধিক পুরস্কার অর্জন করেছে।</li><li>ভ্রমণ: যুক্তরাজ্য, চীন, সিঙ্গাপুর, থাইল্যান্ড, ইন্দোনেশিয়া, মালয়েশিয়া, ভারত ও সৌদি আরবসহ বিশ্বের বিভিন্ন দেশ ভ্রমণ করেছেন।</li><li>সম্মাননা: শিক্ষাক্ষেত্রে ও সমাজসেবায় অনন্য অবদানের স্বীকৃতিস্বরূপ বিভিন্ন রাষ্ট্রীয়, সামাজিক ও সাংস্কৃতিক সংগঠন কর্তৃক সম্মাননা পদকে ভূষিত।</li><li>অন্যান্য: দেশের বহুল প্রচারিত বিভিন্ন দৈনিকে “একজন হাফিজুর রহমান ও একটি সংগ্রামের গল্প” শিরোনামে বিশেষ কলাম প্রকাশিত হয়েছে।</li></ul><p className="profile-phone">☎ <a href="tel:+8801913251444">০১৯১৩২৫১৪৪৪</a>, <a href="tel:+8801985521614">০১৯৮৫৫২১৬১৪</a></p></div></article><article className="profile reveal" id="p-principal"><img src="/assets/images/people/principal.jpg" alt="প্রফেসর মোঃ হাবিবুর রহমান" loading="lazy" /><div><span className="kicker">অধ্যক্ষ</span><h3>প্রফেসর মোঃ হাবিবুর রহমান</h3><ul><li>বি.কম (সম্মান), এম.কম (হিসাববিজ্ঞান), রাজশাহী বিশ্ববিদ্যালয়</li><li>বিসিএস (সাধারণ শিক্ষা), ১৩তম বিসিএস</li><li>দেশের স্বনামধন্য বিভিন্ন সরকারি কলেজে ৩০ বছর অধ্যাপনার অভিজ্ঞতা</li><li>তিনটি স্বনামধন্য সরকারি কলেজে উপাধ্যক্ষ হিসেবে ৪ বছর দায়িত্ব পালন</li><li>জেলা সদরের বিখ্যাত কলেজে অধ্যক্ষ হিসেবে ৭ বছর দায়িত্ব পালন</li><li>জেলার শ্রেষ্ঠ অধ্যক্ষের সম্মান ৩ বার; শিক্ষায় বিশেষ অবদানের জন্য শেরে বাংলা স্মৃতি পদকপ্রাপ্ত</li></ul><p className="profile-phone">☎ <a href="tel:+8801752895005">০১৭৫২৮৯৫০০৫</a></p></div></article><article className="profile reveal" id="p-vice-principal"><img src="/assets/images/people/vice-principal.jpg" alt="সহযোগী অধ্যাপক শাহনাজ পারভীন" loading="lazy" /><div><span className="kicker">উপাধ্যক্ষ</span><h3>সহযোগী অধ্যাপক শাহনাজ পারভীন</h3><ul><li>বিএসসি (সম্মান), এমএসসি (রসায়ন), রাজশাহী বিশ্ববিদ্যালয়</li><li>বি.এড, এম.এড (শিক্ষা ও গবেষণা ইনস্টিটিউট, ঢাকা বিশ্ববিদ্যালয়)</li><li>এমপিওভুক্ত শিক্ষা প্রতিষ্ঠান থেকে ইনডেক্স হস্তান্তরের মাধ্যমে বর্তমান প্রতিষ্ঠানে যোগদান</li><li>প্রশিক্ষণ: Dissemination of New Curriculum Scheme</li></ul><p className="profile-phone">☎ <a href="tel:+8801753575635">০১৭৫৩৫৭৫৬৩৫</a>, <a href="tel:+8801609883702">০১৬০৯৮৮৩৭০২</a></p></div></article><article className="profile reveal" id="p-director-planning"><img src="/assets/images/people/director-planning.jpg" alt="সহকারী অধ্যাপক খন্দকার এমরান ছাবেরীন" loading="lazy" /><div><span className="kicker">পরিচালক (পরিকল্পনা)</span><h3>সহকারী অধ্যাপক খন্দকার এমরান ছাবেরীন</h3><ul><li>বিএ (সম্মান), এমএ (ইংরেজি), ঢাকা বিশ্ববিদ্যালয়</li><li>বিএড, জাতীয় বিশ্ববিদ্যালয়</li><li>৭ম শিক্ষক নিবন্ধন</li><li>ইনহাউস ট্রেনিং অন মাল্টিমিডিয়া ক্লাস ম্যানেজমেন্ট</li></ul><p className="profile-phone">☎ <a href="tel:+8801629408389">০১৬২৯৪০৮৩৮৯</a></p></div></article><article className="profile reveal" id="p-coordinator"><img src="/assets/images/people/coordinator.jpg" alt="মোহাম্মদ রিয়াজুল হক" loading="lazy" /><div><span className="kicker">কো-অর্ডিনেটর</span><h3>মোহাম্মদ রিয়াজুল হক</h3><ul><li>বিএসএস, এমএসএস (সমাজকল্যাণ ও গবেষণা ইনস্টিটিউট), ঢাকা বিশ্ববিদ্যালয়; বিএড, এমএড</li><li>প্রশিক্ষণ: Dissemination of New Curriculum Scheme; Mental related Childs at SWID, Bangladesh</li></ul><p className="profile-phone">☎ <a href="tel:+8801670058616">০১৬৭০০৫৮৬১৬</a></p></div></article><article className="profile reveal" id="p-director-finance"><img src="/assets/images/people/director-finance.jpg" alt="গোলাম রহমান" loading="lazy" /><div><span className="kicker">পরিচালক (অর্থ)</span><h3>গোলাম রহমান</h3><ul><li>এমএ, ঢাকা বিশ্ববিদ্যালয়; এলএলবি (জাতীয় বিশ্ববিদ্যালয়)</li></ul><p className="profile-phone">☎ <a href="tel:+8801823247680">০১৮২৩২৪৭৬৮০</a>, <a href="tel:+8801749750767">০১৭৪৯৭৫০৭৬৭</a></p></div></article><article className="profile reveal" id="p-shift-college"><img src="/assets/images/people/shift-college.jpg" alt="সহকারী অধ্যাপক নুসরাত জাহান" loading="lazy" /><div><span className="kicker">শিফট ইনচার্জ (কলেজ শাখা)</span><h3>সহকারী অধ্যাপক নুসরাত জাহান</h3><ul><li>বিএ (সম্মান), এমএ (বাংলা), চট্টগ্রাম বিশ্ববিদ্যালয়</li><li>প্রশিক্ষণ: Master Trainer of New Curriculum (Bangla)</li></ul></div></article><article className="profile reveal" id="p-shift-secondary"><img src="/assets/images/people/shift-secondary.jpg" alt="সাদিয়া আফরিন (প্রভাষক)" loading="lazy" /><div><span className="kicker">শিফট ইনচার্জ (নিম্নমাধ্যমিক ও মাধ্যমিক)</span><h3>সাদিয়া আফরিন (প্রভাষক)</h3><ul><li>বিবিএস (সম্মান), এমবিএস (ফিন্যান্স এন্ড ব্যাংকিং), জাতীয় বিশ্ববিদ্যালয়; বিএড</li><li>প্রশিক্ষণ: Dissemination of New Curriculum Scheme</li></ul></div></article><article className="profile reveal" id="p-shift-primary"><img src="/assets/images/people/shift-primary.jpg" alt="জান্নাত-ই-ফারজানা (প্রভাষক)" loading="lazy" /><div><span className="kicker">শিফট ইনচার্জ (প্রাথমিক শাখা)</span><h3>জান্নাত-ই-ফারজানা (প্রভাষক)</h3><ul><li>বি.কম (পাস), এম.কম (হিসাববিজ্ঞান), ঢাকা বিশ্ববিদ্যালয়</li><li>বিএড, এমএড (ঢাকা বিশ্ববিদ্যালয়)</li><li>প্রশিক্ষণ: Dissemination of New Curriculum Scheme</li></ul></div></article><article className="profile reveal" id="p-shift-english"><img src="/assets/images/people/shift-english.jpg" alt="মৌসুমী আক্তার" loading="lazy" /><div><span className="kicker">শিফট ইনচার্জ (ইংরেজি ভার্সন)</span><h3>মৌসুমী আক্তার</h3><ul><li>বিএসএস (সম্মান), এমএসএস (সমাজবিজ্ঞান), ঢাকা বিশ্ববিদ্যালয়</li></ul></div></article></div>{" "}
-<h3 style={{marginTop:'50px'}}>প্রশাসনের অন্যান্য কর্মকর্তাবৃন্দ</h3><div className="chip-grid people-chips"><div className="chip"><span><b>নাসরিন জাহান</b><br /><small>প্রশাসন ও গোয়েন্দা</small></span></div><div className="chip"><span><b>ফারজানা আজমী</b><br /><small>প্রশাসনিক কর্মকর্তা</small></span></div><div className="chip"><span><b>মানিক খন্দকার</b><br /><small>প্রশাসনিক কর্মকর্তা</small></span></div><div className="chip"><span><b>সানজিদা নূর</b><br /><small>হিসাব সহকারী</small></span></div><div className="chip"><span><b>ওমর ফারুক</b><br /><small>কম্পিউটার অপারেটর</small></span></div><div className="chip"><span><b>মোঃ মনির</b><br /><small>কম্পিউটার অপারেটর</small></span></div></div></div></section>{" "}
-<section className="section tight"><div className="wrap"><div className="cta reveal">{" "}
-<div><span className="kicker" style={{color:'var(--gold)'}}>ভর্তি ও তথ্য</span><h2>সন্তান আপনার, দায়িত্ব আমাদের</h2>{" "}
-<p style={{margin:'0'}}>ভর্তি সংক্রান্ত যেকোনো তথ্যের জন্য সরাসরি কল করুন অথবা ক্যাম্পাসে আসুন।</p></div>{" "}
-<div className="actions"><a className="btn" href="/admission">ভর্তি তথ্য <span className="arrow">→</span></a><a className="btn ghost" href="tel:+8801309130642">☎ ০১৩০৯১৩০৬৪২</a></div>{" "}
-</div></div></section>
+      <section className="page-hero">
+        <img
+          src="/assets/images/photos/teachers-staff-group.jpg"
+          alt=""
+          aria-hidden="true"
+        />{" "}
+        <div className="wrap">
+          <div className="crumb">
+            <a href="/">হোম</a>
+            <span>/</span>প্রশাসন
+          </div>
+          <h1>প্রশাসন</h1>
+          <p>পদমর্যাদাক্রম, পরিচালনা পর্ষদ ও প্রশাসনিক কর্মকর্তাবৃন্দ</p>
+        </div>
+      </section>{" "}
+      <section className="section" id="organogram">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <span className="kicker">পদমর্যাদাক্রম</span>
+              <h2>প্রশাসনিক কাঠামো</h2>
+            </div>
+          </div>
+          <div className="org">
+            <div className="org-row">
+              <span className="org-box top">প্রতিষ্ঠাতা চেয়ারম্যান & CEO</span>
+            </div>
+            <div className="org-row">
+              <span className="org-box top">অধ্যক্ষ</span>
+            </div>
+            <div className="org-row">
+              <span className="org-box top">উপাধ্যক্ষ</span>
+            </div>
+            <div className="org-row">
+              <span className="org-box">পরিচালক (পরিকল্পনা)</span>
+            </div>
+            <div className="org-row">
+              <span className="org-box">কো-অর্ডিনেটর</span>
+              <span className="org-box">পরিচালক (অর্থ)</span>
+              <span className="org-box">শিফট ইনচার্জ (কলেজ)</span>
+            </div>
+            <div className="org-row">
+              <span className="org-box">সহকারী অধ্যাপক</span>
+              <span className="org-box">পরীক্ষা নিয়ন্ত্রক</span>
+            </div>
+            <div className="org-row">
+              <span className="org-box">শিফট ইনচার্জ (মাধ্যমিক)</span>
+              <span className="org-box">প্রভাষক</span>
+            </div>
+            <div className="org-row">
+              <span className="org-box">প্রশাসনিক কর্মকর্তা</span>
+              <span className="org-box">সিনিয়র শিক্ষক</span>
+              <span className="org-box">
+                শিফট ইনচার্জ (প্রাথমিক / ইংরেজি ভার্সন)
+              </span>
+              <span className="org-box">প্রদর্শক</span>
+            </div>
+            <div className="org-row">
+              <span className="org-box">ফ্লোর ম্যানেজমেন্ট</span>
+              <span className="org-box">সহকারী শিক্ষক</span>
+              <span className="org-box">সহকারী লাইব্রেরিয়ান</span>
+            </div>
+            <div className="org-row">
+              <span className="org-box">অফিস সহকারী</span>
+              <span className="org-box">কম্পিউটার অপারেটর</span>
+              <span className="org-box">ড্রাইভার</span>
+            </div>
+            <div className="org-row">
+              <span className="org-box">নিরাপত্তা কর্মী</span>
+              <span className="org-box">আয়া</span>
+              <span className="org-box">পিয়ন</span>
+              <span className="org-box">পরিচ্ছন্নতা কর্মী</span>
+            </div>
+          </div>
+        </div>
+      </section>{" "}
+      <section className="section soft" id="governing">
+        <div className="wrap split" style={{ alignItems: "start" }}>
+          {" "}
+          <div className="reveal">
+            <div className="section-head">
+              <div>
+                <span className="kicker">পরিচালনা পর্ষদ</span>
+                <h2>পরিচালনা পর্ষদের গঠন</h2>
+              </div>
+            </div>{" "}
+            <p>
+              রায়হান স্কুল এন্ড কলেজ (EIIN: ১৩০৬৪২) “দি সোসাইটি রেজিস্ট্রেশন
+              এ্যাক্ট-১৮৬০”-এর বিধান মোতাবেক “হাফিজুর রহমান এডুকেশন এন্ড হেল্থ
+              ফাউন্ডেশন”-এর সংঘ স্মারক অনুযায়ী প্রতিষ্ঠিত ও স্ব-অর্থায়নে পরিচালিত একটি
+              অনন্য শিক্ষা প্রতিষ্ঠান। এ প্রতিষ্ঠানের পরিচালনা পর্ষদ ফাউন্ডেশন পরিচালিত
+              শিক্ষা প্রতিষ্ঠানের বিধান মোতাবেক গঠিত হয়। পর্ষদ গঠনের পর প্রথমে
+              ফাউন্ডেশনের কার্যনির্বাহী পরিষদের অনুমোদন এবং পরবর্তীতে মাধ্যমিক ও উচ্চ
+              মাধ্যমিক শিক্ষা বোর্ডের অনুমোদন ও প্রজ্ঞাপন/অফিস আদেশ জারি সাপেক্ষে
+              কার্যকর হয়।
+            </p>
+          </div>{" "}
+          <div className="reveal">
+            <div className="table-wrap">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>পদ</th>
+                    <th>সদস্য</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <b>সভাপতি</b>
+                    </td>
+                    <td>প্রতিষ্ঠাতা চেয়ারম্যান & CEO জনাব মোঃ হাফিজুর রহমান</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <b>শিক্ষক প্রতিনিধি (০২ জন)</b>
+                    </td>
+                    <td>শাহনাজ পারভীন (উপাধ্যক্ষ); রীপা পাল (সহকারী অধ্যাপক)</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <b>অভিভাবক প্রতিনিধি (০৩ জন)</b>
+                    </td>
+                    <td>মোঃ রিয়াদ কবির; মোঃ ওসমান হারুন; রুমা চৌহান</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <b>বিদ্যোৎসাহী সদস্য</b>
+                    </td>
+                    <td>জনাব মোঃ তারিকুর রহমান</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <b>সদস্য সচিব</b>
+                    </td>
+                    <td>অধ্যক্ষ প্রফেসর মোঃ হাবিবুর রহমান</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>{" "}
+        </div>
+      </section>{" "}
+      <section className="section" id="profiles">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <span className="kicker">প্রোফাইল</span>
+              <h2>প্রশাসনিক কর্মকর্তাবৃন্দ</h2>
+            </div>
+          </div>
+          <div className="profiles">
+            <article className="profile reveal" id="p-founder">
+              <img
+                src="/assets/images/people/founder.jpg"
+                alt="মোঃ হাফিজুর রহমান"
+                loading="lazy"
+              />
+              <div>
+                <span className="kicker">প্রতিষ্ঠাতা চেয়ারম্যান & CEO</span>
+                <h3>মোঃ হাফিজুর রহমান</h3>
+                <ul>
+                  <li>
+                    বিশিষ্ট শিক্ষানুরাগী, সমাজসেবক, স্বপ্নদ্রষ্টা ও একজন অনুসরণীয়
+                    ব্যক্তিত্ব। আলোকিত মানুষ গড়ার দৃঢ় প্রত্যয় ও স্বীয় প্রতিষ্ঠিত
+                    প্রতিষ্ঠানকে সেরা করার অদম্য বাসনা নিয়ে নিরন্তর কাজ করে চলেছেন।
+                  </li>
+                  <li>চেয়ারম্যান: হাফিজুর রহমান এডুকেশন এন্ড হেল্থ ফাউন্ডেশন</li>
+                  <li>
+                    বিবিধ ক্ষেত্র: একজন সফল চলচ্চিত্র ও নাটক প্রযোজক, নির্মাতা ও
+                    রচয়িতা। নাটক ও চলচ্চিত্রসমূহ দেশ-বিদেশে প্রদর্শিত হয়ে বহুল প্রশংসিত
+                    হয়েছে এবং একাধিক পুরস্কার অর্জন করেছে।
+                  </li>
+                  <li>
+                    ভ্রমণ: যুক্তরাজ্য, চীন, সিঙ্গাপুর, থাইল্যান্ড, ইন্দোনেশিয়া,
+                    মালয়েশিয়া, ভারত ও সৌদি আরবসহ বিশ্বের বিভিন্ন দেশ ভ্রমণ করেছেন।
+                  </li>
+                  <li>
+                    সম্মাননা: শিক্ষাক্ষেত্রে ও সমাজসেবায় অনন্য অবদানের স্বীকৃতিস্বরূপ
+                    বিভিন্ন রাষ্ট্রীয়, সামাজিক ও সাংস্কৃতিক সংগঠন কর্তৃক সম্মাননা পদকে
+                    ভূষিত।
+                  </li>
+                  <li>
+                    অন্যান্য: দেশের বহুল প্রচারিত বিভিন্ন দৈনিকে “একজন হাফিজুর রহমান ও
+                    একটি সংগ্রামের গল্প” শিরোনামে বিশেষ কলাম প্রকাশিত হয়েছে।
+                  </li>
+                </ul>
+                <p className="profile-phone">
+                  ☎ <a href="tel:+8801913251444">০১৯১৩২৫১৪৪৪</a>,{" "}
+                  <a href="tel:+8801985521614">০১৯৮৫৫২১৬১৪</a>
+                </p>
+              </div>
+            </article>
+            <article className="profile reveal" id="p-principal">
+              <img
+                src="/assets/images/people/principal.jpg"
+                alt="প্রফেসর মোঃ হাবিবুর রহমান"
+                loading="lazy"
+              />
+              <div>
+                <span className="kicker">অধ্যক্ষ</span>
+                <h3>প্রফেসর মোঃ হাবিবুর রহমান</h3>
+                <ul>
+                  <li>
+                    বি.কম (সম্মান), এম.কম (হিসাববিজ্ঞান), রাজশাহী বিশ্ববিদ্যালয়
+                  </li>
+                  <li>বিসিএস (সাধারণ শিক্ষা), ১৩তম বিসিএস</li>
+                  <li>
+                    দেশের স্বনামধন্য বিভিন্ন সরকারি কলেজে ৩০ বছর অধ্যাপনার অভিজ্ঞতা
+                  </li>
+                  <li>
+                    তিনটি স্বনামধন্য সরকারি কলেজে উপাধ্যক্ষ হিসেবে ৪ বছর দায়িত্ব পালন
+                  </li>
+                  <li>
+                    জেলা সদরের বিখ্যাত কলেজে অধ্যক্ষ হিসেবে ৭ বছর দায়িত্ব পালন
+                  </li>
+                  <li>
+                    জেলার শ্রেষ্ঠ অধ্যক্ষের সম্মান ৩ বার; শিক্ষায় বিশেষ অবদানের জন্য
+                    শেরে বাংলা স্মৃতি পদকপ্রাপ্ত
+                  </li>
+                </ul>
+                <p className="profile-phone">
+                  ☎ <a href="tel:+8801752895005">০১৭৫২৮৯৫০০৫</a>
+                </p>
+              </div>
+            </article>
+            <article className="profile reveal" id="p-vice-principal">
+              <img
+                src="/assets/images/people/vice-principal.jpg"
+                alt="সহযোগী অধ্যাপক শাহনাজ পারভীন"
+                loading="lazy"
+              />
+              <div>
+                <span className="kicker">উপাধ্যক্ষ</span>
+                <h3>সহযোগী অধ্যাপক শাহনাজ পারভীন</h3>
+                <ul>
+                  <li>বিএসসি (সম্মান), এমএসসি (রসায়ন), রাজশাহী বিশ্ববিদ্যালয়</li>
+                  <li>
+                    বি.এড, এম.এড (শিক্ষা ও গবেষণা ইনস্টিটিউট, ঢাকা বিশ্ববিদ্যালয়)
+                  </li>
+                  <li>
+                    এমপিওভুক্ত শিক্ষা প্রতিষ্ঠান থেকে ইনডেক্স হস্তান্তরের মাধ্যমে বর্তমান
+                    প্রতিষ্ঠানে যোগদান
+                  </li>
+                  <li>প্রশিক্ষণ: Dissemination of New Curriculum Scheme</li>
+                </ul>
+                <p className="profile-phone">
+                  ☎ <a href="tel:+8801753575635">০১৭৫৩৫৭৫৬৩৫</a>,{" "}
+                  <a href="tel:+8801609883702">০১৬০৯৮৮৩৭০২</a>
+                </p>
+              </div>
+            </article>
+            <article className="profile reveal" id="p-director-planning">
+              <img
+                src="/assets/images/people/director-planning.jpg"
+                alt="সহকারী অধ্যাপক খন্দকার এমরান ছাবেরীন"
+                loading="lazy"
+              />
+              <div>
+                <span className="kicker">পরিচালক (পরিকল্পনা)</span>
+                <h3>সহকারী অধ্যাপক খন্দকার এমরান ছাবেরীন</h3>
+                <ul>
+                  <li>বিএ (সম্মান), এমএ (ইংরেজি), ঢাকা বিশ্ববিদ্যালয়</li>
+                  <li>বিএড, জাতীয় বিশ্ববিদ্যালয়</li>
+                  <li>৭ম শিক্ষক নিবন্ধন</li>
+                  <li>ইনহাউস ট্রেনিং অন মাল্টিমিডিয়া ক্লাস ম্যানেজমেন্ট</li>
+                </ul>
+                <p className="profile-phone">
+                  ☎ <a href="tel:+8801629408389">০১৬২৯৪০৮৩৮৯</a>
+                </p>
+              </div>
+            </article>
+            <article className="profile reveal" id="p-coordinator">
+              <img
+                src="/assets/images/people/coordinator.jpg"
+                alt="মোহাম্মদ রিয়াজুল হক"
+                loading="lazy"
+              />
+              <div>
+                <span className="kicker">কো-অর্ডিনেটর</span>
+                <h3>মোহাম্মদ রিয়াজুল হক</h3>
+                <ul>
+                  <li>
+                    বিএসএস, এমএসএস (সমাজকল্যাণ ও গবেষণা ইনস্টিটিউট), ঢাকা
+                    বিশ্ববিদ্যালয়; বিএড, এমএড
+                  </li>
+                  <li>
+                    প্রশিক্ষণ: Dissemination of New Curriculum Scheme; Mental
+                    related Childs at SWID, Bangladesh
+                  </li>
+                </ul>
+                <p className="profile-phone">
+                  ☎ <a href="tel:+8801670058616">০১৬৭০০৫৮৬১৬</a>
+                </p>
+              </div>
+            </article>
+            <article className="profile reveal" id="p-director-finance">
+              <img
+                src="/assets/images/people/director-finance.jpg"
+                alt="গোলাম রহমান"
+                loading="lazy"
+              />
+              <div>
+                <span className="kicker">পরিচালক (অর্থ)</span>
+                <h3>গোলাম রহমান</h3>
+                <ul>
+                  <li>এমএ, ঢাকা বিশ্ববিদ্যালয়; এলএলবি (জাতীয় বিশ্ববিদ্যালয়)</li>
+                </ul>
+                <p className="profile-phone">
+                  ☎ <a href="tel:+8801823247680">০১৮২৩২৪৭৬৮০</a>,{" "}
+                  <a href="tel:+8801749750767">০১৭৪৯৭৫০৭৬৭</a>
+                </p>
+              </div>
+            </article>
+            <article className="profile reveal" id="p-shift-college">
+              <img
+                src="/assets/images/people/shift-college.jpg"
+                alt="সহকারী অধ্যাপক নুসরাত জাহান"
+                loading="lazy"
+              />
+              <div>
+                <span className="kicker">শিফট ইনচার্জ (কলেজ শাখা)</span>
+                <h3>সহকারী অধ্যাপক নুসরাত জাহান</h3>
+                <ul>
+                  <li>বিএ (সম্মান), এমএ (বাংলা), চট্টগ্রাম বিশ্ববিদ্যালয়</li>
+                  <li>প্রশিক্ষণ: Master Trainer of New Curriculum (Bangla)</li>
+                </ul>
+              </div>
+            </article>
+            <article className="profile reveal" id="p-shift-secondary">
+              <img
+                src="/assets/images/people/shift-secondary.jpg"
+                alt="সাদিয়া আফরিন (প্রভাষক)"
+                loading="lazy"
+              />
+              <div>
+                <span className="kicker">
+                  শিফট ইনচার্জ (নিম্নমাধ্যমিক ও মাধ্যমিক)
+                </span>
+                <h3>সাদিয়া আফরিন (প্রভাষক)</h3>
+                <ul>
+                  <li>
+                    বিবিএস (সম্মান), এমবিএস (ফিন্যান্স এন্ড ব্যাংকিং), জাতীয়
+                    বিশ্ববিদ্যালয়; বিএড
+                  </li>
+                  <li>প্রশিক্ষণ: Dissemination of New Curriculum Scheme</li>
+                </ul>
+              </div>
+            </article>
+            <article className="profile reveal" id="p-shift-primary">
+              <img
+                src="/assets/images/people/shift-primary.jpg"
+                alt="জান্নাত-ই-ফারজানা (প্রভাষক)"
+                loading="lazy"
+              />
+              <div>
+                <span className="kicker">শিফট ইনচার্জ (প্রাথমিক শাখা)</span>
+                <h3>জান্নাত-ই-ফারজানা (প্রভাষক)</h3>
+                <ul>
+                  <li>বি.কম (পাস), এম.কম (হিসাববিজ্ঞান), ঢাকা বিশ্ববিদ্যালয়</li>
+                  <li>বিএড, এমএড (ঢাকা বিশ্ববিদ্যালয়)</li>
+                  <li>প্রশিক্ষণ: Dissemination of New Curriculum Scheme</li>
+                </ul>
+              </div>
+            </article>
+            <article className="profile reveal" id="p-shift-english">
+              <img
+                src="/assets/images/people/shift-english.jpg"
+                alt="মৌসুমী আক্তার"
+                loading="lazy"
+              />
+              <div>
+                <span className="kicker">শিফট ইনচার্জ (ইংরেজি ভার্সন)</span>
+                <h3>মৌসুমী আক্তার</h3>
+                <ul>
+                  <li>বিএসএস (সম্মান), এমএসএস (সমাজবিজ্ঞান), ঢাকা বিশ্ববিদ্যালয়</li>
+                </ul>
+              </div>
+            </article>
+          </div>{" "}
+          <h3 style={{ marginTop: "50px" }}>প্রশাসনের অন্যান্য কর্মকর্তাবৃন্দ</h3>
+          <div className="chip-grid people-chips">
+            <div className="chip">
+              <span>
+                <b>নাসরিন জাহান</b>
+                <br />
+                <small>প্রশাসন ও গোয়েন্দা</small>
+              </span>
+            </div>
+            <div className="chip">
+              <span>
+                <b>ফারজানা আজমী</b>
+                <br />
+                <small>প্রশাসনিক কর্মকর্তা</small>
+              </span>
+            </div>
+            <div className="chip">
+              <span>
+                <b>মানিক খন্দকার</b>
+                <br />
+                <small>প্রশাসনিক কর্মকর্তা</small>
+              </span>
+            </div>
+            <div className="chip">
+              <span>
+                <b>সানজিদা নূর</b>
+                <br />
+                <small>হিসাব সহকারী</small>
+              </span>
+            </div>
+            <div className="chip">
+              <span>
+                <b>ওমর ফারুক</b>
+                <br />
+                <small>কম্পিউটার অপারেটর</small>
+              </span>
+            </div>
+            <div className="chip">
+              <span>
+                <b>মোঃ মনির</b>
+                <br />
+                <small>কম্পিউটার অপারেটর</small>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>{" "}
+      <section className="section tight">
+        <div className="wrap">
+          <div className="cta reveal">
+            {" "}
+            <div>
+              <span className="kicker" style={{ color: "var(--gold)" }}>
+                ভর্তি ও তথ্য
+              </span>
+              <h2>সন্তান আপনার, দায়িত্ব আমাদের</h2>{" "}
+              <p style={{ margin: "0" }}>
+                ভর্তি সংক্রান্ত যেকোনো তথ্যের জন্য সরাসরি কল করুন অথবা ক্যাম্পাসে আসুন।
+              </p>
+            </div>{" "}
+            <div className="actions">
+              <a className="btn" href="/admission">
+                ভর্তি তথ্য <span className="arrow">→</span>
+              </a>
+              <a className="btn ghost" href="tel:+8801309130642">
+                ☎ ০১৩০৯১৩০৬৪২
+              </a>
+            </div>{" "}
+          </div>
+        </div>
+      </section>
     </>
   );
 }

@@ -6,16 +6,281 @@ type Props = { active: Page; switchHref: string };
 
 export default function HeaderBn({ active, switchHref }: Props) {
   return (
-<header className="site-header">{" "}
-<div className="wrap header-inner">{" "}
-<a className="brand" href="/" aria-label="রায়হান স্কুল এন্ড কলেজ">{" "}
-<img src="/assets/images/logo-circle-180.png" alt="রায়হান স্কুল এন্ড কলেজ লোগো" width="60" height="60" />{" "}
-<span className="brand-text"><strong>রায়হান স্কুল এন্ড কলেজ</strong><small>An institution committed to building enlightened individuals</small></span>{" "}
-</a>{" "}
-<nav className="main-nav" aria-label="প্রধান মেনু"><ul><li className="has-drop"><a href="/" className={menuClass(active, 0)}>হোম<span className="caret"></span></a><button type="button" className="drop-toggle" aria-expanded="false" aria-label="হোম মেনু"><span className="caret"></span></button><ul className="dropdown"><li><a href="/">হোম</a></li><li><a href="/messages">বাণী</a></li></ul></li><li className="has-drop"><a href="/about" className={menuClass(active, 1)}>আমাদের সম্পর্কে<span className="caret"></span></a><button type="button" className="drop-toggle" aria-expanded="false" aria-label="আমাদের সম্পর্কে মেনু"><span className="caret"></span></button><ul className="dropdown"><li><a href="/about">আমাদের সম্পর্কে</a></li><li><a href="/about#intro">প্রতিষ্ঠান পরিচিতি</a></li><li><a href="/about#facilities">সুবিধাসমূহ</a></li><li><a href="/about#why">কেন রায়হান স্কুল এন্ড কলেজ</a></li><li><a href="/about#vision">লক্ষ্য ও উদ্দেশ্য</a></li><li><a href="/about#future">ভবিষ্যৎ পরিকল্পনা</a></li><li><a href="/messages">বাণী</a></li></ul></li><li className="has-drop"><a href="/administration" className={menuClass(active, 2)}>প্রশাসন<span className="caret"></span></a><button type="button" className="drop-toggle" aria-expanded="false" aria-label="প্রশাসন মেনু"><span className="caret"></span></button><ul className="dropdown"><li><a href="/administration">প্রশাসন</a></li><li><a href="/administration#organogram">পদমর্যাদাক্রম</a></li><li><a href="/administration#governing">পরিচালনা পর্ষদ</a></li><li><a href="/administration#profiles">প্রশাসনিক কর্মকর্তাবৃন্দ</a></li><li><a href="/teachers">শিক্ষকবৃন্দ</a></li></ul></li><li className="has-drop"><a href="/academics" className={menuClass(active, 3)}>একাডেমিক<span className="caret"></span></a><button type="button" className="drop-toggle" aria-expanded="false" aria-label="একাডেমিক মেনু"><span className="caret"></span></button><ul className="dropdown"><li><a href="/academics">একাডেমিক</a></li><li><a href="/academics#intro">একাডেমিক কার্যক্রম</a></li><li><a href="/academics#exams">পরীক্ষা ও মূল্যায়ন</a></li><li><a href="/academics#public">পাবলিক পরীক্ষা</a></li><li><a href="/academics#homework">বাড়ির কাজ ও শ্রেণির কাজ</a></li><li><a href="/curriculum">কারিকুলাম কাঠামো</a></li><li><a href="/teachers">শিক্ষকবৃন্দ</a></li><li><a href="/rules">নিয়ম-কানুন</a></li></ul></li><li className="has-drop"><a href="/admission" className={menuClass(active, 4)}>ভর্তি<span className="caret"></span></a><button type="button" className="drop-toggle" aria-expanded="false" aria-label="ভর্তি মেনু"><span className="caret"></span></button><ul className="dropdown"><li><a href="/admission">ভর্তি</a></li><li><a href="/admission#info">ভর্তি সংক্রান্ত তথ্য</a></li><li><a href="/admission#timing">বয়সসীমা ও সময়সূচি</a></li><li><a href="/admission#subjects">পাঠ্য বিষয়সমূহ</a></li><li><a href="/admission#form">ভর্তি ফরম</a></li><li><a href="/admission#tc">TC ভর্তি</a></li></ul></li><li className="has-drop"><a href="/activities" className={menuClass(active, 5)}>সহশিক্ষা<span className="caret"></span></a><button type="button" className="drop-toggle" aria-expanded="false" aria-label="সহশিক্ষা মেনু"><span className="caret"></span></button><ul className="dropdown"><li><a href="/activities">সহশিক্ষা</a></li><li><a href="/activities#clubs">ক্লাবসমূহ</a></li><li><a href="/activities#others">খেলাধুলা</a></li><li><a href="/library">লাইব্রেরি</a></li><li><a href="/auditorium">মিলনায়তন</a></li></ul></li><li><a href="/gallery" className={menuClass(active, 6)}>গ্যালারি</a></li><li className="has-drop"><a href="/notice" className={menuClass(active, 7)}>নোটিস<span className="caret"></span></a><button type="button" className="drop-toggle" aria-expanded="false" aria-label="নোটিস মেনু"><span className="caret"></span></button><ul className="dropdown"><li><a href="/notice">নোটিস</a></li><li><a href="/notice">নোটিস বোর্ড</a></li><li><a href="/vacancy">নিয়োগ</a></li></ul></li><li><a href="/contact" className={menuClass(active, 8)}>যোগাযোগ</a></li><li className="btn-apply"><a className="btn green" href="/portal/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><path d="m10 17 5-5-5-5M15 12H3"></path></svg>লগ-ইন</a></li></ul></nav>{" "}
-<a className="lang-pill" href={switchHref} data-lang-switch="" aria-label="English">EN</a>{" "}
-<button className="menu-toggle" aria-label="মেনু" aria-expanded="false"><span></span></button>{" "}
-</div>{" "}
-</header>
+    <header className="site-header">
+      {" "}
+      <div className="wrap header-inner">
+        {" "}
+        <a className="brand" href="/" aria-label="রায়হান স্কুল এন্ড কলেজ">
+          {" "}
+          <img
+            src="/assets/images/logo-circle-180.png"
+            alt="রায়হান স্কুল এন্ড কলেজ লোগো"
+            width="60"
+            height="60"
+          />{" "}
+          <span className="brand-text">
+            <strong>রায়হান স্কুল এন্ড কলেজ</strong>
+            <small>
+              An institution committed to building enlightened individuals
+            </small>
+          </span>{" "}
+        </a>{" "}
+        <nav className="main-nav" aria-label="প্রধান মেনু">
+          <ul>
+            <li className="has-drop">
+              <a href="/" className={menuClass(active, 0)}>
+                হোম<span className="caret"></span>
+              </a>
+              <button
+                type="button"
+                className="drop-toggle"
+                aria-expanded="false"
+                aria-label="হোম মেনু"
+              >
+                <span className="caret"></span>
+              </button>
+              <ul className="dropdown">
+                <li>
+                  <a href="/">হোম</a>
+                </li>
+                <li>
+                  <a href="/messages">বাণী</a>
+                </li>
+              </ul>
+            </li>
+            <li className="has-drop">
+              <a href="/about" className={menuClass(active, 1)}>
+                আমাদের সম্পর্কে<span className="caret"></span>
+              </a>
+              <button
+                type="button"
+                className="drop-toggle"
+                aria-expanded="false"
+                aria-label="আমাদের সম্পর্কে মেনু"
+              >
+                <span className="caret"></span>
+              </button>
+              <ul className="dropdown">
+                <li>
+                  <a href="/about">আমাদের সম্পর্কে</a>
+                </li>
+                <li>
+                  <a href="/about#intro">প্রতিষ্ঠান পরিচিতি</a>
+                </li>
+                <li>
+                  <a href="/about#facilities">সুবিধাসমূহ</a>
+                </li>
+                <li>
+                  <a href="/about#why">কেন রায়হান স্কুল এন্ড কলেজ</a>
+                </li>
+                <li>
+                  <a href="/about#vision">লক্ষ্য ও উদ্দেশ্য</a>
+                </li>
+                <li>
+                  <a href="/about#future">ভবিষ্যৎ পরিকল্পনা</a>
+                </li>
+                <li>
+                  <a href="/messages">বাণী</a>
+                </li>
+              </ul>
+            </li>
+            <li className="has-drop">
+              <a href="/administration" className={menuClass(active, 2)}>
+                প্রশাসন<span className="caret"></span>
+              </a>
+              <button
+                type="button"
+                className="drop-toggle"
+                aria-expanded="false"
+                aria-label="প্রশাসন মেনু"
+              >
+                <span className="caret"></span>
+              </button>
+              <ul className="dropdown">
+                <li>
+                  <a href="/administration">প্রশাসন</a>
+                </li>
+                <li>
+                  <a href="/administration#organogram">পদমর্যাদাক্রম</a>
+                </li>
+                <li>
+                  <a href="/administration#governing">পরিচালনা পর্ষদ</a>
+                </li>
+                <li>
+                  <a href="/administration#profiles">প্রশাসনিক কর্মকর্তাবৃন্দ</a>
+                </li>
+                <li>
+                  <a href="/teachers">শিক্ষকবৃন্দ</a>
+                </li>
+              </ul>
+            </li>
+            <li className="has-drop">
+              <a href="/academics" className={menuClass(active, 3)}>
+                একাডেমিক<span className="caret"></span>
+              </a>
+              <button
+                type="button"
+                className="drop-toggle"
+                aria-expanded="false"
+                aria-label="একাডেমিক মেনু"
+              >
+                <span className="caret"></span>
+              </button>
+              <ul className="dropdown">
+                <li>
+                  <a href="/academics">একাডেমিক</a>
+                </li>
+                <li>
+                  <a href="/academics#intro">একাডেমিক কার্যক্রম</a>
+                </li>
+                <li>
+                  <a href="/academics#exams">পরীক্ষা ও মূল্যায়ন</a>
+                </li>
+                <li>
+                  <a href="/academics#public">পাবলিক পরীক্ষা</a>
+                </li>
+                <li>
+                  <a href="/academics#homework">বাড়ির কাজ ও শ্রেণির কাজ</a>
+                </li>
+                <li>
+                  <a href="/curriculum">কারিকুলাম কাঠামো</a>
+                </li>
+                <li>
+                  <a href="/teachers">শিক্ষকবৃন্দ</a>
+                </li>
+                <li>
+                  <a href="/rules">নিয়ম-কানুন</a>
+                </li>
+              </ul>
+            </li>
+            <li className="has-drop">
+              <a href="/admission" className={menuClass(active, 4)}>
+                ভর্তি<span className="caret"></span>
+              </a>
+              <button
+                type="button"
+                className="drop-toggle"
+                aria-expanded="false"
+                aria-label="ভর্তি মেনু"
+              >
+                <span className="caret"></span>
+              </button>
+              <ul className="dropdown">
+                <li>
+                  <a href="/admission">ভর্তি</a>
+                </li>
+                <li>
+                  <a href="/admission#info">ভর্তি সংক্রান্ত তথ্য</a>
+                </li>
+                <li>
+                  <a href="/admission#timing">বয়সসীমা ও সময়সূচি</a>
+                </li>
+                <li>
+                  <a href="/admission#subjects">পাঠ্য বিষয়সমূহ</a>
+                </li>
+                <li>
+                  <a href="/admission#form">ভর্তি ফরম</a>
+                </li>
+                <li>
+                  <a href="/admission#tc">TC ভর্তি</a>
+                </li>
+              </ul>
+            </li>
+            <li className="has-drop">
+              <a href="/activities" className={menuClass(active, 5)}>
+                সহশিক্ষা<span className="caret"></span>
+              </a>
+              <button
+                type="button"
+                className="drop-toggle"
+                aria-expanded="false"
+                aria-label="সহশিক্ষা মেনু"
+              >
+                <span className="caret"></span>
+              </button>
+              <ul className="dropdown">
+                <li>
+                  <a href="/activities">সহশিক্ষা</a>
+                </li>
+                <li>
+                  <a href="/activities#clubs">ক্লাবসমূহ</a>
+                </li>
+                <li>
+                  <a href="/activities#others">খেলাধুলা</a>
+                </li>
+                <li>
+                  <a href="/library">লাইব্রেরি</a>
+                </li>
+                <li>
+                  <a href="/auditorium">মিলনায়তন</a>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <a href="/gallery" className={menuClass(active, 6)}>
+                গ্যালারি
+              </a>
+            </li>
+            <li className="has-drop">
+              <a href="/notice" className={menuClass(active, 7)}>
+                নোটিস<span className="caret"></span>
+              </a>
+              <button
+                type="button"
+                className="drop-toggle"
+                aria-expanded="false"
+                aria-label="নোটিস মেনু"
+              >
+                <span className="caret"></span>
+              </button>
+              <ul className="dropdown">
+                <li>
+                  <a href="/notice">নোটিস</a>
+                </li>
+                <li>
+                  <a href="/notice">নোটিস বোর্ড</a>
+                </li>
+                <li>
+                  <a href="/vacancy">নিয়োগ</a>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <a href="/contact" className={menuClass(active, 8)}>
+                যোগাযোগ
+              </a>
+            </li>
+            <li className="btn-apply">
+              <a className="btn green" href="/portal/">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                  <path d="m10 17 5-5-5-5M15 12H3"></path>
+                </svg>
+                লগ-ইন
+              </a>
+            </li>
+          </ul>
+        </nav>{" "}
+        <a
+          className="lang-pill"
+          href={switchHref}
+          data-lang-switch=""
+          aria-label="English"
+        >
+          EN
+        </a>{" "}
+        <button className="menu-toggle" aria-label="মেনু" aria-expanded="false">
+          <span></span>
+        </button>{" "}
+      </div>{" "}
+    </header>
   );
 }

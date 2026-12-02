@@ -74,3 +74,8 @@ Entry format:
 - At the user's request, the seven dropdown words (Home, About, Administration, Academics, Admission, Co-curricular, Notice) in `HeaderBn.tsx` and `HeaderEn.tsx` are now links to their page (the first dropdown item). This differs from the old site, where they were buttons.
 - Mobile: a separate caret button (`.drop-toggle`) opens the submenu, so `site-behaviors.ts` needs no change. Styles are in `web/public/site-fixes.css`; `style.css` is unchanged.
 - Checked in Chrome: clicking "About" opens `/en/about` with About active. The caret button is hidden on desktop. In a 375px frame, the caret opens the dropdown and `aria-expanded` becomes true. `tsc` is clean and 29/29 tests pass.
+
+## Chore: format generated pages with Prettier (2026-12-03)
+- Added `prettier` (dev, root). The root `convert` script now runs `prettier --write` on `web/src/pages/site` and `web/src/components/site` after `tools/convert-site.mjs`, so the pages stay readable after every conversion.
+- Formatted all 34 pages, `pages.ts`, `routes.ts` and the 6 layout parts. A second `npm run convert` changes nothing.
+- Checked: the prerendered HTML of all 34 pages is the same as before. The only difference was React's empty `<!-- -->` text marker, which is not visible, once whitespace is collapsed the way the browser does. Tests pass 29/29 and `tsc` is clean.

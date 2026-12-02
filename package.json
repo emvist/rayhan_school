@@ -4,12 +4,13 @@
   "type": "module",
   "scripts": {
     "copy-assets": "node tools/copy-assets.mjs",
-    "convert": "node tools/convert-site.mjs",
+    "convert": "node tools/convert-site.mjs && prettier --write --log-level warn web/src/pages/site web/src/components/site",
     "test": "vitest run"
   },
   "devDependencies": {
     "jsdom": "^29.1.1",
     "node-html-parser": "^9.0.7",
+    "prettier": "^3.10.1",
     "vitest": "^5.1.2"
   }
 }

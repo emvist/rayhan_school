@@ -6,14 +6,106 @@ export const meta = () => pageMeta("bn", "notice");
 export default function Page() {
   return (
     <>
-<section className="page-hero"><img src="/assets/images/photos/auditorium-podium.jpg" alt="" aria-hidden="true" />{" "}
-<div className="wrap"><div className="crumb"><a href="/">হোম</a><span>/</span>নোটিস</div><h1>নোটিস</h1><p>প্রতিষ্ঠান কর্তৃক জারিকৃত বিভিন্ন নোটিস যথাসময়ে এখানে আপলোড করা হবে</p></div></section>{" "}
-<section className="section"><div className="wrap content-grid"><div>{" "}
-<div data-notice-feed=""></div>{" "}
-<ul className="notice-list"><li><a className="notice-item" href="/notice"><span className="notice-date"><b>নভে</b><span>২০২৬</span></span><span><h4>ঐতিহাসিক ৭ই নভেম্বর — জাতীয় বিপ্লব ও সংহতি দিবস উদযাপন</h4></span></a></li><li><a className="notice-item" href="/notice"><span className="notice-date"><b>সেপ্টে</b><span>২০২৬</span></span><span><h4>জ্ঞান ও উদ্ভাবন উৎসব ২০২৬ — বিজ্ঞান প্রকল্প ও পোস্টার প্রদর্শনী</h4></span></a></li><li><a className="notice-item" href="/notice"><span className="notice-date"><b>আগস্ট</b><span>২০২৬</span></span><span><h4>সাংস্কৃতিক সপ্তাহ ২০২৬ — বিজয়ীদের পুরস্কার বিতরণ, কলেজ অডিটোরিয়াম</h4></span></a></li><li><a className="notice-item" href="/notice"><span className="notice-date"><b>ভর্তি</b><span>চলমান</span></span><span><h4>প্লে গ্রুপ ব্যতীত অন্যান্য শ্রেণিতে আসন খালি থাকা সাপেক্ষে বিজ্ঞপ্তির পর ভর্তির আবেদন</h4></span></a></li></ul>{" "}
-<p className="note" style={{marginTop:'22px'}}>নোটিসের PDF কপি ও বিস্তারিত তথ্যের জন্য অফিসে যোগাযোগ করুন: <a href="tel:+8801309130642">০১৩০৯১৩০৬৪২</a>, <a href="tel:+8801613684007">০১৬১৩৬৮৪০০৭</a></p></div>{" "}
-<aside className="sticky"><div className="panel"><h3>আরও দেখুন</h3><ul className="side-nav"><li><a href="/admission">ভর্তি তথ্য</a></li><li><a href="/academics#calendar">শিক্ষাবর্ষ ও রুটিন</a></li><li><a href="/vacancy">নিয়োগ</a></li></ul></div></aside>{" "}
-</div></section>
+      <section className="page-hero">
+        <img
+          src="/assets/images/photos/auditorium-podium.jpg"
+          alt=""
+          aria-hidden="true"
+        />{" "}
+        <div className="wrap">
+          <div className="crumb">
+            <a href="/">হোম</a>
+            <span>/</span>নোটিস
+          </div>
+          <h1>নোটিস</h1>
+          <p>প্রতিষ্ঠান কর্তৃক জারিকৃত বিভিন্ন নোটিস যথাসময়ে এখানে আপলোড করা হবে</p>
+        </div>
+      </section>{" "}
+      <section className="section">
+        <div className="wrap content-grid">
+          <div>
+            {" "}
+            <div data-notice-feed=""></div>{" "}
+            <ul className="notice-list">
+              <li>
+                <a className="notice-item" href="/notice">
+                  <span className="notice-date">
+                    <b>নভে</b>
+                    <span>২০২৬</span>
+                  </span>
+                  <span>
+                    <h4>
+                      ঐতিহাসিক ৭ই নভেম্বর — জাতীয় বিপ্লব ও সংহতি দিবস উদযাপন
+                    </h4>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a className="notice-item" href="/notice">
+                  <span className="notice-date">
+                    <b>সেপ্টে</b>
+                    <span>২০২৬</span>
+                  </span>
+                  <span>
+                    <h4>
+                      জ্ঞান ও উদ্ভাবন উৎসব ২০২৬ — বিজ্ঞান প্রকল্প ও পোস্টার প্রদর্শনী
+                    </h4>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a className="notice-item" href="/notice">
+                  <span className="notice-date">
+                    <b>আগস্ট</b>
+                    <span>২০২৬</span>
+                  </span>
+                  <span>
+                    <h4>
+                      সাংস্কৃতিক সপ্তাহ ২০২৬ — বিজয়ীদের পুরস্কার বিতরণ, কলেজ
+                      অডিটোরিয়াম
+                    </h4>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a className="notice-item" href="/notice">
+                  <span className="notice-date">
+                    <b>ভর্তি</b>
+                    <span>চলমান</span>
+                  </span>
+                  <span>
+                    <h4>
+                      প্লে গ্রুপ ব্যতীত অন্যান্য শ্রেণিতে আসন খালি থাকা সাপেক্ষে
+                      বিজ্ঞপ্তির পর ভর্তির আবেদন
+                    </h4>
+                  </span>
+                </a>
+              </li>
+            </ul>{" "}
+            <p className="note" style={{ marginTop: "22px" }}>
+              নোটিসের PDF কপি ও বিস্তারিত তথ্যের জন্য অফিসে যোগাযোগ করুন:{" "}
+              <a href="tel:+8801309130642">০১৩০৯১৩০৬৪২</a>,{" "}
+              <a href="tel:+8801613684007">০১৬১৩৬৮৪০০৭</a>
+            </p>
+          </div>{" "}
+          <aside className="sticky">
+            <div className="panel">
+              <h3>আরও দেখুন</h3>
+              <ul className="side-nav">
+                <li>
+                  <a href="/admission">ভর্তি তথ্য</a>
+                </li>
+                <li>
+                  <a href="/academics#calendar">শিক্ষাবর্ষ ও রুটিন</a>
+                </li>
+                <li>
+                  <a href="/vacancy">নিয়োগ</a>
+                </li>
+              </ul>
+            </div>
+          </aside>{" "}
+        </div>
+      </section>
     </>
   );
 }

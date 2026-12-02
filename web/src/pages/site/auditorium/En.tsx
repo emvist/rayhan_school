@@ -6,10 +6,150 @@ export const meta = () => pageMeta("en", "auditorium");
 export default function Page() {
   return (
     <>
-<section className="page-hero"><img src="/assets/images/photos/auditorium-assembly.jpg" alt="" aria-hidden="true" />{" "}
-<div className="wrap"><div className="crumb"><a href="/en">Home</a><span>/</span>Auditorium</div><h1>Auditorium</h1><p>400+ seats, permanent stage, central sound and a 100-inch LED TV</p></div></section>{" "}
-<section className="section"><div className="wrap split"><div className="prose reveal"><p>A refined culture reflects a refined nation, and quality cultural activity is a mark of a quality institution. Our auditorium is spacious, beautiful and modern — a symbol of our pride and tradition. More than a hall, it is the main centre for students' talent, creativity and recreation, and the cultural heart of the institution.</p><ul><li>Equipped with modern instruments and technology; a permanent stage visible from every seat.</li><li>A modern central sound system, modern lighting and plenty of natural light and air.</li><li>Seats for more than 400 students, with special seating for guests of honour.</li><li>A 100-inch LED TV behind the stage for documentaries and educational programmes.</li><li>National and special days, cultural programmes, debates and science fairs are all held here.</li><li>Parents' days, teacher training, seminars, symposiums and workshops are held regularly.</li></ul></div><div className="reveal"><img src="/assets/images/photos/auditorium-assembly.jpg" alt="" style={{borderRadius:'var(--radius)',boxShadow:'var(--shadow)'}} loading="lazy" /></div></div></section>{" "}
-<section className="section soft"><div className="wrap"><div className="section-head"><div><span className="kicker">On stage</span><h2>Events in the auditorium</h2></div></div><div className="masonry" data-lightbox=""><figure data-cat=""><img src="/assets/images/photos/auditorium-podium.jpg" alt="7 November" loading="lazy" /><figcaption>7 November</figcaption></figure><figure data-cat=""><img src="/assets/images/photos/stage-teachers.jpg" alt="Teachers on stage" loading="lazy" /><figcaption>Teachers on stage</figcaption></figure><figure data-cat=""><img src="/assets/images/photos/dance-kids-3.jpg" alt="Young performers" loading="lazy" /><figcaption>Young performers</figcaption></figure><figure data-cat=""><img src="/assets/images/photos/prize-boys-2.jpg" alt="Prize-giving" loading="lazy" /><figcaption>Prize-giving</figcaption></figure><figure data-cat=""><img src="/assets/images/photos/festive-group.jpg" alt="Festive day" loading="lazy" /><figcaption>Festive day</figcaption></figure><figure data-cat=""><img src="/assets/images/photos/cultural-show.jpg" alt="Cultural show" loading="lazy" /><figcaption>Cultural show</figcaption></figure><figure data-cat=""><img src="/assets/images/photos/singing-boys.jpg" alt="Singing" loading="lazy" /><figcaption>Singing</figcaption></figure><figure data-cat=""><img src="/assets/images/photos/prize-kids-2.jpg" alt="Young winners" loading="lazy" /><figcaption>Young winners</figcaption></figure></div></div></section>
+      <section className="page-hero">
+        <img
+          src="/assets/images/photos/auditorium-assembly.jpg"
+          alt=""
+          aria-hidden="true"
+        />{" "}
+        <div className="wrap">
+          <div className="crumb">
+            <a href="/en">Home</a>
+            <span>/</span>Auditorium
+          </div>
+          <h1>Auditorium</h1>
+          <p>
+            400+ seats, permanent stage, central sound and a 100-inch LED TV
+          </p>
+        </div>
+      </section>{" "}
+      <section className="section">
+        <div className="wrap split">
+          <div className="prose reveal">
+            <p>
+              A refined culture reflects a refined nation, and quality cultural
+              activity is a mark of a quality institution. Our auditorium is
+              spacious, beautiful and modern — a symbol of our pride and
+              tradition. More than a hall, it is the main centre for students'
+              talent, creativity and recreation, and the cultural heart of the
+              institution.
+            </p>
+            <ul>
+              <li>
+                Equipped with modern instruments and technology; a permanent
+                stage visible from every seat.
+              </li>
+              <li>
+                A modern central sound system, modern lighting and plenty of
+                natural light and air.
+              </li>
+              <li>
+                Seats for more than 400 students, with special seating for
+                guests of honour.
+              </li>
+              <li>
+                A 100-inch LED TV behind the stage for documentaries and
+                educational programmes.
+              </li>
+              <li>
+                National and special days, cultural programmes, debates and
+                science fairs are all held here.
+              </li>
+              <li>
+                Parents' days, teacher training, seminars, symposiums and
+                workshops are held regularly.
+              </li>
+            </ul>
+          </div>
+          <div className="reveal">
+            <img
+              src="/assets/images/photos/auditorium-assembly.jpg"
+              alt=""
+              style={{
+                borderRadius: "var(--radius)",
+                boxShadow: "var(--shadow)",
+              }}
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>{" "}
+      <section className="section soft">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <span className="kicker">On stage</span>
+              <h2>Events in the auditorium</h2>
+            </div>
+          </div>
+          <div className="masonry" data-lightbox="">
+            <figure data-cat="">
+              <img
+                src="/assets/images/photos/auditorium-podium.jpg"
+                alt="7 November"
+                loading="lazy"
+              />
+              <figcaption>7 November</figcaption>
+            </figure>
+            <figure data-cat="">
+              <img
+                src="/assets/images/photos/stage-teachers.jpg"
+                alt="Teachers on stage"
+                loading="lazy"
+              />
+              <figcaption>Teachers on stage</figcaption>
+            </figure>
+            <figure data-cat="">
+              <img
+                src="/assets/images/photos/dance-kids-3.jpg"
+                alt="Young performers"
+                loading="lazy"
+              />
+              <figcaption>Young performers</figcaption>
+            </figure>
+            <figure data-cat="">
+              <img
+                src="/assets/images/photos/prize-boys-2.jpg"
+                alt="Prize-giving"
+                loading="lazy"
+              />
+              <figcaption>Prize-giving</figcaption>
+            </figure>
+            <figure data-cat="">
+              <img
+                src="/assets/images/photos/festive-group.jpg"
+                alt="Festive day"
+                loading="lazy"
+              />
+              <figcaption>Festive day</figcaption>
+            </figure>
+            <figure data-cat="">
+              <img
+                src="/assets/images/photos/cultural-show.jpg"
+                alt="Cultural show"
+                loading="lazy"
+              />
+              <figcaption>Cultural show</figcaption>
+            </figure>
+            <figure data-cat="">
+              <img
+                src="/assets/images/photos/singing-boys.jpg"
+                alt="Singing"
+                loading="lazy"
+              />
+              <figcaption>Singing</figcaption>
+            </figure>
+            <figure data-cat="">
+              <img
+                src="/assets/images/photos/prize-kids-2.jpg"
+                alt="Young winners"
+                loading="lazy"
+              />
+              <figcaption>Young winners</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

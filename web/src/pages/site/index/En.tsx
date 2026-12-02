@@ -6,75 +6,786 @@ export const meta = () => pageMeta("en", "index");
 export default function Page() {
   return (
     <>
-<div className="ticker"><div className="wrap"><span className="ticker-label">Latest</span><div className="ticker-track"><div className="ticker-items"><a href="/en/notice">7 November — National Revolution & Solidarity Day observed</a><a href="/en/notice">Knowledge & Innovation Festival 2026 — science projects and poster exhibition</a><a href="/en/notice">Cultural Week 2026 — prize-giving in the college auditorium</a><a href="/en/notice">Admission to classes other than Play Group is subject to vacant seats, after the admission notice</a><a href="/en/notice">7 November — National Revolution & Solidarity Day observed</a><a href="/en/notice">Knowledge & Innovation Festival 2026 — science projects and poster exhibition</a><a href="/en/notice">Cultural Week 2026 — prize-giving in the college auditorium</a><a href="/en/notice">Admission to classes other than Play Group is subject to vacant seats, after the admission notice</a></div></div></div></div>{" "}
-<section className="hero">{" "}
-<div className="hero-slide is-active" data-caption="Teachers and students on a festive day"><img src="/assets/images/photos/festive-group.jpg" alt="Teachers and students on a festive day" fetchPriority="high" /></div><div className="hero-slide" data-caption="Knowledge & Innovation Festival 2026"><img src="/assets/images/photos/science-fair-visit.jpg" alt="Knowledge & Innovation Festival 2026" loading="lazy" /></div><div className="hero-slide" data-caption="Attentive students in class"><img src="/assets/images/photos/exam-primary-class.jpg" alt="Attentive students in class" loading="lazy" /></div><div className="hero-slide" data-caption="Reading in the library"><img src="/assets/images/photos/library-reading.jpg" alt="Reading in the library" loading="lazy" /></div>{" "}
-<div className="wrap hero-content"><div className="hero-copy">{" "}
-<img className="hero-logo" src="/assets/images/logo-circle.png" alt="Rayhan School & College logo" width="132" height="132" />{" "}
-<span className="eyebrow">Since 1995 · Azimpur, Dhaka</span>{" "}
-<h1>Building <em>enlightened</em> people — on the way to being the best of the best</h1>{" "}
-<p className="lead">Play Group to Class XII (Bangla Version) and Play Group to Class V (English Version) — with quality teaching, strict discipline, tight security and smart management.</p>{" "}
-<div className="actions"><a className="btn" href="/en/admission">Admission info <span className="arrow">→</span></a><a className="btn ghost" href="/en/about">About us</a></div>{" "}
-<div className="hero-motto">“An institution committed to building enlightened individuals”</div>{" "}
-</div></div>{" "}
-<div className="hero-dots"><div className="wrap"><button type="button" aria-label="1" className="is-active"></button><button type="button" aria-label="2"></button><button type="button" aria-label="3"></button><button type="button" aria-label="4"></button></div></div>{" "}
-<div className="hero-caption">Teachers and students on a festive day</div>{" "}
-</section>{" "}
-<div className="quick"><div className="wrap"><div className="quick-grid"><a href="/en/admission"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg><span>Admission</span></a><a href="/en/notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg><span>Notice</span></a><a href="/en/curriculum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg><span>Curriculum</span></a><a href="/en/teachers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span>Teachers</span></a><a href="/en/gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg><span>Gallery</span></a><a href="/portal/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><path d="m10 17 5-5-5-5M15 12H3"></path></svg><span>Portal log-in</span></a></div></div></div>{" "}
-<section className="section"><div className="wrap split">{" "}
-<div className="photo-stack reveal"><img className="main" src="/assets/images/photos/teachers-staff-group.jpg" alt="Teachers and staff" loading="lazy" /><img className="inset" src="/assets/images/photos/kg-girls-uniform.jpg" alt="" loading="lazy" /><div className="badge"><b>1995</b>since</div></div>{" "}
-<div className="reveal"><span className="kicker">Introduction</span>{" "}
-<h2 style={{fontSize:'clamp(28px,3vw,40px)'}}>From Rayhan Academy to Rayhan School & College</h2>{" "}
-<p>Driven by a firm resolve to build enlightened people, Mr. Md. Hafizur Rahman founded Rayhan Academy in Azimpur, Lalbagh, Dhaka in 1995. With the college section starting in the 2009–10 session, it is now run as Rayhan School & College under the Hafizur Rahman Education & Health Foundation, from pre-primary to higher secondary.</p>{" "}
-<ul className="check-list"><li>Eight-storey campus building</li><li>Multimedia & smart classrooms</li><li>Science labs & ICT lab</li><li>Library of 10,000+ books</li><li>CCTV, lift and generator</li><li>In-house cafeteria</li></ul>{" "}
-<a className="btn green" href="/en/about">Learn more <span className="arrow">→</span></a>{" "}
-</div>{" "}
-</div></section>{" "}
-<section className="section dark"><div className="wrap"><div className="stats">{" "}
-<div className="stat reveal"><b>~97%</b><span>Average SSC pass rate (2014–2026)</span></div>{" "}
-<div className="stat reveal"><b>~95%</b><span>Average HSC pass rate (2011–2026)</span></div>{" "}
-<div className="stat reveal"><b>52+</b><span>Teachers</span></div>{" "}
-<div className="stat reveal"><b>10</b><span>Co-curricular clubs</span></div>{" "}
-</div></div></section>{" "}
-<section className="section soft"><div className="wrap">{" "}
-<div className="section-head"><div><span className="kicker">Messages</span><h2>From our leadership</h2></div></div>{" "}
-<div className="msg-grid"><article className="msg-card reveal"><img src="/assets/images/people/founder.jpg" alt="Md. Hafizur Rahman" loading="lazy" /><div><p>“Every child holds boundless potential. To nurture their hidden talent, intellect and mind they need the right environment and regular, all-round care.”</p><strong>Md. Hafizur Rahman</strong><span>Founder Chairman & CEO</span><a className="link-more" href="/en/messages#founder">Read full message <span className="arrow">→</span></a></div></article><article className="msg-card reveal"><img src="/assets/images/people/principal.jpg" alt="Prof. Md. Habibur Rahman" loading="lazy" /><div><p>“Through disciplined and close attention to punctuality, Rayhan School & College has already earned its place among the best institutions.”</p><strong>Prof. Md. Habibur Rahman</strong><span>Principal</span><a className="link-more" href="/en/messages#principal">Read full message <span className="arrow">→</span></a></div></article><article className="msg-card reveal"><img src="/assets/images/people/vice-principal.jpg" alt="Assoc. Prof. Shahnaz Parvin" loading="lazy" /><div><p>“Quality education and a supportive environment will enrich every student and take Bangladesh forward. Your child, our responsibility.”</p><strong>Assoc. Prof. Shahnaz Parvin</strong><span>Vice-Principal</span><a className="link-more" href="/en/messages#vice-principal">Read full message <span className="arrow">→</span></a></div></article></div>{" "}
-</div></section>{" "}
-<section className="section"><div className="wrap">{" "}
-<div className="section-head"><div><span className="kicker">Levels</span><h2>Play Group to Class XII</h2><p>Age-appropriate teaching following the national curriculum; Play Group to KG follows the institution's own curriculum.</p></div><a className="link-more" href="/en/curriculum">Curriculum <span className="arrow">→</span></a></div>{" "}
-<div className="cards">{" "}
-<article className="card reveal"><a className="thumb" href="/en/curriculum#classwise"><span className="tag">PG – KG</span><img src="/assets/images/photos/preprimary-craft-happy.jpg" alt="Pre-primary" loading="lazy" /></a><div className="card-body"><h3>Pre-primary</h3><p>Play-based and activity-based learning — joyful learning, language, social skills and creativity.</p><a className="link-more" href="/en/curriculum#classwise">Details <span className="arrow">→</span></a></div></article>{" "}
-<article className="card reveal"><a className="thumb" href="/en/curriculum#classwise"><span className="tag">I – V</span><img src="/assets/images/photos/exam-primary-class.jpg" alt="Primary" loading="lazy" /></a><div className="card-body"><h3>Primary</h3><p>Interactive, student-centred learning — core concepts, language, maths and creativity.</p><a className="link-more" href="/en/curriculum#classwise">Details <span className="arrow">→</span></a></div></article>{" "}
-<article className="card reveal"><a className="thumb" href="/en/curriculum#classwise"><span className="tag">VI – X</span><img src="/assets/images/photos/science-projects-1.jpg" alt="Lower Secondary & Secondary" loading="lazy" /></a><div className="card-body"><h3>Lower Secondary & Secondary</h3><p>Inquiry, analysis, teamwork, ICT and full preparation for the SSC.</p><a className="link-more" href="/en/curriculum#classwise">Details <span className="arrow">→</span></a></div></article>{" "}
-<article className="card reveal"><a className="thumb" href="/en/curriculum#classwise"><span className="tag">XI – XII</span><img src="/assets/images/photos/college-classroom.jpg" alt="Higher Secondary" loading="lazy" /></a><div className="card-body"><h3>Higher Secondary</h3><p>Science, Business Studies and Humanities — depth, analytical skills and preparation for higher education.</p><a className="link-more" href="/en/curriculum#classwise">Details <span className="arrow">→</span></a></div></article>{" "}
-</div>{" "}
-</div></section>{" "}
-<section className="section soft"><div className="wrap">{" "}
-<div className="section-head"><div><span className="kicker">Recent events</span><h2>Learning beyond the classroom</h2></div><a className="link-more" href="/en/activities">Co-curricular <span className="arrow">→</span></a></div>{" "}
-<article className="event reveal"><div className="mosaic"><img src="/assets/images/photos/fest-innovation-kids.jpg" alt="" loading="lazy" /><img src="/assets/images/photos/science-judging.jpg" alt="" loading="lazy" /><img src="/assets/images/photos/science-projects-2.jpg" alt="" loading="lazy" /></div>{" "}
-<div className="text"><span className="date">September 2026</span><h3>Knowledge & Innovation Festival 2026</h3><p>Organised by the Science Club: students showed smart-city models, robot cars, eco-friendly projects and posters on the human body, the solar system and artificial intelligence.</p><a className="btn green" href="/en/gallery">View photos <span className="arrow">→</span></a></div></article>{" "}
-<article className="event flip reveal"><div className="mosaic"><img src="/assets/images/photos/dance-kids-1.jpg" alt="" loading="lazy" /><img src="/assets/images/photos/prize-cultural-wide.jpg" alt="" loading="lazy" /><img src="/assets/images/photos/stage-teachers.jpg" alt="" loading="lazy" /></div>{" "}
-<div className="text"><span className="date">August 2026 · College Auditorium</span><h3>Cultural Week 2026</h3><p>Under the theme “Tomorrow's leadership through talent, thought and culture”, students took part in dance, song, recitation, debate and presentation; winners received certificates and prizes.</p><a className="btn green" href="/en/activities#clubs">Details <span className="arrow">→</span></a></div></article>{" "}
-</div></section>{" "}
-<section className="section"><div className="wrap notice-board">{" "}
-<div className="reveal"><div className="section-head" style={{marginBottom:'24px'}}><div><span className="kicker">Notice</span><h2>Latest updates</h2></div><a className="link-more" href="/en/notice">All notices <span className="arrow">→</span></a></div><ul className="notice-list"><li><a className="notice-item" href="/en/notice"><span className="notice-date"><b>Nov</b><span>2026</span></span><span><h4>7 November — National Revolution & Solidarity Day observed</h4></span></a></li><li><a className="notice-item" href="/en/notice"><span className="notice-date"><b>Sep</b><span>2026</span></span><span><h4>Knowledge & Innovation Festival 2026 — science projects and poster exhibition</h4></span></a></li><li><a className="notice-item" href="/en/notice"><span className="notice-date"><b>Aug</b><span>2026</span></span><span><h4>Cultural Week 2026 — prize-giving in the college auditorium</h4></span></a></li><li><a className="notice-item" href="/en/notice"><span className="notice-date"><b>Admit</b><span>Open</span></span><span><h4>Admission to classes other than Play Group is subject to vacant seats, after the admission notice</h4></span></a></li></ul></div>{" "}
-<aside className="reveal"><div className="panel green"><h3>At a glance</h3>{" "}
-<ul className="info-list"><li><span>EIIN</span><b>130642</b></li><li><span>Founded</span><b>1995</b></li><li><span>College section</span><b>since 2009–10</b></li><li><span>Versions</span><b>Bangla & English</b></li><li><span>Library</span><b>10,000+ books</b></li><li><span>Auditorium</span><b>400+ seats</b></li></ul>{" "}
-<p style={{margin:'18px 0 0'}}><a className="btn" href="/en/contact">Contact <span className="arrow">→</span></a></p></div></aside>{" "}
-</div></section>{" "}
-<section className="section soft"><div className="wrap">{" "}
-<div className="section-head"><div><span className="kicker">Our values</span><h2>C·H·A·I·R·M·A·N</h2><p>Eight qualities displayed at our reception — the qualities we want every student to have.</p></div></div>{" "}
-<div className="values"><div className="value reveal"><span className="letter">C</span><strong>Charming</strong><span></span></div><div className="value reveal"><span className="letter">H</span><strong>Honest</strong><span></span></div><div className="value reveal"><span className="letter">A</span><strong>Attentive</strong><span></span></div><div className="value reveal"><span className="letter">I</span><strong>Intelligent</strong><span></span></div><div className="value reveal"><span className="letter">R</span><strong>Regular</strong><span></span></div><div className="value reveal"><span className="letter">M</span><strong>Modest</strong><span></span></div><div className="value reveal"><span className="letter">A</span><strong>Accessible</strong><span></span></div><div className="value reveal"><span className="letter">N</span><strong>Neutral</strong><span></span></div></div>{" "}
-</div></section>{" "}
-<section className="section"><div className="wrap">{" "}
-<div className="section-head"><div><span className="kicker">Gallery</span><h2>Campus moments</h2></div><a className="link-more" href="/en/gallery">Full gallery <span className="arrow">→</span></a></div>{" "}
-<div className="photo-row" data-lightbox=""><figure data-cat=""><img src="/assets/images/photos/boishakh-kids.jpg" alt="Little ones at Pohela Boishakh" loading="lazy" /><figcaption>Little ones at Pohela Boishakh</figcaption></figure><figure data-cat=""><img src="/assets/images/photos/scouts-scarf.jpg" alt="Scouts" loading="lazy" /><figcaption>Scouts</figcaption></figure><figure data-cat=""><img src="/assets/images/photos/art-class-shaheed-minar.jpg" alt="Drawing for Mother Language Day" loading="lazy" /><figcaption>Drawing for Mother Language Day</figcaption></figure><figure data-cat=""><img src="/assets/images/photos/playgroup-craft-teacher.jpg" alt="Play Group crafts" loading="lazy" /><figcaption>Play Group crafts</figcaption></figure><figure data-cat=""><img src="/assets/images/photos/winners-group.jpg" alt="Competition winners" loading="lazy" /><figcaption>Competition winners</figcaption></figure></div>{" "}
-</div></section>{" "}
-<section className="section tight"><div className="wrap"><div className="cta reveal">{" "}
-<div><span className="kicker" style={{color:'var(--gold)'}}>Admission & Information</span><h2>Your child, our responsibility</h2>{" "}
-<p style={{margin:'0'}}>Call us or visit the campus for any admission enquiry.</p></div>{" "}
-<div className="actions"><a className="btn" href="/en/admission">Admission info <span className="arrow">→</span></a><a className="btn ghost" href="tel:+8801309130642">☎ 01309130642</a></div>{" "}
-</div></div></section>
+      <div className="ticker">
+        <div className="wrap">
+          <span className="ticker-label">Latest</span>
+          <div className="ticker-track">
+            <div className="ticker-items">
+              <a href="/en/notice">
+                7 November — National Revolution & Solidarity Day observed
+              </a>
+              <a href="/en/notice">
+                Knowledge & Innovation Festival 2026 — science projects and
+                poster exhibition
+              </a>
+              <a href="/en/notice">
+                Cultural Week 2026 — prize-giving in the college auditorium
+              </a>
+              <a href="/en/notice">
+                Admission to classes other than Play Group is subject to vacant
+                seats, after the admission notice
+              </a>
+              <a href="/en/notice">
+                7 November — National Revolution & Solidarity Day observed
+              </a>
+              <a href="/en/notice">
+                Knowledge & Innovation Festival 2026 — science projects and
+                poster exhibition
+              </a>
+              <a href="/en/notice">
+                Cultural Week 2026 — prize-giving in the college auditorium
+              </a>
+              <a href="/en/notice">
+                Admission to classes other than Play Group is subject to vacant
+                seats, after the admission notice
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>{" "}
+      <section className="hero">
+        {" "}
+        <div
+          className="hero-slide is-active"
+          data-caption="Teachers and students on a festive day"
+        >
+          <img
+            src="/assets/images/photos/festive-group.jpg"
+            alt="Teachers and students on a festive day"
+            fetchPriority="high"
+          />
+        </div>
+        <div
+          className="hero-slide"
+          data-caption="Knowledge & Innovation Festival 2026"
+        >
+          <img
+            src="/assets/images/photos/science-fair-visit.jpg"
+            alt="Knowledge & Innovation Festival 2026"
+            loading="lazy"
+          />
+        </div>
+        <div className="hero-slide" data-caption="Attentive students in class">
+          <img
+            src="/assets/images/photos/exam-primary-class.jpg"
+            alt="Attentive students in class"
+            loading="lazy"
+          />
+        </div>
+        <div className="hero-slide" data-caption="Reading in the library">
+          <img
+            src="/assets/images/photos/library-reading.jpg"
+            alt="Reading in the library"
+            loading="lazy"
+          />
+        </div>{" "}
+        <div className="wrap hero-content">
+          <div className="hero-copy">
+            {" "}
+            <img
+              className="hero-logo"
+              src="/assets/images/logo-circle.png"
+              alt="Rayhan School & College logo"
+              width="132"
+              height="132"
+            />{" "}
+            <span className="eyebrow">Since 1995 · Azimpur, Dhaka</span>{" "}
+            <h1>
+              Building <em>enlightened</em> people — on the way to being the
+              best of the best
+            </h1>{" "}
+            <p className="lead">
+              Play Group to Class XII (Bangla Version) and Play Group to Class V
+              (English Version) — with quality teaching, strict discipline,
+              tight security and smart management.
+            </p>{" "}
+            <div className="actions">
+              <a className="btn" href="/en/admission">
+                Admission info <span className="arrow">→</span>
+              </a>
+              <a className="btn ghost" href="/en/about">
+                About us
+              </a>
+            </div>{" "}
+            <div className="hero-motto">
+              “An institution committed to building enlightened individuals”
+            </div>{" "}
+          </div>
+        </div>{" "}
+        <div className="hero-dots">
+          <div className="wrap">
+            <button type="button" aria-label="1" className="is-active"></button>
+            <button type="button" aria-label="2"></button>
+            <button type="button" aria-label="3"></button>
+            <button type="button" aria-label="4"></button>
+          </div>
+        </div>{" "}
+        <div className="hero-caption">
+          Teachers and students on a festive day
+        </div>{" "}
+      </section>{" "}
+      <div className="quick">
+        <div className="wrap">
+          <div className="quick-grid">
+            <a href="/en/admission">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M22 10 12 5 2 10l10 5 10-5z"></path>
+                <path d="M6 12v5c3 2 9 2 12 0v-5"></path>
+              </svg>
+              <span>Admission</span>
+            </a>
+            <a href="/en/notice">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.7 21a2 2 0 0 1-3.4 0"></path>
+              </svg>
+              <span>Notice</span>
+            </a>
+            <a href="/en/curriculum">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"></path>
+                <path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path>
+              </svg>
+              <span>Curriculum</span>
+            </a>
+            <a href="/en/teachers">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span>Teachers</span>
+            </a>
+            <a href="/en/gallery">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <path d="m21 15-5-5L5 21"></path>
+              </svg>
+              <span>Gallery</span>
+            </a>
+            <a href="/portal/">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                <path d="m10 17 5-5-5-5M15 12H3"></path>
+              </svg>
+              <span>Portal log-in</span>
+            </a>
+          </div>
+        </div>
+      </div>{" "}
+      <section className="section">
+        <div className="wrap split">
+          {" "}
+          <div className="photo-stack reveal">
+            <img
+              className="main"
+              src="/assets/images/photos/teachers-staff-group.jpg"
+              alt="Teachers and staff"
+              loading="lazy"
+            />
+            <img
+              className="inset"
+              src="/assets/images/photos/kg-girls-uniform.jpg"
+              alt=""
+              loading="lazy"
+            />
+            <div className="badge">
+              <b>1995</b>since
+            </div>
+          </div>{" "}
+          <div className="reveal">
+            <span className="kicker">Introduction</span>{" "}
+            <h2 style={{ fontSize: "clamp(28px,3vw,40px)" }}>
+              From Rayhan Academy to Rayhan School & College
+            </h2>{" "}
+            <p>
+              Driven by a firm resolve to build enlightened people, Mr. Md.
+              Hafizur Rahman founded Rayhan Academy in Azimpur, Lalbagh, Dhaka
+              in 1995. With the college section starting in the 2009–10 session,
+              it is now run as Rayhan School & College under the Hafizur Rahman
+              Education & Health Foundation, from pre-primary to higher
+              secondary.
+            </p>{" "}
+            <ul className="check-list">
+              <li>Eight-storey campus building</li>
+              <li>Multimedia & smart classrooms</li>
+              <li>Science labs & ICT lab</li>
+              <li>Library of 10,000+ books</li>
+              <li>CCTV, lift and generator</li>
+              <li>In-house cafeteria</li>
+            </ul>{" "}
+            <a className="btn green" href="/en/about">
+              Learn more <span className="arrow">→</span>
+            </a>{" "}
+          </div>{" "}
+        </div>
+      </section>{" "}
+      <section className="section dark">
+        <div className="wrap">
+          <div className="stats">
+            {" "}
+            <div className="stat reveal">
+              <b>~97%</b>
+              <span>Average SSC pass rate (2014–2026)</span>
+            </div>{" "}
+            <div className="stat reveal">
+              <b>~95%</b>
+              <span>Average HSC pass rate (2011–2026)</span>
+            </div>{" "}
+            <div className="stat reveal">
+              <b>52+</b>
+              <span>Teachers</span>
+            </div>{" "}
+            <div className="stat reveal">
+              <b>10</b>
+              <span>Co-curricular clubs</span>
+            </div>{" "}
+          </div>
+        </div>
+      </section>{" "}
+      <section className="section soft">
+        <div className="wrap">
+          {" "}
+          <div className="section-head">
+            <div>
+              <span className="kicker">Messages</span>
+              <h2>From our leadership</h2>
+            </div>
+          </div>{" "}
+          <div className="msg-grid">
+            <article className="msg-card reveal">
+              <img
+                src="/assets/images/people/founder.jpg"
+                alt="Md. Hafizur Rahman"
+                loading="lazy"
+              />
+              <div>
+                <p>
+                  “Every child holds boundless potential. To nurture their
+                  hidden talent, intellect and mind they need the right
+                  environment and regular, all-round care.”
+                </p>
+                <strong>Md. Hafizur Rahman</strong>
+                <span>Founder Chairman & CEO</span>
+                <a className="link-more" href="/en/messages#founder">
+                  Read full message <span className="arrow">→</span>
+                </a>
+              </div>
+            </article>
+            <article className="msg-card reveal">
+              <img
+                src="/assets/images/people/principal.jpg"
+                alt="Prof. Md. Habibur Rahman"
+                loading="lazy"
+              />
+              <div>
+                <p>
+                  “Through disciplined and close attention to punctuality,
+                  Rayhan School & College has already earned its place among the
+                  best institutions.”
+                </p>
+                <strong>Prof. Md. Habibur Rahman</strong>
+                <span>Principal</span>
+                <a className="link-more" href="/en/messages#principal">
+                  Read full message <span className="arrow">→</span>
+                </a>
+              </div>
+            </article>
+            <article className="msg-card reveal">
+              <img
+                src="/assets/images/people/vice-principal.jpg"
+                alt="Assoc. Prof. Shahnaz Parvin"
+                loading="lazy"
+              />
+              <div>
+                <p>
+                  “Quality education and a supportive environment will enrich
+                  every student and take Bangladesh forward. Your child, our
+                  responsibility.”
+                </p>
+                <strong>Assoc. Prof. Shahnaz Parvin</strong>
+                <span>Vice-Principal</span>
+                <a className="link-more" href="/en/messages#vice-principal">
+                  Read full message <span className="arrow">→</span>
+                </a>
+              </div>
+            </article>
+          </div>{" "}
+        </div>
+      </section>{" "}
+      <section className="section">
+        <div className="wrap">
+          {" "}
+          <div className="section-head">
+            <div>
+              <span className="kicker">Levels</span>
+              <h2>Play Group to Class XII</h2>
+              <p>
+                Age-appropriate teaching following the national curriculum; Play
+                Group to KG follows the institution's own curriculum.
+              </p>
+            </div>
+            <a className="link-more" href="/en/curriculum">
+              Curriculum <span className="arrow">→</span>
+            </a>
+          </div>{" "}
+          <div className="cards">
+            {" "}
+            <article className="card reveal">
+              <a className="thumb" href="/en/curriculum#classwise">
+                <span className="tag">PG – KG</span>
+                <img
+                  src="/assets/images/photos/preprimary-craft-happy.jpg"
+                  alt="Pre-primary"
+                  loading="lazy"
+                />
+              </a>
+              <div className="card-body">
+                <h3>Pre-primary</h3>
+                <p>
+                  Play-based and activity-based learning — joyful learning,
+                  language, social skills and creativity.
+                </p>
+                <a className="link-more" href="/en/curriculum#classwise">
+                  Details <span className="arrow">→</span>
+                </a>
+              </div>
+            </article>{" "}
+            <article className="card reveal">
+              <a className="thumb" href="/en/curriculum#classwise">
+                <span className="tag">I – V</span>
+                <img
+                  src="/assets/images/photos/exam-primary-class.jpg"
+                  alt="Primary"
+                  loading="lazy"
+                />
+              </a>
+              <div className="card-body">
+                <h3>Primary</h3>
+                <p>
+                  Interactive, student-centred learning — core concepts,
+                  language, maths and creativity.
+                </p>
+                <a className="link-more" href="/en/curriculum#classwise">
+                  Details <span className="arrow">→</span>
+                </a>
+              </div>
+            </article>{" "}
+            <article className="card reveal">
+              <a className="thumb" href="/en/curriculum#classwise">
+                <span className="tag">VI – X</span>
+                <img
+                  src="/assets/images/photos/science-projects-1.jpg"
+                  alt="Lower Secondary & Secondary"
+                  loading="lazy"
+                />
+              </a>
+              <div className="card-body">
+                <h3>Lower Secondary & Secondary</h3>
+                <p>
+                  Inquiry, analysis, teamwork, ICT and full preparation for the
+                  SSC.
+                </p>
+                <a className="link-more" href="/en/curriculum#classwise">
+                  Details <span className="arrow">→</span>
+                </a>
+              </div>
+            </article>{" "}
+            <article className="card reveal">
+              <a className="thumb" href="/en/curriculum#classwise">
+                <span className="tag">XI – XII</span>
+                <img
+                  src="/assets/images/photos/college-classroom.jpg"
+                  alt="Higher Secondary"
+                  loading="lazy"
+                />
+              </a>
+              <div className="card-body">
+                <h3>Higher Secondary</h3>
+                <p>
+                  Science, Business Studies and Humanities — depth, analytical
+                  skills and preparation for higher education.
+                </p>
+                <a className="link-more" href="/en/curriculum#classwise">
+                  Details <span className="arrow">→</span>
+                </a>
+              </div>
+            </article>{" "}
+          </div>{" "}
+        </div>
+      </section>{" "}
+      <section className="section soft">
+        <div className="wrap">
+          {" "}
+          <div className="section-head">
+            <div>
+              <span className="kicker">Recent events</span>
+              <h2>Learning beyond the classroom</h2>
+            </div>
+            <a className="link-more" href="/en/activities">
+              Co-curricular <span className="arrow">→</span>
+            </a>
+          </div>{" "}
+          <article className="event reveal">
+            <div className="mosaic">
+              <img
+                src="/assets/images/photos/fest-innovation-kids.jpg"
+                alt=""
+                loading="lazy"
+              />
+              <img
+                src="/assets/images/photos/science-judging.jpg"
+                alt=""
+                loading="lazy"
+              />
+              <img
+                src="/assets/images/photos/science-projects-2.jpg"
+                alt=""
+                loading="lazy"
+              />
+            </div>{" "}
+            <div className="text">
+              <span className="date">September 2026</span>
+              <h3>Knowledge & Innovation Festival 2026</h3>
+              <p>
+                Organised by the Science Club: students showed smart-city
+                models, robot cars, eco-friendly projects and posters on the
+                human body, the solar system and artificial intelligence.
+              </p>
+              <a className="btn green" href="/en/gallery">
+                View photos <span className="arrow">→</span>
+              </a>
+            </div>
+          </article>{" "}
+          <article className="event flip reveal">
+            <div className="mosaic">
+              <img
+                src="/assets/images/photos/dance-kids-1.jpg"
+                alt=""
+                loading="lazy"
+              />
+              <img
+                src="/assets/images/photos/prize-cultural-wide.jpg"
+                alt=""
+                loading="lazy"
+              />
+              <img
+                src="/assets/images/photos/stage-teachers.jpg"
+                alt=""
+                loading="lazy"
+              />
+            </div>{" "}
+            <div className="text">
+              <span className="date">August 2026 · College Auditorium</span>
+              <h3>Cultural Week 2026</h3>
+              <p>
+                Under the theme “Tomorrow's leadership through talent, thought
+                and culture”, students took part in dance, song, recitation,
+                debate and presentation; winners received certificates and
+                prizes.
+              </p>
+              <a className="btn green" href="/en/activities#clubs">
+                Details <span className="arrow">→</span>
+              </a>
+            </div>
+          </article>{" "}
+        </div>
+      </section>{" "}
+      <section className="section">
+        <div className="wrap notice-board">
+          {" "}
+          <div className="reveal">
+            <div className="section-head" style={{ marginBottom: "24px" }}>
+              <div>
+                <span className="kicker">Notice</span>
+                <h2>Latest updates</h2>
+              </div>
+              <a className="link-more" href="/en/notice">
+                All notices <span className="arrow">→</span>
+              </a>
+            </div>
+            <ul className="notice-list">
+              <li>
+                <a className="notice-item" href="/en/notice">
+                  <span className="notice-date">
+                    <b>Nov</b>
+                    <span>2026</span>
+                  </span>
+                  <span>
+                    <h4>
+                      7 November — National Revolution & Solidarity Day observed
+                    </h4>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a className="notice-item" href="/en/notice">
+                  <span className="notice-date">
+                    <b>Sep</b>
+                    <span>2026</span>
+                  </span>
+                  <span>
+                    <h4>
+                      Knowledge & Innovation Festival 2026 — science projects
+                      and poster exhibition
+                    </h4>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a className="notice-item" href="/en/notice">
+                  <span className="notice-date">
+                    <b>Aug</b>
+                    <span>2026</span>
+                  </span>
+                  <span>
+                    <h4>
+                      Cultural Week 2026 — prize-giving in the college
+                      auditorium
+                    </h4>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a className="notice-item" href="/en/notice">
+                  <span className="notice-date">
+                    <b>Admit</b>
+                    <span>Open</span>
+                  </span>
+                  <span>
+                    <h4>
+                      Admission to classes other than Play Group is subject to
+                      vacant seats, after the admission notice
+                    </h4>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>{" "}
+          <aside className="reveal">
+            <div className="panel green">
+              <h3>At a glance</h3>{" "}
+              <ul className="info-list">
+                <li>
+                  <span>EIIN</span>
+                  <b>130642</b>
+                </li>
+                <li>
+                  <span>Founded</span>
+                  <b>1995</b>
+                </li>
+                <li>
+                  <span>College section</span>
+                  <b>since 2009–10</b>
+                </li>
+                <li>
+                  <span>Versions</span>
+                  <b>Bangla & English</b>
+                </li>
+                <li>
+                  <span>Library</span>
+                  <b>10,000+ books</b>
+                </li>
+                <li>
+                  <span>Auditorium</span>
+                  <b>400+ seats</b>
+                </li>
+              </ul>{" "}
+              <p style={{ margin: "18px 0 0" }}>
+                <a className="btn" href="/en/contact">
+                  Contact <span className="arrow">→</span>
+                </a>
+              </p>
+            </div>
+          </aside>{" "}
+        </div>
+      </section>{" "}
+      <section className="section soft">
+        <div className="wrap">
+          {" "}
+          <div className="section-head">
+            <div>
+              <span className="kicker">Our values</span>
+              <h2>C·H·A·I·R·M·A·N</h2>
+              <p>
+                Eight qualities displayed at our reception — the qualities we
+                want every student to have.
+              </p>
+            </div>
+          </div>{" "}
+          <div className="values">
+            <div className="value reveal">
+              <span className="letter">C</span>
+              <strong>Charming</strong>
+              <span></span>
+            </div>
+            <div className="value reveal">
+              <span className="letter">H</span>
+              <strong>Honest</strong>
+              <span></span>
+            </div>
+            <div className="value reveal">
+              <span className="letter">A</span>
+              <strong>Attentive</strong>
+              <span></span>
+            </div>
+            <div className="value reveal">
+              <span className="letter">I</span>
+              <strong>Intelligent</strong>
+              <span></span>
+            </div>
+            <div className="value reveal">
+              <span className="letter">R</span>
+              <strong>Regular</strong>
+              <span></span>
+            </div>
+            <div className="value reveal">
+              <span className="letter">M</span>
+              <strong>Modest</strong>
+              <span></span>
+            </div>
+            <div className="value reveal">
+              <span className="letter">A</span>
+              <strong>Accessible</strong>
+              <span></span>
+            </div>
+            <div className="value reveal">
+              <span className="letter">N</span>
+              <strong>Neutral</strong>
+              <span></span>
+            </div>
+          </div>{" "}
+        </div>
+      </section>{" "}
+      <section className="section">
+        <div className="wrap">
+          {" "}
+          <div className="section-head">
+            <div>
+              <span className="kicker">Gallery</span>
+              <h2>Campus moments</h2>
+            </div>
+            <a className="link-more" href="/en/gallery">
+              Full gallery <span className="arrow">→</span>
+            </a>
+          </div>{" "}
+          <div className="photo-row" data-lightbox="">
+            <figure data-cat="">
+              <img
+                src="/assets/images/photos/boishakh-kids.jpg"
+                alt="Little ones at Pohela Boishakh"
+                loading="lazy"
+              />
+              <figcaption>Little ones at Pohela Boishakh</figcaption>
+            </figure>
+            <figure data-cat="">
+              <img
+                src="/assets/images/photos/scouts-scarf.jpg"
+                alt="Scouts"
+                loading="lazy"
+              />
+              <figcaption>Scouts</figcaption>
+            </figure>
+            <figure data-cat="">
+              <img
+                src="/assets/images/photos/art-class-shaheed-minar.jpg"
+                alt="Drawing for Mother Language Day"
+                loading="lazy"
+              />
+              <figcaption>Drawing for Mother Language Day</figcaption>
+            </figure>
+            <figure data-cat="">
+              <img
+                src="/assets/images/photos/playgroup-craft-teacher.jpg"
+                alt="Play Group crafts"
+                loading="lazy"
+              />
+              <figcaption>Play Group crafts</figcaption>
+            </figure>
+            <figure data-cat="">
+              <img
+                src="/assets/images/photos/winners-group.jpg"
+                alt="Competition winners"
+                loading="lazy"
+              />
+              <figcaption>Competition winners</figcaption>
+            </figure>
+          </div>{" "}
+        </div>
+      </section>{" "}
+      <section className="section tight">
+        <div className="wrap">
+          <div className="cta reveal">
+            {" "}
+            <div>
+              <span className="kicker" style={{ color: "var(--gold)" }}>
+                Admission & Information
+              </span>
+              <h2>Your child, our responsibility</h2>{" "}
+              <p style={{ margin: "0" }}>
+                Call us or visit the campus for any admission enquiry.
+              </p>
+            </div>{" "}
+            <div className="actions">
+              <a className="btn" href="/en/admission">
+                Admission info <span className="arrow">→</span>
+              </a>
+              <a className="btn ghost" href="tel:+8801309130642">
+                ☎ 01309130642
+              </a>
+            </div>{" "}
+          </div>
+        </div>
+      </section>
     </>
   );
 }

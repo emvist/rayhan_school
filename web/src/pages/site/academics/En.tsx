@@ -6,23 +6,443 @@ export const meta = () => pageMeta("en", "academics");
 export default function Page() {
   return (
     <>
-<section className="page-hero"><img src="/assets/images/photos/exam-primary-class.jpg" alt="" aria-hidden="true" />{" "}
-<div className="wrap"><div className="crumb"><a href="/en">Home</a><span>/</span>Academic Structure</div><h1>Academic Structure</h1><p>Academic activities, exams and assessment, public exams and achievements</p></div></section>{" "}
-<section className="section"><div className="wrap content-grid"><div className="prose">{" "}
-<h2 id="intro">Introduction to academic activities</h2><p>Rayhan School & College runs a planned, student-centred academic programme to develop knowledge, skills, creativity, ethics and human values. Combining modern methods, it gives students both textbook knowledge and real-life skills.</p><p><b>Main features of our academic programme:</b></p><ul><li>A set curriculum and academic-year plan.</li><li>Planned, class-wise and subject-wise teaching.</li><li>Student-centred teaching that ensures active participation.</li><li>Modern multimedia and ICT-based teaching.</li><li>Progress measured through regular Class Tests, Continuous Assessment and Test Examinations.</li><li>Special support and extra practice for students who need it.</li><li>Enrichment and special academic support for talented students.</li><li>Skills built through Classwork, Homework, Worksheets, Presentations, Quizzes and Project-based Learning.</li><li>Special emphasis on language, communication, creativity and problem solving.</li><li>Discipline, punctuality, ethics and social values as an integral part of academics.</li><li>All-round development by combining academics, co-curricular and creative activities.</li><li>Our aim: to develop every student to their potential as a knowledgeable, skilled, creative, responsible citizen with strong values.</li></ul>{" "}
-<h2 id="calendar" style={{marginTop:'50px'}}>Academic calendar, holidays & routines</h2>{" "}
-<p>Academic year: Play Group to Class X — 1 January to 31 December; Classes XI and XII — 1 July to 30 June. The academic calendar, holiday list and class routines are published on the notice board at the start of the year. Exam routines are published on time following the Ministry of Education's directions.</p>{" "}
-<p><a className="btn outline" href="/en/notice">Go to notice board <span className="arrow">→</span></a></p>{" "}
-<h2 id="exams" style={{marginTop:'50px'}}>Exams & assessment — school section</h2><p>Three types of internal exam are held at school level: class tests / evaluation tests, half-yearly / pre-test exams, and annual / test exams.</p><ul><li><b>Class tests:</b> From Play Group to Class IX, four class tests are held each year — two before the half-yearly and two before the annual exam. A set proportion of the average is added to the half-yearly and annual marks. In Class X, one evaluation test and one class test are held before the pre-test exam, and one evaluation test before the test exam. Almost 100% attendance is ensured, with close attention to helping each student reach their best.</li><li><b>Half-yearly / pre-test exam:</b> Following the Ministry of Education's directions and roadmap, half-yearly exams are held from Play Group to Class IX and a pre-test exam in Class X. Results are published within 10 working days. Scripts are marked carefully and accurately, then checked and re-checked under the supervision of class teachers, Shift-in-Charges, the Co-ordinator, Vice-Principal and Principal. Results are prepared quickly with IT experts and smart software, following the board's latest mark distribution and question pattern.</li><li><b>Annual / test exam:</b> Annual exams from PG to Class IX and the test exam in Class X are held as directed by the Ministry. Results are published within 10 working days. Parents must attend with their child on result day; before results are published parents can see the marked scripts and understand their child's progress and gaps. A Progress Report is given on result day and is needed to complete promotion to the next class. Students who pass the Class X test exam may sit the public examination.</li></ul><p><b>Assessment:</b> In the 2026 academic year, learning and assessment for Classes I–X follow government directions based on the National Curriculum 2012; Play Group to KG follows the institution's own curriculum. Class tests are worth 30 marks (PG–V) and 20 marks (VI–X); the two class tests before each main exam are averaged. Half-yearly and annual exams are worth 70 marks for PG–V, and 100 marks (converted to 80) for VI–IX. Class X has 100-mark subject assessment, a 20-mark class test and 100-mark pre-test and test exams.</p><ul><li>Pass mark in each subject from Play Group to Class X is 40.</li><li>Written and MCQ parts must be passed separately: 28 out of 70 in creative/descriptive and 12 out of 30 in MCQ.</li><li>Participation in continuous-assessment activities is compulsory where they apply.</li><li>Failing the Class X test exam makes a student ineligible for the board exam.</li></ul><div className="table-wrap"><table className="table"><thead><tr><th>Class</th><th>Exam duration</th></tr></thead><tbody><tr><td>Play Group – KG</td><td>2 hours</td></tr><tr><td>Class I – V</td><td>2 hours 30 minutes</td></tr><tr><td>Class VI – X</td><td>3 hours</td></tr></tbody></table></div>{" "}
-<h2 id="college" style={{marginTop:'50px'}}>Exams & assessment — college section</h2><p>The college section has five types of exam: class tests, half-yearly, annual, pre-test and test exams.</p><ul><li><b>Class tests:</b> four in Class XI; in Class XII one before the pre-test and one before the test exam, with marks added directly.</li><li><b>Half-yearly and annual (Class XI):</b> held as directed by the Ministry; students who pass the annual exam are promoted to Class XII.</li><li><b>Pre-test (Class XII):</b> held on the date set in the academic calendar.</li><li><b>Test exam (Class XII):</b> held as directed by the Ministry.</li></ul><p>All results are published within 10 working days after careful marking and re-checking under the supervision of class teachers, Shift-in-Charges, the Co-ordinator, Vice-Principal and Principal. Parents can see the marked scripts before results are published.</p><p><b>Assessment:</b> In Class XI, two 30-mark class tests are held before each of the half-yearly and annual exams and averaged; the 100-mark exams are converted to 80. In Class XII, one 20-mark class test is held before each of the pre-test and test exams, which are 100 marks converted to 80.</p><ul><li>Pass mark in each subject is 40.</li><li>Written and MCQ parts must be passed separately: 28/70 and 12/30.</li><li>Failing the test exam makes a student ineligible for the board exam.</li><li>Exam duration: 3 hours.</li></ul>{" "}
-<h2 id="public" style={{marginTop:'50px'}}>Public examinations</h2><ul><li><b>SSC:</b> Since its founding, our students have achieved outstanding SSC results, maintaining nearly 100% pass rates with GPA 5.00 every year. From 2014 to 2026 the average SSC pass rate has been about 97%. Many have been placed on thana/centre merit lists and won board scholarships.</li><li><b>HSC:</b> Classes began in 2009–10; students first sat the HSC in 2011 with a pass rate above 90%. This success continues, with GPA 5.00 and nearly 100% passing each year — and almost every student's GPA improves at HSC. From 2011 to 2026 the average HSC pass rate has been about 95%, and many go on to public universities.</li><li><b>Scholarship exams:</b> Our students regularly sit the Primary and Junior Scholarship exams; a good number win talent-pool and general-grade scholarships, and many take 1st, 2nd or 3rd place in the thana.</li></ul>{" "}
-<h2 id="homework" style={{marginTop:'50px'}}>Homework & classwork</h2><p>Classwork and homework are planned to strengthen what students learn in class. The type and amount depend on age, class, subject and ability, building regular practice, independence, responsibility, creativity and good study habits.</p><h3>Classwork</h3><ul><li>Practice and written work on lesson content</li><li>Questions, answers and subject discussion</li><li>Individual, pair and group work</li><li>Worksheets and activity-based tasks</li><li>Reading, writing, listening and speaking practice</li><li>Problem-solving activities</li><li>Quizzes and short assessments</li><li>Presentations and project activities</li><li>Practical, hands-on activities</li><li>Feedback and correction from the teacher</li></ul><h3>Homework</h3><p>Homework is set as needed to review, practise and apply what was taught:</p><ul><li>Lesson review and practice</li><li>Written and maths practice</li><li>Reading practice</li><li>Vocabulary and language practice</li><li>Worksheet assignments</li><li>Creative writing and other creative work</li><li>Project-related activities</li><li>Research and information gathering</li><li>Exam-preparation practice</li></ul><h3>Class-wise homework</h3><div className="table-wrap"><table className="table"><thead><tr><th>Level</th><th>Focus</th></tr></thead><tbody><tr><td>Play Group – KG</td><td>Play, drawing, colouring, rhymes, storytelling, oral practice and age-appropriate activities to build interest and habits</td></tr><tr><td>Class I – V</td><td>Lesson review, written practice, reading, worksheets, creative activities and simple projects</td></tr><tr><td>Class VI – VIII</td><td>Subject practice, assignments, projects, reading, problem solving and research-based tasks</td></tr><tr><td>Class IX – X</td><td>Subject practice, assignments, revision, written practice, problem solving and exam preparation</td></tr><tr><td>Class XI – XII</td><td>In-depth practice, assignments, analytical tasks, practical work, revision and model tests</td></tr></tbody></table></div><h3>Our homework policy</h3><ul><li>Homework matches what was taught in class.</li><li>Type and amount depend on age, class and ability.</li><li>Homework is meaningful, educational and practical.</li><li>Students are encouraged to think independently, be creative and solve problems.</li><li>Teachers give feedback and correction as needed.</li><li>Each student's regular work and progress is monitored.</li><li>The purpose is to strengthen learning, not just to earn marks.</li><li>Parents help as needed — but the student does the work, not the parent.</li></ul>{" "}
-<h2 id="achievements" style={{marginTop:'50px'}}>Academic achievements</h2><p>Since its founding, Rayhan School & College has given top priority to the full development of each student's talent. Students are grouped by level and taught at a pace that suits them, so that every student can reach the peak of success. As a result, our students have shone in every public exam held so far — with GPA 5.00, scholarships, 1st/2nd/3rd places in the thana or region and nearly 100% pass rates.</p><p>Alongside academics, sports and cultural activities run almost all year, helping students grow into complete people and good citizens. Our students regularly take part in competitions organised by state, social and cultural bodies and win many prizes, adding to the institution's reputation.</p>{" "}
-</div><aside className="sticky"><div className="panel"><h3>On this page</h3><ul className="side-nav"><li><a href="#intro">Academic activities</a></li><li><a href="#calendar">Calendar, holidays & routine</a></li><li><a href="#exams">Exams (school)</a></li><li><a href="#college">Exams (college)</a></li><li><a href="#public">Public exams</a></li><li><a href="#homework">Homework & classwork</a></li><li><a href="#achievements">Achievements</a></li></ul></div></aside></div></section><section className="section tight"><div className="wrap"><div className="cta reveal">{" "}
-<div><span className="kicker" style={{color:'var(--gold)'}}>Admission & Information</span><h2>Your child, our responsibility</h2>{" "}
-<p style={{margin:'0'}}>Call us or visit the campus for any admission enquiry.</p></div>{" "}
-<div className="actions"><a className="btn" href="/en/admission">Admission info <span className="arrow">→</span></a><a className="btn ghost" href="tel:+8801309130642">☎ 01309130642</a></div>{" "}
-</div></div></section>
+      <section className="page-hero">
+        <img
+          src="/assets/images/photos/exam-primary-class.jpg"
+          alt=""
+          aria-hidden="true"
+        />{" "}
+        <div className="wrap">
+          <div className="crumb">
+            <a href="/en">Home</a>
+            <span>/</span>Academic Structure
+          </div>
+          <h1>Academic Structure</h1>
+          <p>
+            Academic activities, exams and assessment, public exams and
+            achievements
+          </p>
+        </div>
+      </section>{" "}
+      <section className="section">
+        <div className="wrap content-grid">
+          <div className="prose">
+            {" "}
+            <h2 id="intro">Introduction to academic activities</h2>
+            <p>
+              Rayhan School & College runs a planned, student-centred academic
+              programme to develop knowledge, skills, creativity, ethics and
+              human values. Combining modern methods, it gives students both
+              textbook knowledge and real-life skills.
+            </p>
+            <p>
+              <b>Main features of our academic programme:</b>
+            </p>
+            <ul>
+              <li>A set curriculum and academic-year plan.</li>
+              <li>Planned, class-wise and subject-wise teaching.</li>
+              <li>
+                Student-centred teaching that ensures active participation.
+              </li>
+              <li>Modern multimedia and ICT-based teaching.</li>
+              <li>
+                Progress measured through regular Class Tests, Continuous
+                Assessment and Test Examinations.
+              </li>
+              <li>
+                Special support and extra practice for students who need it.
+              </li>
+              <li>
+                Enrichment and special academic support for talented students.
+              </li>
+              <li>
+                Skills built through Classwork, Homework, Worksheets,
+                Presentations, Quizzes and Project-based Learning.
+              </li>
+              <li>
+                Special emphasis on language, communication, creativity and
+                problem solving.
+              </li>
+              <li>
+                Discipline, punctuality, ethics and social values as an integral
+                part of academics.
+              </li>
+              <li>
+                All-round development by combining academics, co-curricular and
+                creative activities.
+              </li>
+              <li>
+                Our aim: to develop every student to their potential as a
+                knowledgeable, skilled, creative, responsible citizen with
+                strong values.
+              </li>
+            </ul>{" "}
+            <h2 id="calendar" style={{ marginTop: "50px" }}>
+              Academic calendar, holidays & routines
+            </h2>{" "}
+            <p>
+              Academic year: Play Group to Class X — 1 January to 31 December;
+              Classes XI and XII — 1 July to 30 June. The academic calendar,
+              holiday list and class routines are published on the notice board
+              at the start of the year. Exam routines are published on time
+              following the Ministry of Education's directions.
+            </p>{" "}
+            <p>
+              <a className="btn outline" href="/en/notice">
+                Go to notice board <span className="arrow">→</span>
+              </a>
+            </p>{" "}
+            <h2 id="exams" style={{ marginTop: "50px" }}>
+              Exams & assessment — school section
+            </h2>
+            <p>
+              Three types of internal exam are held at school level: class tests
+              / evaluation tests, half-yearly / pre-test exams, and annual /
+              test exams.
+            </p>
+            <ul>
+              <li>
+                <b>Class tests:</b> From Play Group to Class IX, four class
+                tests are held each year — two before the half-yearly and two
+                before the annual exam. A set proportion of the average is added
+                to the half-yearly and annual marks. In Class X, one evaluation
+                test and one class test are held before the pre-test exam, and
+                one evaluation test before the test exam. Almost 100% attendance
+                is ensured, with close attention to helping each student reach
+                their best.
+              </li>
+              <li>
+                <b>Half-yearly / pre-test exam:</b> Following the Ministry of
+                Education's directions and roadmap, half-yearly exams are held
+                from Play Group to Class IX and a pre-test exam in Class X.
+                Results are published within 10 working days. Scripts are marked
+                carefully and accurately, then checked and re-checked under the
+                supervision of class teachers, Shift-in-Charges, the
+                Co-ordinator, Vice-Principal and Principal. Results are prepared
+                quickly with IT experts and smart software, following the
+                board's latest mark distribution and question pattern.
+              </li>
+              <li>
+                <b>Annual / test exam:</b> Annual exams from PG to Class IX and
+                the test exam in Class X are held as directed by the Ministry.
+                Results are published within 10 working days. Parents must
+                attend with their child on result day; before results are
+                published parents can see the marked scripts and understand
+                their child's progress and gaps. A Progress Report is given on
+                result day and is needed to complete promotion to the next
+                class. Students who pass the Class X test exam may sit the
+                public examination.
+              </li>
+            </ul>
+            <p>
+              <b>Assessment:</b> In the 2026 academic year, learning and
+              assessment for Classes I–X follow government directions based on
+              the National Curriculum 2012; Play Group to KG follows the
+              institution's own curriculum. Class tests are worth 30 marks
+              (PG–V) and 20 marks (VI–X); the two class tests before each main
+              exam are averaged. Half-yearly and annual exams are worth 70 marks
+              for PG–V, and 100 marks (converted to 80) for VI–IX. Class X has
+              100-mark subject assessment, a 20-mark class test and 100-mark
+              pre-test and test exams.
+            </p>
+            <ul>
+              <li>
+                Pass mark in each subject from Play Group to Class X is 40.
+              </li>
+              <li>
+                Written and MCQ parts must be passed separately: 28 out of 70 in
+                creative/descriptive and 12 out of 30 in MCQ.
+              </li>
+              <li>
+                Participation in continuous-assessment activities is compulsory
+                where they apply.
+              </li>
+              <li>
+                Failing the Class X test exam makes a student ineligible for the
+                board exam.
+              </li>
+            </ul>
+            <div className="table-wrap">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>Class</th>
+                    <th>Exam duration</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Play Group – KG</td>
+                    <td>2 hours</td>
+                  </tr>
+                  <tr>
+                    <td>Class I – V</td>
+                    <td>2 hours 30 minutes</td>
+                  </tr>
+                  <tr>
+                    <td>Class VI – X</td>
+                    <td>3 hours</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>{" "}
+            <h2 id="college" style={{ marginTop: "50px" }}>
+              Exams & assessment — college section
+            </h2>
+            <p>
+              The college section has five types of exam: class tests,
+              half-yearly, annual, pre-test and test exams.
+            </p>
+            <ul>
+              <li>
+                <b>Class tests:</b> four in Class XI; in Class XII one before
+                the pre-test and one before the test exam, with marks added
+                directly.
+              </li>
+              <li>
+                <b>Half-yearly and annual (Class XI):</b> held as directed by
+                the Ministry; students who pass the annual exam are promoted to
+                Class XII.
+              </li>
+              <li>
+                <b>Pre-test (Class XII):</b> held on the date set in the
+                academic calendar.
+              </li>
+              <li>
+                <b>Test exam (Class XII):</b> held as directed by the Ministry.
+              </li>
+            </ul>
+            <p>
+              All results are published within 10 working days after careful
+              marking and re-checking under the supervision of class teachers,
+              Shift-in-Charges, the Co-ordinator, Vice-Principal and Principal.
+              Parents can see the marked scripts before results are published.
+            </p>
+            <p>
+              <b>Assessment:</b> In Class XI, two 30-mark class tests are held
+              before each of the half-yearly and annual exams and averaged; the
+              100-mark exams are converted to 80. In Class XII, one 20-mark
+              class test is held before each of the pre-test and test exams,
+              which are 100 marks converted to 80.
+            </p>
+            <ul>
+              <li>Pass mark in each subject is 40.</li>
+              <li>
+                Written and MCQ parts must be passed separately: 28/70 and
+                12/30.
+              </li>
+              <li>
+                Failing the test exam makes a student ineligible for the board
+                exam.
+              </li>
+              <li>Exam duration: 3 hours.</li>
+            </ul>{" "}
+            <h2 id="public" style={{ marginTop: "50px" }}>
+              Public examinations
+            </h2>
+            <ul>
+              <li>
+                <b>SSC:</b> Since its founding, our students have achieved
+                outstanding SSC results, maintaining nearly 100% pass rates with
+                GPA 5.00 every year. From 2014 to 2026 the average SSC pass rate
+                has been about 97%. Many have been placed on thana/centre merit
+                lists and won board scholarships.
+              </li>
+              <li>
+                <b>HSC:</b> Classes began in 2009–10; students first sat the HSC
+                in 2011 with a pass rate above 90%. This success continues, with
+                GPA 5.00 and nearly 100% passing each year — and almost every
+                student's GPA improves at HSC. From 2011 to 2026 the average HSC
+                pass rate has been about 95%, and many go on to public
+                universities.
+              </li>
+              <li>
+                <b>Scholarship exams:</b> Our students regularly sit the Primary
+                and Junior Scholarship exams; a good number win talent-pool and
+                general-grade scholarships, and many take 1st, 2nd or 3rd place
+                in the thana.
+              </li>
+            </ul>{" "}
+            <h2 id="homework" style={{ marginTop: "50px" }}>
+              Homework & classwork
+            </h2>
+            <p>
+              Classwork and homework are planned to strengthen what students
+              learn in class. The type and amount depend on age, class, subject
+              and ability, building regular practice, independence,
+              responsibility, creativity and good study habits.
+            </p>
+            <h3>Classwork</h3>
+            <ul>
+              <li>Practice and written work on lesson content</li>
+              <li>Questions, answers and subject discussion</li>
+              <li>Individual, pair and group work</li>
+              <li>Worksheets and activity-based tasks</li>
+              <li>Reading, writing, listening and speaking practice</li>
+              <li>Problem-solving activities</li>
+              <li>Quizzes and short assessments</li>
+              <li>Presentations and project activities</li>
+              <li>Practical, hands-on activities</li>
+              <li>Feedback and correction from the teacher</li>
+            </ul>
+            <h3>Homework</h3>
+            <p>
+              Homework is set as needed to review, practise and apply what was
+              taught:
+            </p>
+            <ul>
+              <li>Lesson review and practice</li>
+              <li>Written and maths practice</li>
+              <li>Reading practice</li>
+              <li>Vocabulary and language practice</li>
+              <li>Worksheet assignments</li>
+              <li>Creative writing and other creative work</li>
+              <li>Project-related activities</li>
+              <li>Research and information gathering</li>
+              <li>Exam-preparation practice</li>
+            </ul>
+            <h3>Class-wise homework</h3>
+            <div className="table-wrap">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>Focus</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Play Group – KG</td>
+                    <td>
+                      Play, drawing, colouring, rhymes, storytelling, oral
+                      practice and age-appropriate activities to build interest
+                      and habits
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Class I – V</td>
+                    <td>
+                      Lesson review, written practice, reading, worksheets,
+                      creative activities and simple projects
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Class VI – VIII</td>
+                    <td>
+                      Subject practice, assignments, projects, reading, problem
+                      solving and research-based tasks
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Class IX – X</td>
+                    <td>
+                      Subject practice, assignments, revision, written practice,
+                      problem solving and exam preparation
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Class XI – XII</td>
+                    <td>
+                      In-depth practice, assignments, analytical tasks,
+                      practical work, revision and model tests
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>Our homework policy</h3>
+            <ul>
+              <li>Homework matches what was taught in class.</li>
+              <li>Type and amount depend on age, class and ability.</li>
+              <li>Homework is meaningful, educational and practical.</li>
+              <li>
+                Students are encouraged to think independently, be creative and
+                solve problems.
+              </li>
+              <li>Teachers give feedback and correction as needed.</li>
+              <li>Each student's regular work and progress is monitored.</li>
+              <li>
+                The purpose is to strengthen learning, not just to earn marks.
+              </li>
+              <li>
+                Parents help as needed — but the student does the work, not the
+                parent.
+              </li>
+            </ul>{" "}
+            <h2 id="achievements" style={{ marginTop: "50px" }}>
+              Academic achievements
+            </h2>
+            <p>
+              Since its founding, Rayhan School & College has given top priority
+              to the full development of each student's talent. Students are
+              grouped by level and taught at a pace that suits them, so that
+              every student can reach the peak of success. As a result, our
+              students have shone in every public exam held so far — with GPA
+              5.00, scholarships, 1st/2nd/3rd places in the thana or region and
+              nearly 100% pass rates.
+            </p>
+            <p>
+              Alongside academics, sports and cultural activities run almost all
+              year, helping students grow into complete people and good
+              citizens. Our students regularly take part in competitions
+              organised by state, social and cultural bodies and win many
+              prizes, adding to the institution's reputation.
+            </p>{" "}
+          </div>
+          <aside className="sticky">
+            <div className="panel">
+              <h3>On this page</h3>
+              <ul className="side-nav">
+                <li>
+                  <a href="#intro">Academic activities</a>
+                </li>
+                <li>
+                  <a href="#calendar">Calendar, holidays & routine</a>
+                </li>
+                <li>
+                  <a href="#exams">Exams (school)</a>
+                </li>
+                <li>
+                  <a href="#college">Exams (college)</a>
+                </li>
+                <li>
+                  <a href="#public">Public exams</a>
+                </li>
+                <li>
+                  <a href="#homework">Homework & classwork</a>
+                </li>
+                <li>
+                  <a href="#achievements">Achievements</a>
+                </li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section className="section tight">
+        <div className="wrap">
+          <div className="cta reveal">
+            {" "}
+            <div>
+              <span className="kicker" style={{ color: "var(--gold)" }}>
+                Admission & Information
+              </span>
+              <h2>Your child, our responsibility</h2>{" "}
+              <p style={{ margin: "0" }}>
+                Call us or visit the campus for any admission enquiry.
+              </p>
+            </div>{" "}
+            <div className="actions">
+              <a className="btn" href="/en/admission">
+                Admission info <span className="arrow">→</span>
+              </a>
+              <a className="btn ghost" href="tel:+8801309130642">
+                ☎ 01309130642
+              </a>
+            </div>{" "}
+          </div>
+        </div>
+      </section>
     </>
   );
 }
