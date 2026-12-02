@@ -19,3 +19,79 @@ Entry format:
 - Decided the stack: Laravel API-first + React/TS, cPanel hosting, a mobile app later.
 - Created `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT_PROGRESS.md` and `docs/plans/phase-1-website-port.md`.
 - Verification: checked the tool versions. All 34 old pages share one `<main>`, header, footer, lightbox and `site.js`.
+
+## 2026-12-03: T1.1 Scaffold `web/` and copy assets
+
+**Status:** done.
+
+- Scaffolded `web/` with `create-react-router@latest`. It installed React Router 8 (the plan names v7). Kept v8: same framework mode, `ssr`/`prerender` config.
+- Renamed `app/` to `src/`. Config: `appDirectory: "src"`, `ssr: false`, `prerender: true`. Removed Tailwind, the welcome page, the Dockerfile and the template agent skill.
+- `root.tsx`: `lang` from the pathname, favicon, `style.css`, `theme-color`, `body.lang-*`. `routes.ts` has one index route to the placeholder `pages/site/index/Bn.tsx`.
+- Added `tools/copy-assets.mjs` and a root `package.json` with no dependencies (the dev tools are added when their task needs them).
+- Verification: `node tools/copy-assets.mjs` → 91 files, style.css PASS. `git diff --no-index` on style.css → exit 0. `npm run build` → exit 0, `build/client/index.html` prerendered with `lang="bn"`, `lang-bn`, the CSS link and the Bangla text. `npm run typecheck` → exit 0.
+- Open: React Router 8 warns that it needs Node above 22.22.0 (installed: 22.18.0).
+
+## 2026-12-03: T1.2 HTML-to-TSX converter and generated pages
+
+**Status:** done.
+
+- Added `tools/html2jsx.mjs` (`htmlToJsx`, `rewriteUrl`) with 17 Vitest tests in `tools/html2jsx.test.mjs`: the 6 plan cases plus links between bn/en/portal, external links, comments, bare attributes, whitespace, tables, CSS variables, numeric props and `>`.
+- Whitespace: HTML whitespace between tags becomes `{" "}`, so inline spacing matches the old site. Table rows and selects get none (React rejects it there).
+- Added `tools/convert-site.mjs`. It generates the 34 page files, `pages.ts` (`PAGES`, `META`, `pagePath`, `pageMeta` with og and hreflang tags), `Topbar/Header/Footer` Bn/En (with `is-active` removed) and `routes.ts`.
+- Added a stub `web/src/layouts/SiteLayout.tsx` (topbar, header, main, footer by language) so the build works. Task 3 replaces it.
+- The empty `<div data-notice-feed>` stays in the markup; it renders nothing.
+- Root `package.json`: added `node-html-parser` and `vitest`, and the scripts `convert` and `test`.
+- Verification: `npm test` → 17 passed. `node tools/convert-site.mjs` → `34 pages, 6 layout parts`, no warnings. `npx tsc --noEmit` → 0 errors. `npm run build` → exit 0, 34 `index.html` files. No relative or `.html` links left in the generated TSX. `/about` and `/en/teachers` have the right `lang`, title, header, footer and main.
+
+## 2026-12-03: T1.3 SiteLayout, language switch, active menu
+
+**Status:** done.
+
+- `web/src/lib/paths.ts`: `otherLangPath` (drops a trailing slash, since prerender renders `/about/`), `pageFromPath`, `langFromPath`. `root.tsx` uses `langFromPath`.
+- `web/src/lib/menu.ts`: `menuClass(page, item)`. Some pages mark two top-level items active, as on the old site (messages: Home + About; teachers: Administration + Academics).
+- Header/Topbar Bn/En take `{ active, switchHref }` (Topbar: `switchHref` only). Wired with a one-off script that asserted every target. `convert-site.mjs` no longer overwrites existing layout parts.
+- `SiteLayout.tsx`: skip link, topbar, header, `<main id="main">`, footer, lightbox. The hash is added to the switch link after hydration (it is unknown at prerender), and the layout scrolls to it.
+- Tests run from the root: `npm test` (`vitest run`) covers `tools/` and `web/src/lib/`.
+- Verification: `npm test` → 22 passed. `tsc` → 0 errors. `npm run build` → exit 0. A script comparing the build with the old site → 34/34 pages OK (active items, both switch links, skip link, one lightbox). In Chrome (dev server): `/about#vision` scrolls to the section and its switch link is `/en/about#vision`; clicking it opens `/en/about#vision` in English at the section; `/en/teachers` marks Administration + Academics. The only hydration warning came from browser extensions (`bis_skin_checked`, Grammarly); the server HTML matched the client.
+
+## 2026-12-03: Fix: section links hidden under the sticky header
+
+**Status:** done.
+
+- Bug (also on the old site): `/about#intro` and menu links to sections scrolled the heading under the sticky header (`style.css:62`, 84px tall), because nothing reserved space for it.
+- Added `web/public/site-fixes.css` (`[id] { scroll-margin-top: 100px; }`), linked after `style.css` in `root.tsx`. `style.css` stays unchanged. The file sits outside `assets/` so `copy-assets.mjs` does not delete it.
+- Verification in Chrome: header bottom 84px; `#intro` on load and `#vision` after a menu click both stop at 100px.
+
+## T1.4: Port site.js to lib/site-behaviors.ts (2026-12-03)
+- `web/src/lib/site-behaviors.ts`: `initSiteBehaviors(root, lang)` ports the old `site.js` with the same selectors and classes: mobile menu, hero slider, gallery filters, lightbox, demo forms, teacher table search and filter, reveal on scroll, year. It returns a cleanup that removes listeners, the slider timer and the observer.
+- `SiteLayout` runs it in a `useEffect` keyed on the pathname, so each route change starts fresh without stacking listeners.
+- Dropped on purpose: localStorage for form data, the notice feed from the portal demo, and "remember language". Forms only show the thank-you text until the API exists (Phase 3).
+- `web/src/lib/digits.ts`: `toBnDigits`. Added `jsdom` (dev) for DOM tests.
+- Tests: `site-behaviors.test.ts` (7 tests). The full suite passes 29/29. `tsc` and `npm run build` are clean.
+- Checked in Chrome: menu toggle, mobile dropdowns, slider dots and caption, reveal (the hidden "Facilities at a glance" items now show), Bangla year, gallery filter, lightbox (open, next, arrow keys, Escape), teacher filter and search, and the admission form thank-you text. The only console error is hydration noise from browser extensions.
+
+## Fix: top menu words are links (2026-12-03)
+- At the user's request, the seven dropdown words (Home, About, Administration, Academics, Admission, Co-curricular, Notice) in `HeaderBn.tsx` and `HeaderEn.tsx` are now links to their page (the first dropdown item). This differs from the old site, where they were buttons.
+- Mobile: a separate caret button (`.drop-toggle`) opens the submenu, so `site-behaviors.ts` needs no change. Styles are in `web/public/site-fixes.css`; `style.css` is unchanged.
+- Checked in Chrome: clicking "About" opens `/en/about` with About active. The caret button is hidden on desktop. In a 375px frame, the caret opens the dropdown and `aria-expanded` becomes true. `tsc` is clean and 29/29 tests pass.
+
+## Chore: format generated pages with Prettier (2026-12-03)
+- Added `prettier` (dev, root). The root `convert` script now runs `prettier --write` on `web/src/pages/site` and `web/src/components/site` after `tools/convert-site.mjs`, so the pages stay readable after every conversion.
+- Formatted all 34 pages, `pages.ts`, `routes.ts` and the 6 layout parts. A second `npm run convert` changes nothing.
+- Checked: the prerendered HTML of all 34 pages is the same as before. The only difference was React's empty `<!-- -->` text marker, which is not visible, once whitespace is collapsed the way the browser does. Tests pass 29/29 and `tsc` is clean.
+
+## T1.5: Prerender check (2026-12-03)
+
+- `npm run build` exits 0. No code changes were needed.
+- 34 `index.html` files are in `build/client` (17 bn + 17 en), plus `__spa-fallback.html`.
+- `build/client/about/index.html` contains "রায়হান", so page text is in the static HTML.
+- Spot check: each page has its own `<title>` and `<meta name="description">`, and exactly one `id="main"`.
+
+## T1.6: Visual diff (2026-12-03)
+
+- Added `tools/visual-diff.mjs`. It compares the old site (`npx serve ../rayhan-school-college-v3 -l 5500`) with `web/build/client` (`npx serve web/build/client -l 5501`) at 1280 and 375. It freezes the clock before load, forces `.reveal` to `in`, waits for fonts and images, and runs pixelmatch (threshold 0.1, limit 1%). Failing diffs go to `tools/out/`.
+- Added root dev dependencies `playwright`, `pixelmatch`, `pngjs` and `serve`, plus Chromium via `npx playwright install chromium`.
+- First run: 68 of 68 PASS, but every 375 row was 0.13% to 0.96%. The cause was the fixed mobile quick bar (`nav.mobile-bar`: Home, Notice, Call, Admission), which the converter never extracted.
+- Fix: `tools/convert-site.mjs` now also extracts `nav.mobile-bar` into `MobileBarBn.tsx` and `MobileBarEn.tsx` (the bar is identical on all 17 pages of each language). `SiteLayout` renders it after the footer. The regenerated pages were unchanged.
+- Final run: 68 of 68 PASS, every row 0.00%. `tsc` and `npm run build` are clean.
+- Step 1 is done. T1.7 (redirects) stays deferred to launch.

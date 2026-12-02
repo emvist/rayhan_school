@@ -48,6 +48,7 @@ rayhan/
 6. **Errors:** `{ "error": { "code": "...", "message": "..." } }` with HTTP 400/401/403/404/409/422/429/500.
 7. **Privacy.** `staff.nid` is encrypted and never in any public Resource. Teachers' phone numbers go to admins only. Delete the demo log-ins before launch.
 8. **Routes.** Bangla is at `/<page>` and English at `/en/<page>`. 17 pages: index, messages, about, administration, teachers, academics, curriculum, admission, activities, rules, library, auditorium, gallery, notice, vacancy, contact, login.
+8a. **Two page files per page (`Bn.tsx`, `En.tsx`), on purpose.** 7 of the 17 old pages have a different structure in bn and en (the translations are not word-for-word), so one shared component would change the design. Page bodies are generated: fix structure in `tools/convert-site.mjs`, not by hand. Content that changes often comes from the API (Phase 3).
 9. **Versioning.** Keep `v1` stable once the app ships. Breaking changes go in `v2`.
 10. **cPanel.** Cron runs `php artisan schedule:run` every minute. The queue (`database` driver) runs from the scheduler with `--stop-when-empty`. Sessions and cache use the `database` driver.
 
