@@ -1,0 +1,4 @@
+/* Fixes on top of the unchanged assets/css/style.css. Lives outside assets/ so copy-assets.mjs keeps it. */
+
+/* Section links (/about#intro) stop below the sticky header (84px desktop, 72px mobile), not under it. */
+[id] { scroll-margin-top: 100px; }

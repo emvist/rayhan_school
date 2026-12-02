@@ -53,3 +53,11 @@ Entry format:
 - `SiteLayout.tsx`: skip link, topbar, header, `<main id="main">`, footer, lightbox. The hash is added to the switch link after hydration (it is unknown at prerender), and the layout scrolls to it.
 - Tests run from the root: `npm test` (`vitest run`) covers `tools/` and `web/src/lib/`.
 - Verification: `npm test` → 22 passed. `tsc` → 0 errors. `npm run build` → exit 0. A script comparing the build with the old site → 34/34 pages OK (active items, both switch links, skip link, one lightbox). In Chrome (dev server): `/about#vision` scrolls to the section and its switch link is `/en/about#vision`; clicking it opens `/en/about#vision` in English at the section; `/en/teachers` marks Administration + Academics. The only hydration warning came from browser extensions (`bis_skin_checked`, Grammarly); the server HTML matched the client.
+
+## 2026-12-03: Fix: section links hidden under the sticky header
+
+**Status:** done.
+
+- Bug (also on the old site): `/about#intro` and menu links to sections scrolled the heading under the sticky header (`style.css:62`, 84px tall), because nothing reserved space for it.
+- Added `web/public/site-fixes.css` (`[id] { scroll-margin-top: 100px; }`), linked after `style.css` in `root.tsx`. `style.css` stays unchanged. The file sits outside `assets/` so `copy-assets.mjs` does not delete it.
+- Verification in Chrome: header bottom 84px; `#intro` on load and `#vision` after a menu click both stop at 100px.

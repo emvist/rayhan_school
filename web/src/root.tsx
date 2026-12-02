@@ -23,6 +23,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="theme-color" content="#063f2a" />
         <link rel="icon" href="/assets/images/favicon.png" />
         <link rel="stylesheet" href="/assets/css/style.css" />
+        <link rel="stylesheet" href="/site-fixes.css" />
         <Meta />
         <Links />
       </head>
