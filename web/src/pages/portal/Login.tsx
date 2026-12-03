@@ -13,15 +13,15 @@ export default function Login() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const [role, setRole] = useState<Portal>("student");
-  const [error, setError] = useState("");
+  const [error, setError] = useState(""); // a label key (shown in the current language) or an API message
   const [busy, setBusy] = useState(false);
 
   // Read the query after hydration, so the prerendered page stays the same for every URL.
   useEffect(() => {
     const r = params.get("role") ?? undefined;
     if (isPortal(r)) setRole(r);
-    if (params.get("ended")) setError(t("sessionEnded"));
-  }, [params, t]);
+    if (params.get("ended")) setError("sessionEnded");
+  }, [params]); // not `t`: a language switch must not reset the chosen tab or the error
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -37,9 +37,9 @@ export default function Login() {
       navigate(dashboardOf(user.portal), { replace: true });
     } catch (err) {
       setError(
-        !(err instanceof ApiError) ? t("networkError")
-          : err.status === 401 ? t("badLogin")
-          : err.status === 429 ? t("tooMany")
+        !(err instanceof ApiError) ? "networkError"
+          : err.status === 401 ? "badLogin"
+          : err.status === 429 ? "tooMany"
           : err.message,
       );
     } finally {
@@ -88,7 +88,7 @@ export default function Login() {
             <label htmlFor="pwd">{t("password")}</label>
             <input id="pwd" name="password" type="password" required autoComplete="current-password" />
           </div>
-          <p className="err" aria-live="polite">{error}</p>
+          <p className="err" aria-live="polite">{error && t(error)}</p>
           <button className="btn block" type="submit" disabled={busy}>{t("signIn")}</button>
         </form>
       </section>
