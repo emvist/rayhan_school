@@ -86,3 +86,5 @@ Decisions (2026-12-03):
 ## Task 4 (T3.4): `DEPLOYMENT.md` and cPanel deploy
 
 Deferred until the user decides to go live.
+
+- [ ] Set `SANCTUM_STATEFUL_DOMAINS` to the real site domain. Sanctum checks the CSRF token only for those domains; a missing entry lets form posts through without it.

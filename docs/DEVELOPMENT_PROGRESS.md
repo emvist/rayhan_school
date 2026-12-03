@@ -66,7 +66,8 @@ Status: Not started. Detailed plan: `docs/plans/phase-1-website-port.md`.
 
 # 6. PHASE 3: PUBLIC API AND LAUNCH
 
-- [x] Notices, teachers, gallery, vacancies endpoints (no phone, no NID).
+- [x] Notices, teachers, gallery endpoints (no phone, no NID).
+- [ ] Vacancies endpoint. (Not built: no data or page yet.)
 - [x] Admission and contact forms saved, with honeypot and rate limit.
 - [x] Website wired to the API.
 - [ ] `docs/DEPLOYMENT.md` written and tested. (Deferred: no live deploy for now.)
