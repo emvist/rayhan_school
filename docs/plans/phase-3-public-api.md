@@ -53,7 +53,19 @@ Endpoints:
 
 ## Task 2 (T3.2): Admission and contact form endpoints
 
-- [ ] `POST /admission-enquiries` and `POST /contact-messages`: validated, a honeypot field (filled = accepted but not stored), `throttle:5,10` per IP, 201 with the error shape on failure.
+Decisions (2026-12-03):
+
+- **Limits:** named limiters in `AppServiceProvider`: `public-forms` 5 posts per 10 minutes per IP (both forms together), `public-read` 60 a minute. Plain `throttle:x,y` middleware shares one counter per IP, so page reads would use up the form allowance.
+- **Honeypot:** a hidden `website` field. Filled: the same 201 answer, nothing stored.
+- **Answer:** 201 `{"data":{"status":"received"}}` with no id, so stored rows cannot be counted.
+- **Phone:** a Bangladeshi mobile (`01[3-9]` + 8 digits); spaces, dashes and a `+88`/`88` prefix are removed before the check, and the number is stored as `01XXXXXXXXX`.
+- **Codes, not page text:** `class_code` is a `classes.code` (PG, NUR, KG, I to XII); `version` is `bangla` or `english` (default `bangla`; English only for PG to V); contact `topic` is `admission`, `academic`, `fees` or `other`, or empty. T3.3 maps the form options to these codes.
+- **CSRF:** a post from the website (Referer in `SANCTUM_STATEFUL_DOMAINS`) needs the CSRF token: T3.3 calls `GET /sanctum/csrf-cookie` first.
+
+- [x] `POST /admission-enquiries`: `student_name`, `guardian_name` (max 120), `class_code`, `version`, `phone`, `dob` (`Y-m-d`, after 1990-01-01, before today), `note` (max 1000). Other fields (`status`, `handled_by`) are ignored.
+- [x] `POST /contact-messages`: `name` (max 120), `phone`, `topic`, `message` (max 2000).
+- [x] Errors: 422 `validation_failed` with `fields`, 429 with `Retry-After`, 419 without the CSRF token from the website.
+- [x] Tests in `tests/Feature/Public/AdmissionEnquiryTest.php` and `ContactMessageTest.php`.
 - [ ] Admin reading of these comes in Step 4.
 
 ## Task 3 (T3.3): Wire the website to the API

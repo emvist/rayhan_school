@@ -3,7 +3,10 @@
 namespace App\Providers;
 
 use App\Models\User;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -37,5 +40,10 @@ class AppServiceProvider extends ServiceProvider
 
             return null;
         });
+
+        // Named limiters keep separate counters. Plain throttle:x,y middleware shares one key per IP,
+        // so page reads would use up the form allowance.
+        RateLimiter::for('public-read', fn (Request $request) => Limit::perMinute(60)->by('read|'.$request->ip()));
+        RateLimiter::for('public-forms', fn (Request $request) => Limit::perMinutes(10, 5)->by('forms|'.$request->ip()));
     }
 }

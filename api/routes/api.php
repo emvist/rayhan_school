@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\Public\AdmissionEnquiryController;
+use App\Http\Controllers\Api\V1\Public\ContactMessageController;
 use App\Http\Controllers\Api\V1\Public\GalleryController;
 use App\Http\Controllers\Api\V1\Public\NoticeController;
 use App\Http\Controllers\Api\V1\Public\TeacherController;
@@ -11,12 +13,18 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/health', fn () => ['status' => 'ok']);
 
-// Public website data (no log-in), 60 requests a minute per IP.
-Route::middleware('throttle:60,1')->group(function () {
+// Public website data (no log-in), 60 requests a minute per IP (limiter in AppServiceProvider).
+Route::middleware('throttle:public-read')->group(function () {
     Route::get('/notices', [NoticeController::class, 'index'])->name('notices.index');
     Route::get('/notices/{notice}', [NoticeController::class, 'show'])->whereNumber('notice')->name('notices.show');
     Route::get('/teachers', [TeacherController::class, 'index'])->name('teachers.index');
     Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index');
+});
+
+// Public website forms, 5 posts per 10 minutes per IP (both forms together).
+Route::middleware('throttle:public-forms')->group(function () {
+    Route::post('/admission-enquiries', [AdmissionEnquiryController::class, 'store'])->name('admission-enquiries.store');
+    Route::post('/contact-messages', [ContactMessageController::class, 'store'])->name('contact-messages.store');
 });
 
 Route::post('/auth/login', [AuthController::class, 'login'])->name('auth.login');

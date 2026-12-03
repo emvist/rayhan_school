@@ -183,3 +183,11 @@ Entry format:
 
 - Found: the MySQL server clock is +06:00 (`now()` 14:07, `utc_timestamp()` 08:07), so `useCurrent()` column defaults were written in Dhaka time, while Laravel writes UTC. `login_attempts` was not affected (it sets `created_at` with Laravel's `now()`). `audit_logs` rows and the T3.2 form tables would have been.
 - Fix: `'timezone' => '+00:00'` on the mysql connection in `config/database.php`. Test `tests/Feature/DatabaseClockTest.php`. Plan note added. 113 of 113 pass.
+
+## T3.2: Admission and contact form endpoints (2026-12-03)
+
+- `POST /admission-enquiries` (`StoreAdmissionEnquiryRequest`) and `POST /contact-messages` (`StoreContactMessageRequest`), both on the shared `PublicFormRequest`: phone normalised (spaces, dashes, `+88`/`88` removed) and checked as `01[3-9]` + 8 digits; honeypot field `website` (filled = 201, nothing stored). `class_code` must exist in `classes`; `version` `bangla`/`english` (default `bangla`; English only PG to V); `topic` `admission`/`academic`/`fees`/`other`. Answer 201 `{"data":{"status":"received"}}`, no id.
+- Models `AdmissionEnquiry` and `ContactMessage` (`created_at` only, from Laravel). Only validated fields are stored, so `status` and `handled_by` cannot be set from outside.
+- Rate limits moved to named limiters in `AppServiceProvider`: `public-read` (60 a minute) and `public-forms` (5 per 10 minutes, both forms together). Found while planning: plain `throttle:x,y` middleware keys only by IP, so the read and form limits would have shared one counter. A test reads 10 pages and then posts a form.
+- Tests: `tests/Feature/Public/AdmissionEnquiryTest.php` and `ContactMessageTest.php` (storing with Bangla text, version default, 5 phone formats, 18 refusal cases, English version range, honeypot, ignored extra fields, 429 across both forms and recovery after 10 minutes, separate counters, 419 without the CSRF token from the website and 201 with it). `php artisan test`: 147 of 147 pass. `pint --dirty` passed.
+- Manual check on `php artisan serve`: an enquiry with `+880 1711-223344` was stored as `01711223344` with a UTC `created_at`; a bad phone gave 422 with the custom message; a honeypot post gave 201 and stored nothing. The probe rows were removed afterwards.

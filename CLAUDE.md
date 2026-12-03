@@ -1,6 +1,6 @@
 # Rayhan School & College rebuild
 
-**Next task:** T3.2, admission and contact form endpoints. Plan: `docs/plans/phase-3-public-api.md`, Task 2.
+**Next task:** T3.3, wire the website to the API (content import seeder first). Plan: `docs/plans/phase-3-public-api.md`, Task 3.
 
 ## Start of a session
 - Read only the next task's section of its plan, plus that plan's `## Global Constraints` section. Find both with grep, then read with offset/limit.
