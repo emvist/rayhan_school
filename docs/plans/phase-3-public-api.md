@@ -6,10 +6,10 @@ Goal: the public website reads notices, teachers and the gallery from the Larave
 
 - Everything from `phase-2-api-foundation.md` Global Constraints still holds: routes under `/api/v1`, the one error shape, MySQL `rayhan_school` / `rayhan_school_test`, `utf8mb4`, no Bangla formatting in the API, `staff.nid` never in a Resource.
 - Do not edit `../rayhan-school-college-v3/` or `style.css`.
-- **Time:** the app stores and compares in UTC (`app.timezone` = `UTC`). Every datetime goes out as ISO 8601 **with an offset** (`2026-12-03T07:52:29+00:00`); a pure date goes out as `YYYY-MM-DD`. The website shows times in Asia/Dhaka. (Decision 2026-12-03: changing the app zone now would mix zones in `login_attempts` and `audit_logs`.)
+- **Time:** the app stores and compares in UTC (`app.timezone` = `UTC`). Every datetime goes out as ISO 8601 **with an offset** (`2026-12-03T07:52:29+00:00`); a pure date goes out as `YYYY-MM-DD`. The website shows times in Asia/Dhaka. (Decision 2026-12-03: changing the app zone now would mix zones in `login_attempts` and `audit_logs`.) The MySQL connection is pinned to `+00:00` (`config/database.php`), because the server clock is +06:00 and `useCurrent()` defaults would otherwise be in Dhaka time.
 - **File and image URLs:** a stored path that starts with `/` or `http` goes out unchanged (the current photos live in `web/public/assets/...`). Any other path is a file in the `public` disk and goes out as its storage URL. One helper does this: `App\Support\PublicUrl::for(?string)`.
 - **Public endpoints:** no log-in, GET only in T3.1, rate-limited with `throttle:60,1` per IP. Resources list their fields one by one; never `toArray()` of the whole model.
-- **Response shape (frontend contract):** collections are wrapped in `data`. Notices are paginated (Laravel `meta` and `links`); the other lists come back whole, because the current pages show everything and filter in the browser.
+- **Response shape (frontend contract):** collections and single resources are wrapped in `data` (`/auth/me` is the one exception: no wrapper). Notices are paginated (Laravel `meta` and `links`); the other lists come back whole, because the current pages show everything and filter in the browser.
 
 ## File Structure
 

@@ -178,3 +178,8 @@ Entry format:
 - New: models `Notice` and `GalleryItem`; `HasFactory` on `Staff`; `App\Support\PublicUrl`; `NoticeResource`, `TeacherResource` (no phone, nid or user_id), `GalleryItemResource`; controllers in `app/Http/Controllers/Api/V1/Public/`; migration `2026_12_03_200000_add_website_group_to_staff` (run on the dev DB); factories for Staff, Notice and GalleryItem.
 - Tests in `tests/Feature/Public/`: notice filters, a 404 for draft, future, students and staff notices, exact fields, a Bangla round-trip, the offset time format, pagination; teacher order, the hidden filter, exact keys, no phone or NID in the body, the URL rule; gallery order, categories array, whole-word filter including two-category items, 422 for unknown or injection-like values; no log-in needed, 405 on POST, 429 after 60 requests. `php artisan test`: 112 of 112 pass. `pint --dirty` passed.
 - Manual check on `php artisan serve`: `/teachers` and `/notices` returned the probe rows with only the public fields; `/gallery?category=x` gave 422 in the error shape; the `X-RateLimit-*` headers were present. The probe rows were removed afterwards.
+
+### T3.1 follow-up: MySQL session in UTC (2026-12-03)
+
+- Found: the MySQL server clock is +06:00 (`now()` 14:07, `utc_timestamp()` 08:07), so `useCurrent()` column defaults were written in Dhaka time, while Laravel writes UTC. `login_attempts` was not affected (it sets `created_at` with Laravel's `now()`). `audit_logs` rows and the T3.2 form tables would have been.
+- Fix: `'timezone' => '+00:00'` on the mysql connection in `config/database.php`. Test `tests/Feature/DatabaseClockTest.php`. Plan note added. 113 of 113 pass.
