@@ -4,7 +4,7 @@
 
 **Version:** 1.0
 **Last updated:** 3 December 2026
-**Current stage:** Step 2 in progress. T2.1 done (`api/` on Laravel 13.45, MySQL `rayhan_school`). The next task is T2.2. Plan: `docs/plans/phase-2-api-foundation.md`.
+**Current stage:** Step 2 in progress. T2.1 and T2.2 done (Laravel 13.45 API, all 33 tables on MySQL `rayhan_school`). The next task is T2.3. Plan: `docs/plans/phase-2-api-foundation.md`.
 **Governing specification:** `../rayhan-school-college-v3/` (old site and `backend/` design, reference only) and `docs/ARCHITECTURE.md`
 
 ---
@@ -120,7 +120,7 @@ This file is the human dashboard. Claude updates it but does not read it in full
 ## Step 2: API foundation (Phase 2)
 
 - [x] T2.1 Scaffold `api/` (Laravel 13, Sanctum, Pest) on local MySQL.
-- [ ] T2.2 Migrations and seeders from `schema.sql`.
+- [x] T2.2 Migrations and seeders from `schema.sql`.
 - [ ] T2.3 Auth endpoints and the login limit.
 - [ ] T2.4 Permission Gate and audit log.
 - [ ] T2.5 Auth and permission tests.
@@ -152,9 +152,9 @@ These are planned when Step 3 is done. They follow sections 7 to 10.
 
 # 13. CURRENT TASK AND NEXT TASK
 
-**Last completed:** T2.1, `api/` scaffold: Laravel 13.45, Sanctum 4, Pest 4 on MySQL 8.0.30 (`rayhan_school`, tests on `rayhan_school_test`). `GET /api/v1/health` works, and every API error uses the error shape. 5 of 5 Pest tests pass.
+**Last completed:** T2.2, migrations and seeders: all 33 `schema.sql` tables (8 migrations, rollback works), 6 roles, 23 permission codes with a default matrix, 15 classes, 5 fee heads. Demo log-ins are seeded only when `APP_ENV=local`. `staff.nid` and `guardians.nid` are encrypted. 13 of 13 Pest tests pass.
 
-**Next task:** T2.2, migrations and seeders from `schema.sql` (33 tables). Plan: `docs/plans/phase-2-api-foundation.md`, Task 2.
+**Next task:** T2.3, auth endpoints and the login limit. Plan: `docs/plans/phase-2-api-foundation.md`, Task 3.
 
 **Open issue:** React Router 8 warns that it requires Node above 22.22.0 (installed: 22.18.0). The build passes. Upgrade Node soon.
 

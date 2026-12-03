@@ -75,6 +75,7 @@ rayhan/
 - [ ] **Step 1:** Read `schema.sql`. Replace the default `users` migration with the school `users` table; keep Laravel's `sessions`, `cache`, `jobs` and Sanctum's `personal_access_tokens`.
 - [ ] **Step 2:** One migration per table, in foreign-key order: `roles, permissions, role_permissions, users, login_attempts, academic_sessions, classes, sections, subjects, class_subjects, staff, students, guardians, student_guardians, enrollments, attendance, routine_slots, homework, exams, marks, fee_heads, fee_structures, invoices, payments, notices, admission_enquiries, contact_messages, gallery_items, sms_log, books, book_issues, settings, audit_logs`.
 - [ ] **Step 3:** Seed roles, permission codes and `role_permissions` from `schema.sql`, plus one demo user per role (marked for deletion before launch).
+- Done as 8 migrations grouped by `schema.sql` section (not one per table). Models only for `User`, `Role`, `Permission`, `Staff`; the rest come with the task that uses them.
 - [ ] **Step 4:** Test: `migrate:fresh --seed` passes; a Bangla name round-trips unchanged; `staff.nid` is stored encrypted.
 
 ### Task 3 (T2.3): Auth endpoints and the login limit
@@ -82,6 +83,7 @@ rayhan/
 **Files:** `AuthController.php`, `UserResource.php`, `routes/api.php`, `config/cors.php`, `app/Providers/AppServiceProvider.php` (rate limiter).
 
 - [ ] Endpoints from `API.md`: `POST /auth/login` `{username, password, role}`, `POST /auth/logout`, `GET /auth/me` (user, role, permission codes), `POST /auth/password`. Web: session cookie after `GET /sanctum/csrf-cookie`. App: `device_name` in the body returns a bearer token.
+- [ ] Passwords: set `HASH_DRIVER=argon2id` (backend/README.md; PHP has `PASSWORD_ARGON2ID`). T2.2 seeds bcrypt, which `Hash::check` still accepts and `needsRehash` upgrades on login.
 - [ ] Login limit: 5 failures per 15 minutes per username and per IP, recorded in `login_attempts`; the 6th try returns 429.
 - [ ] `must_change_password` users can only call `/auth/password`, `/auth/me` and `/auth/logout`.
 - [ ] `POST /auth/forgot` (SMS OTP) waits for `SmsService` in a later phase.

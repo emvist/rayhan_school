@@ -107,3 +107,16 @@ Entry format:
 - `routes/api.php`: `GET /health` returns `{"status":"ok"}`. `phpunit.xml` uses MySQL `rayhan_school_test`, not SQLite.
 - `tests/Feature/HealthTest.php`: health, 404 shape, 405, hidden 500, MySQL test DB. `php artisan test`: 5 of 5 pass. Example tests removed.
 - Laravel Boost (suggested by the skeleton's `api/CLAUDE.md`) was not installed: no task needs it.
+
+## T2.2: Migrations and seeders (2026-12-03)
+
+- Fixed from T2.1: `User.php` used `HasApiTokens` without importing it (the T2.1 tests never loaded `User`).
+- 8 migrations, grouped by `schema.sql` section instead of one file per table: access (renamed from the default `create_users_table`, plus `sessions`), academic, people, daily work, exams, fees, website, library + system. Column types follow `schema.sql` (tiny/small/int/bigint increments, enums, composite primary keys, all foreign keys).
+- Changes from `schema.sql`: `users.password_hash` is `password` (Laravel's name), with `remember_token`; `staff.nid` and `guardians.nid` are `TEXT`, encrypted by the `encrypted` cast (Laravel's ciphertext is longer than 255 bytes); `marks.verified_by` gets a foreign key to `users`; `login_attempts` also has an `(ip, created_at)` index for the per-IP limit. Laravel's `password_reset_tokens` was dropped (forgot-password goes by SMS OTP).
+- Models: `User` (role relation, hashed password, boolean casts), `Role`, `Permission` (via `role_permissions`), `Staff` (`nid` encrypted and hidden). The other models come with the tasks that use them.
+- Seeders: `RoleAndPermissionSeeder` (6 roles; 23 codes: 16 admin codes from `API.md` plus 7 Super Admin codes; matrix: superadmin all 23, admin 16, teacher 4, accountant 4, student and guardian none), `ReferenceDataSeeder` (15 classes, 5 fee heads), `DemoUserSeeder` (superadmin/super123, admin/admin123, 260801/1234 with a `students` row, teacher/teacher123, accountant/accountant123; only when `APP_ENV=local`; delete before launch). All use upsert or sync, so they can run again.
+- Tests now use `RefreshDatabase` with `$seed = true`. `UserFactory` uses `username`/`role_id` with `role()`, `mustChangePassword()` and `inactive()` states.
+- `tests/Feature/SchemaTest.php`: 33 tables, seed counts, matrix, reseed without duplicates, no demo users in testing, Bangla round-trip, password hashing, NID encrypted and not serialized.
+- Dev DB (it held only the empty T2.1 default tables): `migrate:fresh --seed`, then `migrate:rollback` (11 down), `migrate` (11 up) and `db:seed` twice all passed. Bangla is stored as UTF-8 (`HEX` of `ড` = `E0A6A1`), and every table is `utf8mb4_unicode_ci`.
+- `php artisan test`: 13 of 13 pass. `pint --dirty` passed.
+- For T2.3: README says Argon2id, and PHP has it. The plan now says to set `HASH_DRIVER=argon2id` in T2.3.
