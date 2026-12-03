@@ -4,7 +4,7 @@
 
 **Version:** 1.0
 **Last updated:** 3 December 2026
-**Current stage:** Step 1 done (T1.7 deferred to launch). The next task is T2.1, after the Step 2 plan is written.
+**Current stage:** Step 2 done (Laravel 13.45 API on MySQL `rayhan_school`: 33 tables, log-in, permissions, audit log, 85 tests). The next task is T3.1, after the Step 3 plan is written.
 **Governing specification:** `../rayhan-school-college-v3/` (old site and `backend/` design, reference only) and `docs/ARCHITECTURE.md`
 
 ---
@@ -119,11 +119,11 @@ This file is the human dashboard. Claude updates it but does not read it in full
 
 ## Step 2: API foundation (Phase 2)
 
-- [ ] T2.1 Scaffold `api/` (Laravel 13, Sanctum, Pest) on local MySQL.
-- [ ] T2.2 Migrations and seeders from `schema.sql`.
-- [ ] T2.3 Auth endpoints and the login limit.
-- [ ] T2.4 Permission Gate and audit log.
-- [ ] T2.5 Auth and permission tests.
+- [x] T2.1 Scaffold `api/` (Laravel 13, Sanctum, Pest) on local MySQL.
+- [x] T2.2 Migrations and seeders from `schema.sql`.
+- [x] T2.3 Auth endpoints and the login limit.
+- [x] T2.4 Permission Gate and audit log.
+- [x] T2.5 Auth and permission tests.
 
 ## Step 3: Public API and launch (Phase 3)
 
@@ -152,9 +152,9 @@ These are planned when Step 3 is done. They follow sections 7 to 10.
 
 # 13. CURRENT TASK AND NEXT TASK
 
-**Last completed:** T1.6, visual diff (`tools/visual-diff.mjs`): 68 of 68 rows PASS at 0.00% (34 pages at 1280 and 375). Fixed: the mobile quick bar (`nav.mobile-bar`) was missing, now `MobileBarBn/En` in `SiteLayout`.
+**Last completed:** T2.5, auth and permission tests: filled the gaps (CSRF enforced on web log-in, new session id at log-in, disabled session user signed out, locked tries not counted, `Retry-After`, `/auth/me` fields, bad token, error shape for 400 to 503). Fixed: a 5xx `abort()` passed its message on; now every 5xx is `server_error` (503 is `service_unavailable`). 85 of 85 Pest tests pass. Step 2 is done.
 
-**Next task:** T2.1, scaffold `api/` (Laravel 13, Sanctum, Pest) on local MySQL. First write the Step 2 plan in `docs/plans/` and verify MySQL.
+**Next task:** T3.1, public read endpoints with API Resources. First write the Step 3 plan in `docs/plans/`.
 
 **Open issue:** React Router 8 warns that it requires Node above 22.22.0 (installed: 22.18.0). The build passes. Upgrade Node soon.
 

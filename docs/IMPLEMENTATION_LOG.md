@@ -95,3 +95,78 @@ Entry format:
 - Fix: `tools/convert-site.mjs` now also extracts `nav.mobile-bar` into `MobileBarBn.tsx` and `MobileBarEn.tsx` (the bar is identical on all 17 pages of each language). `SiteLayout` renders it after the footer. The regenerated pages were unchanged.
 - Final run: 68 of 68 PASS, every row 0.00%. `tsc` and `npm run build` are clean.
 - Step 1 is done. T1.7 (redirects) stays deferred to launch.
+
+## T2.1: Scaffold `api/` (2026-12-03)
+
+- Wrote `docs/plans/phase-2-api-foundation.md` (Step 2 plan, tasks T2.1 to T2.5).
+- MySQL 8.0.30 (Laragon) verified. The user made `rayhan_school`; added `rayhan_school_test`. Both are `utf8mb4_unicode_ci`.
+- `composer create-project laravel/laravel:^13.0 api` gave Laravel 13.45.0. `.env` and `.env.example` use MySQL; session, cache and queue use the `database` driver. `database/database.sqlite` removed. `.env.example` has no password.
+- `php artisan install:api` added Sanctum 4 and the `personal_access_tokens` migration. `HasApiTokens` added to `User`.
+- PHPUnit swapped for Pest 4 with `pest-plugin-laravel`. `pest --init` hangs on its interactive prompt after writing `tests/Pest.php`, so it was stopped there.
+- `bootstrap/app.php`: API prefix `api/v1`, `statefulApi()`, and one renderer that turns every `api/*` exception into `{ "error": { "code", "message" } }` (422 adds `fields`; 500 hides the detail).
+- `routes/api.php`: `GET /health` returns `{"status":"ok"}`. `phpunit.xml` uses MySQL `rayhan_school_test`, not SQLite.
+- `tests/Feature/HealthTest.php`: health, 404 shape, 405, hidden 500, MySQL test DB. `php artisan test`: 5 of 5 pass. Example tests removed.
+- Laravel Boost (suggested by the skeleton's `api/CLAUDE.md`) was not installed: no task needs it.
+
+## T2.2: Migrations and seeders (2026-12-03)
+
+- Fixed from T2.1: `User.php` used `HasApiTokens` without importing it (the T2.1 tests never loaded `User`).
+- 8 migrations, grouped by `schema.sql` section instead of one file per table: access (renamed from the default `create_users_table`, plus `sessions`), academic, people, daily work, exams, fees, website, library + system. Column types follow `schema.sql` (tiny/small/int/bigint increments, enums, composite primary keys, all foreign keys).
+- Changes from `schema.sql`: `users.password_hash` is `password` (Laravel's name), with `remember_token`; `staff.nid` and `guardians.nid` are `TEXT`, encrypted by the `encrypted` cast (Laravel's ciphertext is longer than 255 bytes); `marks.verified_by` gets a foreign key to `users`; `login_attempts` also has an `(ip, created_at)` index for the per-IP limit. Laravel's `password_reset_tokens` was dropped (forgot-password goes by SMS OTP).
+- Models: `User` (role relation, hashed password, boolean casts), `Role`, `Permission` (via `role_permissions`), `Staff` (`nid` encrypted and hidden). The other models come with the tasks that use them.
+- Seeders: `RoleAndPermissionSeeder` (6 roles; 23 codes: 16 admin codes from `API.md` plus 7 Super Admin codes; matrix: superadmin all 23, admin 16, teacher 4, accountant 4, student and guardian none), `ReferenceDataSeeder` (15 classes, 5 fee heads), `DemoUserSeeder` (superadmin/super123, admin/admin123, 260801/1234 with a `students` row, teacher/teacher123, accountant/accountant123; only when `APP_ENV=local`; delete before launch). All use upsert or sync, so they can run again.
+- Tests now use `RefreshDatabase` with `$seed = true`. `UserFactory` uses `username`/`role_id` with `role()`, `mustChangePassword()` and `inactive()` states.
+- `tests/Feature/SchemaTest.php`: 33 tables, seed counts, matrix, reseed without duplicates, no demo users in testing, Bangla round-trip, password hashing, NID encrypted and not serialized.
+- Dev DB (it held only the empty T2.1 default tables): `migrate:fresh --seed`, then `migrate:rollback` (11 down), `migrate` (11 up) and `db:seed` twice all passed. Bangla is stored as UTF-8 (`HEX` of `ড` = `E0A6A1`), and every table is `utf8mb4_unicode_ci`.
+- `php artisan test`: 13 of 13 pass. `pint --dirty` passed.
+- For T2.3: README says Argon2id, and PHP has it. The plan now says to set `HASH_DRIVER=argon2id` in T2.3.
+
+## T2.2 follow-up: `homework.manage` (2026-12-03)
+
+- Added the permission code `homework.manage` (module `homework`), given to Teacher by default (the user approved). Codes: 24. Matrix: superadmin 24, admin 16, teacher 5, accountant 4.
+- `SchemaTest` also checks that admin lacks `homework.manage` and accountant lacks `fees.structure`. 13 of 13 pass. Dev DB re-seeded.
+- Plan Review Focus: the teacher's own-sections limit and verifier ≠ enterer are for Phase 4 `app/Services/`, not permission codes.
+
+## T2.3: Auth endpoints and the log-in limit (2026-12-03)
+
+- `routes/api.php`: `POST /auth/login` (public); `GET /auth/me`, `POST /auth/logout`, `POST /auth/password` in an `auth:sanctum` + `EnsureAccountIsUsable` group. Later signed-in routes go in that group.
+- `AuthController::login`: web requests (Sanctum stateful domain) get a session cookie after `GET /sanctum/csrf-cookie`; a request with `device_name` gets a bearer token. Without a session and without `device_name`: 422. `role` (the log-in tab) is accepted and ignored. Unknown username, wrong password, inactive account and guardian all get the same 401 `invalid_credentials`; an unknown username still runs one hash check (dummy hash), so timing does not show which usernames exist. Success sets `last_login_at`.
+- `User::PORTALS`: student → `student`; admin, teacher, accountant → `admin`; superadmin → `superadmin`; guardian has none, so it cannot log in yet. `User::permissionCodes()`: the Super Admin gets every code.
+- `UserResource` (no wrapper): id, username, name, phone, email, role, portal, permissions, must_change_password, last_login_at (ISO 8601).
+- `App\Services\LoginThrottle` on `login_attempts`: 5 failures in 15 minutes per username+IP pair, 20 per IP; a success clears the pair; 429 `too_many_requests` with `Retry-After`. This differs from the plan's "5 per username and per IP": 5 per IP would lock a whole office behind one IP, and 5 per username alone would let anyone lock a student out by typing their ID. The plan is updated.
+- `EnsureAccountIsUsable` middleware: a disabled account is signed out at once (token deleted or session ended, 401); while `must_change_password` is set, routes other than me/logout/password return 403 `password_change_required`.
+- `/auth/password`: `current_password` (sanctum guard), new password min 8, confirmed, different; clears `must_change_password`, deletes the user's other tokens, regenerates the session.
+- `HASH_DRIVER=argon2id` in `.env` and `.env.example`; the dev DB was re-seeded (Laravel's `hashing.verify` rejects old bcrypt hashes). `config/cors.php` published: origins from `FRONTEND_URL` (default `http://localhost:5173`), `supports_credentials: true`. `SANCTUM_STATEFUL_DOMAINS=localhost:5173,localhost:8000,127.0.0.1:8000`.
+- Tests: `tests/Feature/Auth/LoginTest.php` and `PasswordTest.php` (session and token log-in, portal per role, one 401 for all refusals, argon2id, attempts recorded, 5-per-pair lock and unlock after 15 minutes, other IP not locked, success clears failures, 20-per-IP lock, logout for session and token, forced password change, password rules, other devices signed out, disabled account signed out). `SchemaTest` now expects `$argon2id$`. `php artisan test`: 41 of 41 pass. `pint --dirty` passed.
+- Manual check on `php artisan serve` with curl: token log-in and `/auth/me`; CSRF cookie (204); log-in without `X-XSRF-TOKEN` gives 419 `csrf_mismatch`; with it, 200 with `Access-Control-Allow-Origin: http://localhost:5173`, `Allow-Credentials: true` and a session cookie; `/auth/me` works; logout; then `/auth/me` gives 401. Test rows were removed from `login_attempts` and `personal_access_tokens` afterwards.
+- Not done (as planned): `POST /auth/forgot` waits for `SmsService`. Audit entries for log-in and log-out come in T2.4.
+
+## T2.3 follow-up: dummy hash fix (2026-12-03)
+
+- Bug in the first T2.3 commit: the dummy hash for unknown usernames was built at runtime (`Hash::make` behind `static`). PHP state does not survive between requests, so each unknown-username log-in ran two Argon2id hashes, one more than a wrong password. That made the timing leak worse. The Pest tests missed it because they run in one process.
+- Fix: `AuthController::DUMMY_HASH` is a precomputed Argon2id hash with the configured cost (m=65536, t=4, p=1).
+- Checked on `php artisan serve`: 4 unknown usernames took 1.06, 0.92, 0.81 and 0.89 s; 4 wrong passwords for `teacher` took 0.91, 0.94, 0.80 and 0.86 s. Same cost. `login_attempts` was cleared afterwards. 41 of 41 tests pass.
+
+## T2.3 follow-up: per-username cap (2026-12-03)
+
+- The user chose to add a cap: `LoginThrottle::MAX_PER_USERNAME = 30` failures in 15 minutes for one username from all IPs together. This stops an attack spread over many IPs. The cost: such an attack can lock that one account for up to 15 minutes. A success clears the username count, as it does for the pair.
+- New test: 30 failures from 6 IPs (5 each, so no pair or IP limit is hit) lock the username; a fresh IP with the right password gets 429; other usernames still log in; it unlocks after 15 minutes. `php artisan test`: 42 of 42 pass. `pint --dirty` passed.
+
+## T2.4: Permission Gate and audit log (2026-12-03)
+
+- `AppServiceProvider::boot`: one `Gate::before`. The Super Admin passes every ability. Any other ability with a dot is a permission code: allowed only if `User::permissionCodes()` has it, so an unknown code is denied. Abilities without a dot fall through to policies. This replaces the plan's "one `Gate::define` per code", which would query the database on every boot, even before migrations.
+- `User::permissionCodes()` is cached on the model instance (one query per request). A matrix change applies on the next request.
+- Routes use `->can('<code>')`. A missing code gives 403 `{"error":{"code":"forbidden",...}}` (the T2.1 renderer).
+- `App\Models\AuditLog` (`created_at` only, `details` as JSON) and `App\Services\AuditLogger::log(action, ?subject, details, ?userId)`: writes user (default: signed-in user), IP, action, `entity` (table) and `entity_id`. Drops `password`, `password_confirmation`, `current_password`, `new_password`, `token`, `remember_token`, `nid` and `otp` keys at any depth, ignoring case.
+- `AuthController` audits `auth.login` (method session/token), `auth.login_failed` (`user_id` null; the attempted username and an internal reason: unknown_user, wrong_password, inactive, no_portal; never sent to the caller), `auth.logout` and `auth.password_change` (no details).
+- Tests: `tests/Feature/Permission/GateTest.php` (every role against every code from the seeded matrix, unknown code, matrix change, `->can()` routes per role, 403 shape) and `AuditLogTest.php` (log-in and log-out rows, failed log-in reasons, password change without secrets, nested secret removal, no password or token text in any row). MySQL JSON re-orders object keys, so `details` is compared with `toEqual`. `php artisan test`: 63 of 63 pass. `pint --dirty` passed.
+- Manual check on `php artisan serve`: a wrong password, a log-in and a log-out wrote 3 rows as expected (`auth.login_failed` with `user_id` NULL and reason `wrong_password`; `auth.login`; `auth.logout`). Test rows were removed afterwards.
+
+## T2.5: Auth and permission tests (2026-12-03)
+
+- Most of the T2.5 list was already covered by the T2.3 and T2.4 tests (log-in by cookie and token, wrong password, tab ignored, 429, log-out, `/auth/me`, forced password change, every role against every code, audit rows without secrets). This task filled the gaps.
+- `tests/Feature/Auth/HardeningTest.php`: a web log-in without a CSRF token gets 419 `csrf_mismatch`, and one with the token passes (the test switches the app out of the `testing` environment, because Laravel skips CSRF in tests); a new session id at log-in; a disabled account on a session is signed out (401); locked tries are not recorded and `Retry-After` is between 1 and 900 seconds; `/auth/me` has exactly the 10 listed fields and no password hash; a bad bearer token gets 401.
+- `tests/Feature/ErrorShapeTest.php`: `abort()` with 400, 401, 403, 404, 405, 409, 419, 429, 500, 502 and 503 gives exactly `{error: {code, message}}` with the expected code; 422 adds only `fields`; an unknown model id gives 404; a 500 with `app.debug` on shows no exception text.
+- Bug found and fixed in `bootstrap/app.php`: a 5xx other than 500 (for example `abort(502, '...')`) returned `http_error` with the exception message. Now every 5xx gives `server_error` with a generic message, and 503 (maintenance mode) gives `service_unavailable`.
+- `php artisan test`: 85 of 85 pass. `pint --dirty` fixed import order in the new test.
+- Step 2 is done. `develop` merged into `main`.
