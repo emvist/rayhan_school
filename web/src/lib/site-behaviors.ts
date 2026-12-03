@@ -5,6 +5,9 @@ import { toBnDigits } from "./digits";
 
 type Lang = "bn" | "en";
 
+/** Fired by components/site/live after API data replaces the snapshot. */
+export const CONTENT_EVENT = "site:content";
+
 const THANKS: Record<Lang, string> = {
   en: "Thank you! We have received your details. The office will contact you. Call 01309130642 for urgent queries.",
   bn: "ধন্যবাদ! আপনার তথ্য পাওয়া গেছে। অফিস থেকে যোগাযোগ করা হবে। জরুরি প্রয়োজনে কল করুন: ০১৩০৯১৩০৬৪২",
@@ -59,14 +62,18 @@ export function initSiteBehaviors(root: HTMLElement, lang: Lang): () => void {
 
   /* Gallery filters */
   const filterBtns = all(".filters:not([data-table-filter]) button");
+  let gfilter = "all";
+  const applyG = () => {
+    for (const fig of all(".masonry figure")) {
+      fig.hidden = !(gfilter === "all" || (fig.dataset.cat || "").split(" ").includes(gfilter));
+    }
+  };
   for (const b of filterBtns) {
     on(b, "click", () => {
       filterBtns.forEach((x) => x.classList.remove("is-active"));
       b.classList.add("is-active");
-      const f = b.dataset.filter;
-      for (const fig of all(".masonry figure")) {
-        fig.hidden = !(f === "all" || (fig.dataset.cat || "").split(" ").includes(f ?? ""));
-      }
+      gfilter = b.dataset.filter || "all";
+      applyG();
     });
   }
 
@@ -89,7 +96,13 @@ export function initSiteBehaviors(root: HTMLElement, lang: Lang): () => void {
       body.style.overflow = "hidden";
     };
     const close = () => { lb.classList.remove("open"); body.style.overflow = ""; };
-    for (const fig of all("[data-lightbox] figure")) on(fig, "click", () => { collect(); open(items.indexOf(fig)); });
+    // One listener on the page: figures added later from the API open too.
+    on<MouseEvent>(root, "click", (e) => {
+      const fig = (e.target as Element | null)?.closest<HTMLElement>("[data-lightbox] figure");
+      if (!fig) return;
+      collect();
+      open(items.indexOf(fig));
+    });
     on(lb.querySelector(".lb-close")!, "click", close);
     on(lb.querySelector(".lb-prev")!, "click", (e) => { e.stopPropagation(); open(cur - 1); });
     on(lb.querySelector(".lb-next")!, "click", (e) => { e.stopPropagation(); open(cur + 1); });
@@ -135,6 +148,9 @@ export function initSiteBehaviors(root: HTMLElement, lang: Lang): () => void {
       applyT();
     });
   }
+
+  /* Live data (components/site/live) replaced the snapshot: re-apply the active filters. */
+  on(document, CONTENT_EVENT, () => { applyG(); applyT(); });
 
   /* Reveal on scroll */
   let io: IntersectionObserver | undefined;
