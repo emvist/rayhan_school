@@ -207,3 +207,13 @@ Entry format:
 - User decisions: student pages, staff, website content, settings, audit log and backups are in Step 4; the absence SMS keeps the full Bangla text (2 parts).
 - Measured: one argon2id hash takes about 0.5 s on the dev PC, so student log-ins are made 40 per request, apart from the CSV import.
 - Merged `develop` into `main` at the end of Step 3 (T3.4 deploy deferred).
+
+## 2026-12-03 T4.1 Portal shell, log-in and menus
+- `web/public/portal/portal.css` copied byte for byte (cmp). `web/src/lang/portal.ts` generated once from the old `portal.js` label table (`website_` renamed `websiteContent`, new keys for session, errors and change-password).
+- `web/src/portal/menus.ts`: the old MENUS, items shown on any-of permissions, `step` marks views a later step builds. `portal/routes.ts` gives every menu view its own prerendered path; `routes.ts` spreads `...portalRoutes` (hand edit, header updated).
+- `portal/session.tsx`: loads `/auth/me`; no session goes to `/portal`, another portal's URL to the user's own dashboard, `must_change_password` replaces every page with ChangePassword. The session is re-checked on each page change, so a lost session shows at the next menu click.
+- `lib/api.ts`: writes refetch the CSRF cookie and retry once on 419; a 401 or a second 419 fires `portal:unauthenticated`, which sends the user to `/portal?ended=1` ("Session ended"). Added `apiSend` and `apiUpload`.
+- Site CSS moved from `root.tsx` into `SiteLayout`'s `links`; site HTML is identical apart from chunk hashes. `__spa-fallback.html` no longer carries the site CSS; nothing serves it.
+- Found: `artisan serve` drops env overrides of keys that `.env` sets, and the user's own `artisan serve` holds port 8000. Test servers now run `php -S` on 8010 (see `tools/serve-build.mjs`). Laravel 13 accepts same-origin browser writes by `Sec-Fetch-Site`, so a lost session gives 401, not 419, live; the 419 retry is covered by the unit test.
+- Incident: removing a scratch git worktree with junctions to `node_modules` emptied root `node_modules` and part of `web/node_modules`. Restored from the lockfiles (`npm ci` at the root, `npm install` in `web`); lockfiles unchanged, `npm ls` clean. Do not link `node_modules` into worktrees.
+- Checks: 151 Pest, 52 Vitest, tsc, build, e2e 13 of 13, `/portal` visual diff 0.00% at 1280 and 375, site visual diff 68 of 68.

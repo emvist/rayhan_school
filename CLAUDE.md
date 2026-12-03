@@ -1,6 +1,6 @@
 # Rayhan School & College rebuild
 
-**Next task:** T4.1, portal shell, log-in and menus. Plan: `docs/plans/phase-4-portal-core.md`, Task 1.
+**Next task:** T4.2, users and permission matrix. Plan: `docs/plans/phase-4-portal-core.md`, Task 2.
 
 ## Start of a session
 - Read only the next task's section of its plan, plus that plan's `## Global Constraints` section. Find both with grep, then read with offset/limit.

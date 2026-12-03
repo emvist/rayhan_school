@@ -4,7 +4,7 @@
 
 **Version:** 1.0
 **Last updated:** 3 December 2026
-**Current stage:** Step 4 planned (`docs/plans/phase-4-portal-core.md`). Step 3 is done apart from the deferred deploy (T3.4).
+**Current stage:** Step 4 in progress (`docs/plans/phase-4-portal-core.md`): T4.1 done. Step 3 is done apart from the deferred deploy (T3.4).
 **Governing specification:** `../rayhan-school-college-v3/` (old site and `backend/` design, reference only) and `docs/ARCHITECTURE.md`
 
 ---
@@ -138,7 +138,7 @@ This file is the human dashboard. Claude updates it but does not read it in full
 
 ## Step 4: Portal core (Phase 4)
 
-- [ ] T4.1 Portal shell, log-in and menus.
+- [x] T4.1 Portal shell, log-in and menus.
 - [ ] T4.2 Users and permission matrix.
 - [ ] T4.3 Academic setup.
 - [ ] T4.4 Students and CSV import.
@@ -168,9 +168,9 @@ These are planned when Step 4 is done. They follow sections 8 to 10.
 
 # 13. CURRENT TASK AND NEXT TASK
 
-**Last completed:** T3.3, website wired to the API. `WebsiteContentSeeder` imports 52 staff, 69 gallery items and 3 notices from `api/database/data/website-content.json` (made once by `tools/extract-content.mjs`). The teachers, gallery, notice and home pages render from the API, with the same JSON as the fallback; filters and lightbox still work. Admission and contact forms post to the API with CSRF and a honeypot. 151 Pest, 38 Vitest, visual diff 24 of 24 pass.
+**Last completed:** T4.1, portal shell. `/portal` log-in (old markup, demo box dropped, pixel-equal to the old page at 1280 and 375) and `/portal/{student|admin|superadmin}/<view>` with the old menus, filtered by any-of permissions. Session provider redirects (no session, wrong portal, must change password), "Session ended" on a 401 or a second 419, `apiSend`/`apiUpload`. Site CSS now loads only on site pages. `tools/serve-build.mjs` and `tools/e2e/portal-login.mjs` (13 checks pass). 151 Pest, 52 Vitest, visual diff 68 of 68 pass.
 
-**Next task:** T4.1, portal shell, log-in and menus. Plan: `docs/plans/phase-4-portal-core.md`, Task 1.
+**Next task:** T4.2, users and permission matrix. Plan: `docs/plans/phase-4-portal-core.md`, Task 2.
 
 **Open issue:** React Router 8 warns that it requires Node above 22.22.0 (installed: 22.18.0). The build passes. Upgrade Node soon.
 

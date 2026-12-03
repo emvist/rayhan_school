@@ -11,6 +11,12 @@ import TopbarEn from "../components/site/TopbarEn";
 import { langFromPath, otherLangPath, pageFromPath } from "../lib/paths";
 import { initSiteBehaviors } from "../lib/site-behaviors";
 
+// Site CSS belongs to the site pages only; the portal loads portal.css (T4.1).
+export const links = () => [
+  { rel: "stylesheet", href: "/assets/css/style.css" },
+  { rel: "stylesheet", href: "/site-fixes.css" },
+];
+
 export default function SiteLayout() {
   const { pathname, hash } = useLocation();
   const en = langFromPath(pathname) === "en";
