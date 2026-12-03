@@ -140,3 +140,9 @@ Entry format:
 - Tests: `tests/Feature/Auth/LoginTest.php` and `PasswordTest.php` (session and token log-in, portal per role, one 401 for all refusals, argon2id, attempts recorded, 5-per-pair lock and unlock after 15 minutes, other IP not locked, success clears failures, 20-per-IP lock, logout for session and token, forced password change, password rules, other devices signed out, disabled account signed out). `SchemaTest` now expects `$argon2id$`. `php artisan test`: 41 of 41 pass. `pint --dirty` passed.
 - Manual check on `php artisan serve` with curl: token log-in and `/auth/me`; CSRF cookie (204); log-in without `X-XSRF-TOKEN` gives 419 `csrf_mismatch`; with it, 200 with `Access-Control-Allow-Origin: http://localhost:5173`, `Allow-Credentials: true` and a session cookie; `/auth/me` works; logout; then `/auth/me` gives 401. Test rows were removed from `login_attempts` and `personal_access_tokens` afterwards.
 - Not done (as planned): `POST /auth/forgot` waits for `SmsService`. Audit entries for log-in and log-out come in T2.4.
+
+## T2.3 follow-up: dummy hash fix (2026-12-03)
+
+- Bug in the first T2.3 commit: the dummy hash for unknown usernames was built at runtime (`Hash::make` behind `static`). PHP state does not survive between requests, so each unknown-username log-in ran two Argon2id hashes, one more than a wrong password. That made the timing leak worse. The Pest tests missed it because they run in one process.
+- Fix: `AuthController::DUMMY_HASH` is a precomputed Argon2id hash with the configured cost (m=65536, t=4, p=1).
+- Checked on `php artisan serve`: 4 unknown usernames took 1.06, 0.92, 0.81 and 0.89 s; 4 wrong passwords for `teacher` took 0.91, 0.94, 0.80 and 0.86 s. Same cost. `login_attempts` was cleared afterwards. 41 of 41 tests pass.

@@ -18,6 +18,13 @@ use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 class AuthController extends Controller
 {
     /**
+     * Precomputed Argon2id hash (same cost as config hashing.argon: m=65536, t=4, p=1) of a throwaway string.
+     * A missing username is checked against it, so it costs one hash, the same as a wrong password.
+     * Not built at runtime: PHP state does not survive between requests, so that would cost two hashes.
+     */
+    private const DUMMY_HASH = '$argon2id$v=19$m=65536,t=4,p=1$TExVMkFoTWhORGpUdnYudA$z1Q+LPvy8XilTQxwyJxUAoWhb/PsMAlxOYxjoCWTFu4';
+
+    /**
      * Web: call GET /sanctum/csrf-cookie first, then log in; a session cookie is set.
      * App: send device_name; a bearer token is returned.
      * The optional `role` (the log-in tab) is accepted and ignored: the portal comes from the account.
@@ -46,7 +53,7 @@ class AuthController extends Controller
         // One answer for an unknown username, a wrong password, an inactive account and a guardian,
         // so the reply never shows whether an account exists or what it is.
         // An unknown username still pays for one hash check, so timing does not show which usernames exist.
-        $passwordOk = Hash::check($data['password'], $user?->password ?? self::dummyHash());
+        $passwordOk = Hash::check($data['password'], $user?->password ?? self::DUMMY_HASH);
 
         if (! $user || ! $passwordOk || ! $user->canLogIn()) {
             $throttle->record($data['username'], $ip, false);
@@ -70,13 +77,6 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return response()->json(['user' => new UserResource($user)]);
-    }
-
-    private static function dummyHash(): string
-    {
-        static $hash;
-
-        return $hash ??= Hash::make('not-a-real-password');
     }
 
     public function me(Request $request): UserResource
