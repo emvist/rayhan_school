@@ -1,6 +1,6 @@
 # Rayhan School & College rebuild
 
-**Next task:** T2.5, auth and permission tests (much is already covered by T2.3 and T2.4: review for gaps). Plan: `docs/plans/phase-2-api-foundation.md`, Task 5.
+**Next task:** T3.1, public read endpoints with API Resources. No plan yet: write `docs/plans/phase-3-public-api.md` first.
 
 ## Start of a session
 - Read only the next task's section of its plan, plus that plan's `## Global Constraints` section. Find both with grep, then read with offset/limit.

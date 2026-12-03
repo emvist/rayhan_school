@@ -49,7 +49,11 @@ return Application::configure(basePath: dirname(__DIR__))
                     409 => [409, 'conflict', $e->getMessage() ?: 'Conflict.'],
                     419 => [419, 'csrf_mismatch', 'The page expired. Reload and try again.'],
                     429 => [429, 'too_many_requests', 'Too many attempts. Try again later.'],
-                    default => [$e->getStatusCode(), 'http_error', $e->getMessage() ?: 'Request failed.'],
+                    503 => [503, 'service_unavailable', 'The site is under maintenance. Try again soon.'],
+                    // Any other 5xx: never pass the exception message on.
+                    default => $e->getStatusCode() >= 500
+                        ? [$e->getStatusCode(), 'server_error', 'Something went wrong on the server.']
+                        : [$e->getStatusCode(), 'http_error', $e->getMessage() ?: 'Request failed.'],
                 },
                 default => [500, 'server_error', 'Something went wrong on the server.'],
             };

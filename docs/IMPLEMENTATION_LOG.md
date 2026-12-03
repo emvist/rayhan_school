@@ -161,3 +161,12 @@ Entry format:
 - `AuthController` audits `auth.login` (method session/token), `auth.login_failed` (`user_id` null; the attempted username and an internal reason: unknown_user, wrong_password, inactive, no_portal; never sent to the caller), `auth.logout` and `auth.password_change` (no details).
 - Tests: `tests/Feature/Permission/GateTest.php` (every role against every code from the seeded matrix, unknown code, matrix change, `->can()` routes per role, 403 shape) and `AuditLogTest.php` (log-in and log-out rows, failed log-in reasons, password change without secrets, nested secret removal, no password or token text in any row). MySQL JSON re-orders object keys, so `details` is compared with `toEqual`. `php artisan test`: 63 of 63 pass. `pint --dirty` passed.
 - Manual check on `php artisan serve`: a wrong password, a log-in and a log-out wrote 3 rows as expected (`auth.login_failed` with `user_id` NULL and reason `wrong_password`; `auth.login`; `auth.logout`). Test rows were removed afterwards.
+
+## T2.5: Auth and permission tests (2026-12-03)
+
+- Most of the T2.5 list was already covered by the T2.3 and T2.4 tests (log-in by cookie and token, wrong password, tab ignored, 429, log-out, `/auth/me`, forced password change, every role against every code, audit rows without secrets). This task filled the gaps.
+- `tests/Feature/Auth/HardeningTest.php`: a web log-in without a CSRF token gets 419 `csrf_mismatch`, and one with the token passes (the test switches the app out of the `testing` environment, because Laravel skips CSRF in tests); a new session id at log-in; a disabled account on a session is signed out (401); locked tries are not recorded and `Retry-After` is between 1 and 900 seconds; `/auth/me` has exactly the 10 listed fields and no password hash; a bad bearer token gets 401.
+- `tests/Feature/ErrorShapeTest.php`: `abort()` with 400, 401, 403, 404, 405, 409, 419, 429, 500, 502 and 503 gives exactly `{error: {code, message}}` with the expected code; 422 adds only `fields`; an unknown model id gives 404; a 500 with `app.debug` on shows no exception text.
+- Bug found and fixed in `bootstrap/app.php`: a 5xx other than 500 (for example `abort(502, '...')`) returned `http_error` with the exception message. Now every 5xx gives `server_error` with a generic message, and 503 (maintenance mode) gives `service_unavailable`.
+- `php artisan test`: 85 of 85 pass. `pint --dirty` fixed import order in the new test.
+- Step 2 is done. `develop` merged into `main`.
