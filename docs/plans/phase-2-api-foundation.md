@@ -49,6 +49,7 @@ rayhan/
 - A web login must use the session cookie + CSRF, never a token stored in `localStorage` (T2.3).
 - Super Admin passes every Gate; any other role passes only codes in `role_permissions` (T2.4).
 - The audit log must not store passwords or tokens (T2.4).
+- Permission codes do not limit data. For Phase 4 (in `app/Services/`): a teacher may mark attendance, enter marks and post homework only for their own sections and subjects (`sections.class_teacher_id`, `routine_slots.teacher_id`); marks are verified by someone other than `marks.entered_by`.
 
 ---
 

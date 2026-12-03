@@ -40,7 +40,9 @@ it('seeds the default permission matrix', function () {
         ->and($codes('superadmin'))->toHaveCount(count(RoleAndPermissionSeeder::PERMISSIONS))
         ->and($codes('admin'))->toHaveCount(16)
         ->and($codes('admin'))->not->toContain('users.manage')
-        ->and($codes('teacher'))->toBe(['attendance.mark', 'attendance.view', 'exams.enter_marks', 'students.view'])
+        ->and($codes('admin'))->not->toContain('homework.manage')
+        ->and($codes('accountant'))->not->toContain('fees.structure')
+        ->and($codes('teacher'))->toBe(['attendance.mark', 'attendance.view', 'exams.enter_marks', 'homework.manage', 'students.view'])
         ->and($codes('accountant'))->toBe(['fees.collect', 'fees.view', 'reports.view', 'students.view'])
         ->and($codes('student'))->toBe([]);
 });
@@ -51,7 +53,7 @@ it('can run the seeders again without duplicates', function () {
     expect(DB::table('roles')->count())->toBe(6)
         ->and(DB::table('classes')->count())->toBe(15)
         ->and(DB::table('role_permissions')->count())
-        ->toBe(count(RoleAndPermissionSeeder::PERMISSIONS) + 16 + 4 + 4);
+        ->toBe(count(RoleAndPermissionSeeder::PERMISSIONS) + 16 + 5 + 4);
 });
 
 it('does not seed demo log-ins outside local', function () {

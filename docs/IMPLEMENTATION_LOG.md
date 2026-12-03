@@ -120,3 +120,9 @@ Entry format:
 - Dev DB (it held only the empty T2.1 default tables): `migrate:fresh --seed`, then `migrate:rollback` (11 down), `migrate` (11 up) and `db:seed` twice all passed. Bangla is stored as UTF-8 (`HEX` of `ড` = `E0A6A1`), and every table is `utf8mb4_unicode_ci`.
 - `php artisan test`: 13 of 13 pass. `pint --dirty` passed.
 - For T2.3: README says Argon2id, and PHP has it. The plan now says to set `HASH_DRIVER=argon2id` in T2.3.
+
+## T2.2 follow-up: `homework.manage` (2026-12-03)
+
+- Added the permission code `homework.manage` (module `homework`), given to Teacher by default (the user approved). Codes: 24. Matrix: superadmin 24, admin 16, teacher 5, accountant 4.
+- `SchemaTest` also checks that admin lacks `homework.manage` and accountant lacks `fees.structure`. 13 of 13 pass. Dev DB re-seeded.
+- Plan Review Focus: the teacher's own-sections limit and verifier ≠ enterer are for Phase 4 `app/Services/`, not permission codes.

@@ -36,6 +36,7 @@ class RoleAndPermissionSeeder extends Seeder
         'exams.publish' => 'exams',
         'fees.view' => 'fees',
         'fees.collect' => 'fees',
+        'homework.manage' => 'homework',
         'notices.publish' => 'notices',
         'staff.view' => 'staff',
         'messages.view' => 'messages',
@@ -59,7 +60,8 @@ class RoleAndPermissionSeeder extends Seeder
             'exams.verify', 'exams.publish', 'fees.view', 'fees.collect', 'notices.publish',
             'staff.view', 'messages.view', 'reports.view',
         ],
-        'teacher' => ['students.view', 'attendance.view', 'attendance.mark', 'exams.enter_marks'],
+        // Data scope (own sections and subjects only) is checked in app/Services/, not by these codes.
+        'teacher' => ['students.view', 'attendance.view', 'attendance.mark', 'exams.enter_marks', 'homework.manage'],
         'accountant' => ['students.view', 'fees.view', 'fees.collect', 'reports.view'],
         'student' => [],
         'guardian' => [],

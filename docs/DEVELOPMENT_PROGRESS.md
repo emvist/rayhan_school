@@ -152,7 +152,7 @@ These are planned when Step 3 is done. They follow sections 7 to 10.
 
 # 13. CURRENT TASK AND NEXT TASK
 
-**Last completed:** T2.2, migrations and seeders: all 33 `schema.sql` tables (8 migrations, rollback works), 6 roles, 23 permission codes with a default matrix, 15 classes, 5 fee heads. Demo log-ins are seeded only when `APP_ENV=local`. `staff.nid` and `guardians.nid` are encrypted. 13 of 13 Pest tests pass.
+**Last completed:** T2.2, migrations and seeders: all 33 `schema.sql` tables (8 migrations, rollback works), 6 roles, 24 permission codes with a default matrix (teacher has `homework.manage`), 15 classes, 5 fee heads. Demo log-ins are seeded only when `APP_ENV=local`. `staff.nid` and `guardians.nid` are encrypted. 13 of 13 Pest tests pass.
 
 **Next task:** T2.3, auth endpoints and the login limit. Plan: `docs/plans/phase-2-api-foundation.md`, Task 3.
 
