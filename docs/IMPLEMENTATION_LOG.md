@@ -146,3 +146,8 @@ Entry format:
 - Bug in the first T2.3 commit: the dummy hash for unknown usernames was built at runtime (`Hash::make` behind `static`). PHP state does not survive between requests, so each unknown-username log-in ran two Argon2id hashes, one more than a wrong password. That made the timing leak worse. The Pest tests missed it because they run in one process.
 - Fix: `AuthController::DUMMY_HASH` is a precomputed Argon2id hash with the configured cost (m=65536, t=4, p=1).
 - Checked on `php artisan serve`: 4 unknown usernames took 1.06, 0.92, 0.81 and 0.89 s; 4 wrong passwords for `teacher` took 0.91, 0.94, 0.80 and 0.86 s. Same cost. `login_attempts` was cleared afterwards. 41 of 41 tests pass.
+
+## T2.3 follow-up: per-username cap (2026-12-03)
+
+- The user chose to add a cap: `LoginThrottle::MAX_PER_USERNAME = 30` failures in 15 minutes for one username from all IPs together. This stops an attack spread over many IPs. The cost: such an attack can lock that one account for up to 15 minutes. A success clears the username count, as it does for the pair.
+- New test: 30 failures from 6 IPs (5 each, so no pair or IP limit is hit) lock the username; a fresh IP with the right password gets 429; other usernames still log in; it unlocks after 15 minutes. `php artisan test`: 42 of 42 pass. `pint --dirty` passed.

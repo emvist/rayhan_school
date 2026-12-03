@@ -45,7 +45,7 @@ rayhan/
 ## Review Focus
 
 - `utf8mb4` everywhere: Bangla names must round-trip (T2.2 test).
-- The login limit: 5 failures in 15 minutes per username+IP, 20 per IP, gives 429 (T2.3).
+- The login limit: 5 failures in 15 minutes per username+IP, 20 per IP, 30 per username, gives 429 (T2.3).
 - Log-in errors never reveal whether a username exists, its role, or that it is inactive: one 401 message for all (T2.3).
 - A web login must use the session cookie + CSRF, never a token stored in `localStorage` (T2.3).
 - Super Admin passes every Gate; any other role passes only codes in `role_permissions` (T2.4).
@@ -87,7 +87,7 @@ rayhan/
 - [ ] Endpoints from `API.md`: `POST /auth/login` `{username, password, role?}`, `POST /auth/logout`, `GET /auth/me` (user, role, permission codes), `POST /auth/password`. Web: session cookie after `GET /sanctum/csrf-cookie`. App: `device_name` in the body returns a bearer token.
 - [ ] Passwords: set `HASH_DRIVER=argon2id` (backend/README.md; PHP has `PASSWORD_ARGON2ID`). Laravel's `hashing.verify` rejects a bcrypt hash under the argon driver, so re-run `php artisan db:seed` after the switch: only the local demo users have bcrypt hashes.
 - [ ] Portal is chosen by the account's role, not by the log-in tab (user decision, 2026-12-03). The page keeps its 3 tabs (Student, Admin, Super Admin) for the design; the tab only changes the label and demo hint. The API accepts `role` but ignores it, so a wrong tab is not a failed log-in and does not count toward the limit. `/auth/login` and `/auth/me` return `portal`: `student` → `student`; `admin`, `teacher`, `accountant` → `admin` (menus follow permission codes); `superadmin` → `superadmin`. `guardian` log-in is refused (same 401 as a wrong password) until guardian log-in is switched on. An inactive user (`is_active = false`) gets the same 401.
-- [ ] Login limit, recorded in `login_attempts`: 5 failures per 15 minutes per username **and IP pair** (so a stranger cannot lock a student out by typing their ID), plus 20 failures per IP across usernames (not 5: a school office shares one IP). A success clears the pair. A locked try returns 429 with `Retry-After`.
+- [ ] Login limit, recorded in `login_attempts`: 5 failures per 15 minutes per username **and IP pair** (so a stranger cannot lock a student out by typing their ID), plus 20 failures per IP across usernames (not 5: a school office shares one IP), plus 30 failures per username from all IPs (user decision, 2026-12-03). A success clears the pair and the username counts. A locked try returns 429 with `Retry-After`.
 - [ ] `must_change_password` users can only call `/auth/password`, `/auth/me` and `/auth/logout`.
 - [ ] `POST /auth/forgot` (SMS OTP) waits for `SmsService` in a later phase.
 

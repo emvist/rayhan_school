@@ -11,7 +11,8 @@ use Illuminate\Support\Facades\DB;
  * - 5 failures for one username from one IP locks that pair. Counting the pair, not the username
  *   alone, stops a stranger from locking a student out by typing their (guessable) student ID.
  * - 20 failures from one IP, for any usernames, locks the IP. Not 5: a school office shares one IP.
- * - A successful log-in clears the pair's earlier failures.
+ * - 30 failures for one username, from all IPs together, locks the username (stops a spread-out attack).
+ * - A successful log-in clears the pair's earlier failures, and the username's.
  */
 class LoginThrottle
 {
@@ -20,6 +21,8 @@ class LoginThrottle
     public const MAX_PER_USERNAME_AND_IP = 5;
 
     public const MAX_PER_IP = 20;
+
+    public const MAX_PER_USERNAME = 30;
 
     /** Seconds until the caller may try again, or 0 when not locked. */
     public function lockedFor(string $username, string $ip): int
@@ -38,6 +41,18 @@ class LoginThrottle
             ->limit(self::MAX_PER_USERNAME_AND_IP)
             ->pluck('created_at');
 
+        $lastUserSuccess = DB::table('login_attempts')
+            ->where(['username' => $username, 'success' => true])
+            ->where('created_at', '>=', $since)
+            ->max('created_at');
+
+        $userFailures = DB::table('login_attempts')
+            ->where(['username' => $username, 'success' => false])
+            ->where('created_at', '>=', $lastUserSuccess ?? $since)
+            ->orderByDesc('created_at')
+            ->limit(self::MAX_PER_USERNAME)
+            ->pluck('created_at');
+
         $ipFailures = DB::table('login_attempts')
             ->where(['ip' => $ip, 'success' => false])
             ->where('created_at', '>=', $since)
@@ -47,7 +62,13 @@ class LoginThrottle
 
         $wait = 0;
 
-        foreach ([[$pairFailures, self::MAX_PER_USERNAME_AND_IP], [$ipFailures, self::MAX_PER_IP]] as [$failures, $max]) {
+        $checks = [
+            [$pairFailures, self::MAX_PER_USERNAME_AND_IP],
+            [$userFailures, self::MAX_PER_USERNAME],
+            [$ipFailures, self::MAX_PER_IP],
+        ];
+
+        foreach ($checks as [$failures, $max]) {
             if ($failures->count() >= $max) {
                 // Locked until the oldest of the last $max failures leaves the window.
                 $unlockAt = Carbon::parse($failures->last())->addMinutes(self::WINDOW_MINUTES);

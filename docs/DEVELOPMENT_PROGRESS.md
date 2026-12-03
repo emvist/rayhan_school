@@ -152,7 +152,7 @@ These are planned when Step 3 is done. They follow sections 7 to 10.
 
 # 13. CURRENT TASK AND NEXT TASK
 
-**Last completed:** T2.3, auth: `POST /auth/login` (web session cookie + CSRF, or bearer token with `device_name`), `/auth/me`, `/auth/logout`, `/auth/password`. Portal comes from the role, not the tab. Log-in limit 5 per username+IP and 20 per IP in 15 minutes. Argon2id passwords. 41 of 41 Pest tests pass; both flows checked on `php artisan serve` with curl.
+**Last completed:** T2.3, auth: `POST /auth/login` (web session cookie + CSRF, or bearer token with `device_name`), `/auth/me`, `/auth/logout`, `/auth/password`. Portal comes from the role, not the tab. Log-in limit in 15 minutes: 5 per username+IP, 20 per IP, 30 per username. Argon2id passwords. 42 of 42 Pest tests pass; both flows checked on `php artisan serve` with curl.
 
 **Next task:** T2.4, permission Gate and audit log. Plan: `docs/plans/phase-2-api-foundation.md`, Task 4.
 

@@ -175,6 +175,34 @@ it('locks an IP after 20 failures across usernames', function () {
         ->assertStatus(429);
 });
 
+it('locks a username after 30 failures from many IPs', function () {
+    makeUser();
+
+    // 6 IPs x 5 failures: no single IP or pair passes its own limit.
+    foreach (range(1, LoginThrottle::MAX_PER_USERNAME) as $i) {
+        $this->withHeaders(fromWeb())->withServerVariables(['REMOTE_ADDR' => '10.0.1.'.intdiv($i - 1, 5)])
+            ->postJson('/api/v1/auth/login', ['username' => 'u_teacher', 'password' => 'bad'])
+            ->assertStatus(401);
+    }
+
+    // A fresh IP with the right password is still refused.
+    $this->withHeaders(fromWeb())->withServerVariables(['REMOTE_ADDR' => '10.0.2.1'])
+        ->postJson('/api/v1/auth/login', ['username' => 'u_teacher', 'password' => 'secret-pass'])
+        ->assertStatus(429);
+
+    // Other usernames are not affected.
+    makeUser('accountant');
+    $this->withHeaders(fromWeb())->withServerVariables(['REMOTE_ADDR' => '10.0.2.1'])
+        ->postJson('/api/v1/auth/login', ['username' => 'u_accountant', 'password' => 'secret-pass'])
+        ->assertOk();
+
+    $this->travel(LoginThrottle::WINDOW_MINUTES + 1)->minutes();
+
+    $this->withHeaders(fromWeb())->withServerVariables(['REMOTE_ADDR' => '10.0.2.1'])
+        ->postJson('/api/v1/auth/login', ['username' => 'u_teacher', 'password' => 'secret-pass'])
+        ->assertOk();
+});
+
 it('logs out a web session', function () {
     makeUser();
     $this->withHeaders(fromWeb())->postJson('/api/v1/auth/login', ['username' => 'u_teacher', 'password' => 'secret-pass'])->assertOk();
