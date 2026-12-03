@@ -4,7 +4,7 @@
 
 **Version:** 1.0
 **Last updated:** 3 December 2026
-**Current stage:** Step 3 done apart from the deferred deploy (T3.4). The website reads notices, teachers and the gallery from the API and posts its forms to it.
+**Current stage:** Step 4 planned (`docs/plans/phase-4-portal-core.md`). Step 3 is done apart from the deferred deploy (T3.4).
 **Governing specification:** `../rayhan-school-college-v3/` (old site and `backend/` design, reference only) and `docs/ARCHITECTURE.md`
 
 ---
@@ -81,6 +81,9 @@ Status: Not started. Detailed plan: `docs/plans/phase-1-website-port.md`.
 - [ ] Student import from CSV.
 - [ ] Attendance with SMS to guardians of absent students.
 - [ ] Notices admin, admission enquiries, contact messages.
+- [ ] Student pages: profile, attendance, notices.
+- [ ] Staff list and website content (teachers, gallery).
+- [ ] Settings, audit log viewer, backups.
 
 # 8. PHASE 5: EXAMS AND RESULTS
 
@@ -133,9 +136,21 @@ This file is the human dashboard. Claude updates it but does not read it in full
 - [x] T3.3 Wire the website to the API.
 - [ ] T3.4 Write `DEPLOYMENT.md` and deploy to cPanel. (Deferred until the user decides to go live.)
 
-## Steps 4 to 7
+## Step 4: Portal core (Phase 4)
 
-These are planned when Step 3 is done. They follow sections 7 to 10.
+- [ ] T4.1 Portal shell, log-in and menus.
+- [ ] T4.2 Users and permission matrix.
+- [ ] T4.3 Academic setup.
+- [ ] T4.4 Students and CSV import.
+- [ ] T4.5 Attendance and absence SMS.
+- [ ] T4.6 Notices, enquiries, messages and dashboards.
+- [ ] T4.7 Student pages.
+- [ ] T4.8 Staff list and website content.
+- [ ] T4.9 Settings, audit log and backups.
+
+## Steps 5 to 7
+
+These are planned when Step 4 is done. They follow sections 8 to 10.
 
 # 12. DEVELOPMENT RULES
 
@@ -155,7 +170,7 @@ These are planned when Step 3 is done. They follow sections 7 to 10.
 
 **Last completed:** T3.3, website wired to the API. `WebsiteContentSeeder` imports 52 staff, 69 gallery items and 3 notices from `api/database/data/website-content.json` (made once by `tools/extract-content.mjs`). The teachers, gallery, notice and home pages render from the API, with the same JSON as the fallback; filters and lightbox still work. Admission and contact forms post to the API with CSRF and a honeypot. 151 Pest, 38 Vitest, visual diff 24 of 24 pass.
 
-**Next task:** plan Step 4 (portal core, section 7) with the user. T3.4 (deploy) stays deferred.
+**Next task:** T4.1, portal shell, log-in and menus. Plan: `docs/plans/phase-4-portal-core.md`, Task 1.
 
 **Open issue:** React Router 8 warns that it requires Node above 22.22.0 (installed: 22.18.0). The build passes. Upgrade Node soon.
 
