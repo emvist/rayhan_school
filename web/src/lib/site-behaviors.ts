@@ -1,13 +1,31 @@
 // Port of the old assets/js/site.js. Same selectors and classes; everything registered here
 // is removed by the returned cleanup, so route changes do not stack listeners or timers.
 // Dropped on purpose: localStorage for forms, the notice feed and "remember language" (Phase 1 plan).
+// T3.3: forms post to the API; live lists (components/site/live) fire CONTENT_EVENT.
+import { ApiError, apiPost } from "./api";
 import { toBnDigits } from "./digits";
 
 type Lang = "bn" | "en";
 
+/** Fired by components/site/live after API data replaces the snapshot. */
+export const CONTENT_EVENT = "site:content";
+
 const THANKS: Record<Lang, string> = {
   en: "Thank you! We have received your details. The office will contact you. Call 01309130642 for urgent queries.",
   bn: "ধন্যবাদ! আপনার তথ্য পাওয়া গেছে। অফিস থেকে যোগাযোগ করা হবে। জরুরি প্রয়োজনে কল করুন: ০১৩০৯১৩০৬৪২",
+};
+
+const FAILED: Record<Lang, Record<"invalid" | "busy" | "offline", string>> = {
+  en: {
+    invalid: "Please correct the marked fields.",
+    busy: "Too many submissions from this connection. Try again in a few minutes, or call 01309130642.",
+    offline: "Could not send. Check your connection and try again, or call 01309130642.",
+  },
+  bn: {
+    invalid: "অনুগ্রহ করে চিহ্নিত ঘরগুলো ঠিক করুন।",
+    busy: "অনেকবার পাঠানো হয়েছে। কয়েক মিনিট পর আবার চেষ্টা করুন অথবা কল করুন: ০১৩০৯১৩০৬৪২",
+    offline: "পাঠানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন অথবা কল করুন: ০১৩০৯১৩০৬৪২",
+  },
 };
 
 export function initSiteBehaviors(root: HTMLElement, lang: Lang): () => void {
@@ -59,14 +77,18 @@ export function initSiteBehaviors(root: HTMLElement, lang: Lang): () => void {
 
   /* Gallery filters */
   const filterBtns = all(".filters:not([data-table-filter]) button");
+  let gfilter = "all";
+  const applyG = () => {
+    for (const fig of all(".masonry figure")) {
+      fig.hidden = !(gfilter === "all" || (fig.dataset.cat || "").split(" ").includes(gfilter));
+    }
+  };
   for (const b of filterBtns) {
     on(b, "click", () => {
       filterBtns.forEach((x) => x.classList.remove("is-active"));
       b.classList.add("is-active");
-      const f = b.dataset.filter;
-      for (const fig of all(".masonry figure")) {
-        fig.hidden = !(f === "all" || (fig.dataset.cat || "").split(" ").includes(f ?? ""));
-      }
+      gfilter = b.dataset.filter || "all";
+      applyG();
     });
   }
 
@@ -89,7 +111,13 @@ export function initSiteBehaviors(root: HTMLElement, lang: Lang): () => void {
       body.style.overflow = "hidden";
     };
     const close = () => { lb.classList.remove("open"); body.style.overflow = ""; };
-    for (const fig of all("[data-lightbox] figure")) on(fig, "click", () => { collect(); open(items.indexOf(fig)); });
+    // One listener on the page: figures added later from the API open too.
+    on<MouseEvent>(root, "click", (e) => {
+      const fig = (e.target as Element | null)?.closest<HTMLElement>("[data-lightbox] figure");
+      if (!fig) return;
+      collect();
+      open(items.indexOf(fig));
+    });
     on(lb.querySelector(".lb-close")!, "click", close);
     on(lb.querySelector(".lb-prev")!, "click", (e) => { e.stopPropagation(); open(cur - 1); });
     on(lb.querySelector(".lb-next")!, "click", (e) => { e.stopPropagation(); open(cur + 1); });
@@ -103,13 +131,34 @@ export function initSiteBehaviors(root: HTMLElement, lang: Lang): () => void {
     offs.push(close);
   }
 
-  /* Forms: no backend until Phase 3, so only show the thank-you text. */
-  for (const f of all<HTMLFormElement>("[data-demo-form]")) {
-    on(f, "submit", (e) => {
+  /* Forms: post to the API path in data-api-form (admission enquiry, contact message). */
+  for (const f of all<HTMLFormElement>("[data-api-form]")) {
+    on(f, "submit", async (e) => {
       e.preventDefault();
       const msg = f.querySelector(".form-response");
-      if (msg) msg.textContent = THANKS[lang];
-      f.reset();
+      const btn = f.querySelector<HTMLButtonElement>('[type="submit"]');
+      const say = (text: string) => { if (msg) msg.textContent = text; };
+      for (const el of f.querySelectorAll("[aria-invalid]")) el.removeAttribute("aria-invalid");
+
+      const body: Record<string, string> = {};
+      for (const [k, v] of new FormData(f)) if (typeof v === "string" && v.trim() !== "") body[k] = v.trim();
+
+      if (btn) btn.disabled = true;
+      try {
+        await apiPost(f.dataset.apiForm!, body);
+        say(THANKS[lang]);
+        f.reset();
+      } catch (err) {
+        const status = err instanceof ApiError ? err.status : 0;
+        const fields = err instanceof ApiError ? err.body?.error?.fields ?? {} : {};
+        const bad = Object.keys(fields).map((k) => f.elements.namedItem(k)).filter((el): el is HTMLElement => el instanceof HTMLElement);
+        bad.forEach((el) => el.setAttribute("aria-invalid", "true"));
+        bad[0]?.focus();
+        if (status === 422) say(lang === "en" ? `${FAILED.en.invalid} ${Object.values(fields).flat().join(" ")}` : FAILED.bn.invalid);
+        else say(FAILED[lang][status === 429 ? "busy" : "offline"]);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     });
   }
 
@@ -135,6 +184,9 @@ export function initSiteBehaviors(root: HTMLElement, lang: Lang): () => void {
       applyT();
     });
   }
+
+  /* Live data (components/site/live) replaced the snapshot: re-apply the active filters. */
+  on(document, CONTENT_EVENT, () => { applyG(); applyT(); });
 
   /* Reveal on scroll */
   let io: IntersectionObserver | undefined;

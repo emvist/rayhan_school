@@ -1,0 +1,1199 @@
+{
+  "notices": [
+    {
+      "title_bn": "ঐতিহাসিক ৭ই নভেম্বর — জাতীয় বিপ্লব ও সংহতি দিবস উদযাপন",
+      "title_en": "7 November — National Revolution & Solidarity Day observed",
+      "published_at": "2026-10-31T18:00:00+00:00"
+    },
+    {
+      "title_bn": "জ্ঞান ও উদ্ভাবন উৎসব ২০২৬ — বিজ্ঞান প্রকল্প ও পোস্টার প্রদর্শনী",
+      "title_en": "Knowledge & Innovation Festival 2026 — science projects and poster exhibition",
+      "published_at": "2026-08-31T18:00:00+00:00"
+    },
+    {
+      "title_bn": "সাংস্কৃতিক সপ্তাহ ২০২৬ — বিজয়ীদের পুরস্কার বিতরণ, কলেজ অডিটোরিয়াম",
+      "title_en": "Cultural Week 2026 — prize-giving in the college auditorium",
+      "published_at": "2026-07-31T18:00:00+00:00"
+    }
+  ],
+  "staff": [
+    {
+      "sort_order": 1,
+      "website_group": "senior",
+      "name_bn": "মোহাম্মদ আল-মামুন",
+      "name_en": "Mohammad AL Mamun",
+      "designation_bn": "সহকারী অধ্যাপক",
+      "designation": "Assistant Professor",
+      "department_bn": "গণিত",
+      "department": "Mathematics",
+      "qualification": "B.SC Pass (1st Class) M.SC (1st Class) NU",
+      "training": "Dissemination of New Curriculum Scheme"
+    },
+    {
+      "sort_order": 2,
+      "website_group": "senior",
+      "name_bn": "নুসরাত জাহান",
+      "name_en": "Nusrat Jahan",
+      "designation_bn": "সহকারী অধ্যাপক ও শিফট ইনচার্জ",
+      "designation": "Assistant Professor & Shift-in-Charge",
+      "department_bn": "বাংলা",
+      "department": "Bangla",
+      "qualification": "BA(Hons), MA (Bangla), Chittagong University",
+      "training": "Master Trainer of New Curriculum (Bangla)"
+    },
+    {
+      "sort_order": 3,
+      "website_group": "senior",
+      "name_bn": "শাকিল আহমেদ খান",
+      "name_en": "Shakil Ahmed Khan",
+      "designation_bn": "সহকারী অধ্যাপক",
+      "designation": "Assistant Professor",
+      "department_bn": "হিসাববিজ্ঞান",
+      "department": "Accounting",
+      "qualification": "BBS (Hons), MBS (Accounting) (NU)",
+      "training": "Dissemination of New Curriculum Scheme"
+    },
+    {
+      "sort_order": 4,
+      "website_group": "senior",
+      "name_bn": "রীপা পাল",
+      "name_en": "Ripa Paul",
+      "designation_bn": "সহকারী অধ্যাপক",
+      "designation": "Assistant Professor",
+      "department_bn": "অর্থনীতি",
+      "department": "Economics",
+      "qualification": "BSS (Hons), MSS (Economics) (NU), B.Ed, M.Ed (1st Class) DU.",
+      "training": "Dissemination of New Curriculum Scheme"
+    },
+    {
+      "sort_order": 5,
+      "website_group": "senior",
+      "name_bn": "ফারহানা আফরিন",
+      "name_en": "Farhana Afrin",
+      "designation_bn": "সহকারী অধ্যাপক",
+      "designation": "Assistant Professor",
+      "department_bn": "জীববিজ্ঞান",
+      "department": "Biology",
+      "qualification": "BSc (Hons), MSc (Botany) 1st Class (DU)",
+      "training": "Master Trainer of New Curriculum (Science)"
+    },
+    {
+      "sort_order": 6,
+      "website_group": "senior",
+      "name_bn": "জান্নাত-ই-ফারজানা খান",
+      "name_en": "Jannat-E-Farjana Khan",
+      "designation_bn": "প্রভাষক ও শিফট ইনচার্জ",
+      "designation": "Lecturer & Shift-in-Charge",
+      "department_bn": "হিসাববিজ্ঞান",
+      "department": "Accounting",
+      "qualification": "B.Com (Pass), MBS (Accounting) (NU) B.Ed, M.Ed , DU",
+      "training": "Dissemination of New Curriculum Scheme"
+    },
+    {
+      "sort_order": 7,
+      "website_group": "senior",
+      "name_bn": "সাদিয়া আফরিন",
+      "name_en": "Sadia Afrin",
+      "designation_bn": "প্রভাষক",
+      "designation": "Lecturer",
+      "department_bn": "ফিন্যান্স ও ব্যাংকিং",
+      "department": "Finance and Banking",
+      "qualification": "BBS (Hons), MBS (Finance and Banking) 1st class, B.Ed, NU",
+      "training": "Dissemination of New Curriculum Scheme"
+    },
+    {
+      "sort_order": 8,
+      "website_group": "senior",
+      "name_bn": "আহসান আহমেদ",
+      "name_en": "Ahasan Ahmed",
+      "designation_bn": "প্রভাষক",
+      "designation": "Lecturer",
+      "department_bn": "পদার্থবিজ্ঞান",
+      "department": "Physics",
+      "qualification": "BSC (Hons), MSC (Applied Physics and Electronic Engineering) (RU)",
+      "training": "—"
+    },
+    {
+      "sort_order": 9,
+      "website_group": "senior",
+      "name_bn": "মোঃ জিয়াউর রহমান",
+      "name_en": "Md. Ziaur Rahman",
+      "designation_bn": "প্রভাষক",
+      "designation": "Lecturer",
+      "department_bn": "গণিত",
+      "department": "Mathematics",
+      "qualification": "BSc (Hons) MSc (Applied Math) RU",
+      "training": "Dissemination of New Curriculum Scheme"
+    },
+    {
+      "sort_order": 10,
+      "website_group": "senior",
+      "name_bn": "মাসুদ রানা",
+      "name_en": "Masud Rana",
+      "designation_bn": "প্রভাষক",
+      "designation": "Lecturer",
+      "department_bn": "অর্থনীতি",
+      "department": "Economics",
+      "qualification": "BSS (Hons), MSS (Economics) Jagannath University, B.Ed (NU)",
+      "training": "Dissemination of New curriculum Scheme"
+    },
+    {
+      "sort_order": 11,
+      "website_group": "senior",
+      "name_bn": "মোহাম্মদ সোহেল মিয়া",
+      "name_en": "Mohammad Sohel Miah",
+      "designation_bn": "প্রভাষক",
+      "designation": "Lecturer",
+      "department_bn": "ইংরেজি",
+      "department": "English",
+      "qualification": "BA(Hons), MA (English),Dhaka College(Affiliated DU)",
+      "training": "—"
+    },
+    {
+      "sort_order": 12,
+      "website_group": "senior",
+      "name_bn": "জান্নাতুল মরিয়ম",
+      "name_en": "Jannatul Marium",
+      "designation_bn": "প্রভাষক",
+      "designation": "Lecturer",
+      "department_bn": "মার্কেটিং",
+      "department": "Marketing",
+      "qualification": "BBS (Hons), MBS (Marketing)(NU), B.Ed (NU)",
+      "training": "Dissemination of New curriculum Scheme"
+    },
+    {
+      "sort_order": 13,
+      "website_group": "senior",
+      "name_bn": "মাহমুদা খাতুন",
+      "name_en": "Mahmuda Khatun",
+      "designation_bn": "প্রভাষক",
+      "designation": "Lecturer",
+      "department_bn": "মনোবিজ্ঞান",
+      "department": "Psychology",
+      "qualification": "BSc (Hons), MSc (Psychology) (NU)",
+      "training": "Dissemination of New Curriculum Scheme"
+    },
+    {
+      "sort_order": 14,
+      "website_group": "senior",
+      "name_bn": "মোঃ মাহির শাহরিয়ার মজুমদার",
+      "name_en": "Md. Mahir Shariar Majumder",
+      "designation_bn": "প্রভাষক",
+      "designation": "Lecturer",
+      "department_bn": "হিসাববিজ্ঞান",
+      "department": "Accounting",
+      "qualification": "BBA (Hons), MBA (Accounting) (NU)",
+      "training": "Basic ICT Training for teachers (BANBEIS); Dissemination of New Curriculum Scheme"
+    },
+    {
+      "sort_order": 15,
+      "website_group": "senior",
+      "name_bn": "মোঃ রাফাত হোসেন",
+      "name_en": "Md. Rafat Hossain",
+      "designation_bn": "প্রভাষক",
+      "designation": "Lecturer",
+      "department_bn": "আইসিটি",
+      "department": "ICT",
+      "qualification": "BSc in EEE,MSc in IT.",
+      "training": "PGD in ICT"
+    },
+    {
+      "sort_order": 16,
+      "website_group": "senior",
+      "name_bn": "সানজিদা পারভীন",
+      "name_en": "Shanzida Pervin",
+      "designation_bn": "প্রভাষক",
+      "designation": "Lecturer",
+      "department_bn": "ইংরেজি",
+      "department": "English",
+      "qualification": "BA(Hons), MA (English) NU.",
+      "training": "—"
+    },
+    {
+      "sort_order": 17,
+      "website_group": "senior",
+      "name_bn": "তানিয়া আফরোজ",
+      "name_en": "Tania Afroz",
+      "designation_bn": "প্রভাষক",
+      "designation": "Lecturer",
+      "department_bn": "রসায়ন",
+      "department": "Chemistry",
+      "qualification": "BSc (Hons), MSc (Chemistry) NU.",
+      "training": "—"
+    },
+    {
+      "sort_order": 18,
+      "website_group": "senior",
+      "name_bn": "সামসুন নাহার রূপা",
+      "name_en": "Sumsun Nahar Rupa",
+      "designation_bn": "প্রভাষক",
+      "designation": "Lecturer",
+      "department_bn": "বাংলা",
+      "department": "Bangla",
+      "qualification": "BA (Hons), MA (Bangla) (NU)",
+      "training": "—"
+    },
+    {
+      "sort_order": 19,
+      "website_group": "senior",
+      "name_bn": "মোহাম্মদ বেলাল হোসাইন জাহিদ",
+      "name_en": "Mohammad Belal Hossain Jahid",
+      "designation_bn": "প্রভাষক",
+      "designation": "Lecturer",
+      "department_bn": "ইসলাম শিক্ষা",
+      "department": "Islamic Studies",
+      "qualification": "MA (Is. Studies) (DU)",
+      "training": "—"
+    },
+    {
+      "sort_order": 20,
+      "website_group": "senior",
+      "name_bn": "সাইফুল ইসলাম",
+      "name_en": "Saiful Islam",
+      "designation_bn": "প্রভাষক",
+      "designation": "Lecturer",
+      "department_bn": "রাষ্ট্রবিজ্ঞান",
+      "department": "Political Science",
+      "qualification": "BSS(Hons), MSS (Political Science), Jagannath University.",
+      "training": "—"
+    },
+    {
+      "sort_order": 21,
+      "website_group": "senior",
+      "name_bn": "মোঃ খাইরুল আলম",
+      "name_en": "Md. Khairul Alam",
+      "designation_bn": "প্রভাষক",
+      "designation": "Lecturer",
+      "department_bn": "আইসিটি",
+      "department": "ICT",
+      "qualification": "BSc (Hons) CSE (NU)",
+      "training": "—"
+    },
+    {
+      "sort_order": 22,
+      "website_group": "senior",
+      "name_bn": "সুমী আক্তার",
+      "name_en": "Sumi Akter",
+      "designation_bn": "প্রভাষক",
+      "designation": "Lecturer",
+      "department_bn": "বাংলা",
+      "department": "Bangla",
+      "qualification": "BA (Hons), MA (Bangla) (NU)",
+      "training": "Basic ICT Training for Teachers, National Curriculum 2022 subject based online Training (Bangla)"
+    },
+    {
+      "sort_order": 23,
+      "website_group": "senior",
+      "name_bn": "কামরুন নাহার",
+      "name_en": "Kamrun Nahar",
+      "designation_bn": "প্রভাষক",
+      "designation": "Lecturer",
+      "department_bn": "ইংরেজি",
+      "department": "English",
+      "qualification": "BA (Hons), MA (English) DU",
+      "training": "Effective Communication, Communication for Career."
+    },
+    {
+      "sort_order": 24,
+      "website_group": "senior",
+      "name_bn": "সাবরিয়া আযম",
+      "name_en": "Shabria Azam",
+      "designation_bn": "প্রভাষক",
+      "designation": "Lecturer",
+      "department_bn": "সমাজকর্ম",
+      "department": "Social Work",
+      "qualification": "BSS (Hons), MSS (Social Work), Jagannath University",
+      "training": "—"
+    },
+    {
+      "sort_order": 25,
+      "website_group": "school",
+      "name_bn": "জিনাত রেহানা রুবি",
+      "name_en": "Jinat Rehana Ruby",
+      "designation_bn": "সিনিয়র শিক্ষক",
+      "designation": "Senior Teacher",
+      "department_bn": "সামাজিক বিজ্ঞান",
+      "department": "Social Science",
+      "qualification": "BA (Hons), MA (History) NU.",
+      "training": "Dissemination of New Curriculum Scheme"
+    },
+    {
+      "sort_order": 26,
+      "website_group": "school",
+      "name_bn": "মঞ্জুরা আক্তার",
+      "name_en": "Monzura Akter",
+      "designation_bn": "সিনিয়র শিক্ষক",
+      "designation": "Senior Teacher",
+      "department_bn": "বাংলা",
+      "department": "Bangla",
+      "qualification": "BA(Pass), MA (Bangla), B.Ed (NU)",
+      "training": "Dissemination of New Curriculum Scheme"
+    },
+    {
+      "sort_order": 27,
+      "website_group": "school",
+      "name_bn": "মোর্শেদা আক্তার",
+      "name_en": "Morshada Akter",
+      "designation_bn": "সিনিয়র শিক্ষক",
+      "designation": "Senior Teacher",
+      "department_bn": "সামাজিক বিজ্ঞান",
+      "department": "Social Science",
+      "qualification": "BSS (Hons) MSS (Political Science) (NU), B.Ed (NU)",
+      "training": "—"
+    },
+    {
+      "sort_order": 28,
+      "website_group": "school",
+      "name_bn": "ফারহানাজ সেলিনা",
+      "name_en": "Farhanaz Selina",
+      "designation_bn": "সিনিয়র শিক্ষক",
+      "designation": "Senior Teacher",
+      "department_bn": "সামাজিক বিজ্ঞান",
+      "department": "Social Science",
+      "qualification": "BSS (Hons) MSS (Social Wellfare) NU",
+      "training": "Dissemination of New Curriculum Scheme"
+    },
+    {
+      "sort_order": 29,
+      "website_group": "school",
+      "name_bn": "মোসাঃ মাহফুজা খাতুন",
+      "name_en": "Mst. Mahfuja Khatun",
+      "designation_bn": "সিনিয়র শিক্ষক",
+      "designation": "Senior Teacher",
+      "department_bn": "সামাজিক বিজ্ঞান",
+      "department": "Social Science",
+      "qualification": "BA (Hons), MA (Philosophy), B.Ed (NU)",
+      "training": "—"
+    },
+    {
+      "sort_order": 30,
+      "website_group": "school",
+      "name_bn": "চুমকি খাতুন",
+      "name_en": "Chumki Khatun",
+      "designation_bn": "সিনিয়র শিক্ষক",
+      "designation": "Senior Teacher",
+      "department_bn": "সামাজিক বিজ্ঞান",
+      "department": "Social Science",
+      "qualification": "BSS (Hons) MSS (Sociology) DU",
+      "training": "Dissemination of New Curriculum Scheme"
+    },
+    {
+      "sort_order": 31,
+      "website_group": "school",
+      "name_bn": "মৌসুমী আক্তার",
+      "name_en": "Mousumi Akhter",
+      "designation_bn": "সহকারী শিক্ষক ও শিফট ইনচার্জ",
+      "designation": "Assistant Teacher & Shift-in-Charge",
+      "department_bn": "সমাজবিজ্ঞান",
+      "department": "Sociology",
+      "qualification": "BSS (Hons), MSS (Sociology) DU",
+      "training": "—"
+    },
+    {
+      "sort_order": 32,
+      "website_group": "school",
+      "name_bn": "মোঃ জুয়েল ইসলাম",
+      "name_en": "Md. Jewel Islam",
+      "designation_bn": "সহকারী শিক্ষক",
+      "designation": "Assistant Teacher",
+      "department_bn": "আইসিটি",
+      "department": "ICT",
+      "qualification": "BSc in (CSE)",
+      "training": "Dissemination of New curriculum Scheme"
+    },
+    {
+      "sort_order": 33,
+      "website_group": "school",
+      "name_bn": "শামীমা সিকদার",
+      "name_en": "Shamima Sikder",
+      "designation_bn": "সহকারী শিক্ষক",
+      "designation": "Assistant Teacher",
+      "department_bn": "ফিন্যান্স",
+      "department": "Finance",
+      "qualification": "BBA (Hons), MBA (Finance) NU",
+      "training": "Dissemination of New Curriculum Scheme"
+    },
+    {
+      "sort_order": 34,
+      "website_group": "school",
+      "name_bn": "ফরিদা জাহান",
+      "name_en": "Farida Jahan",
+      "designation_bn": "সহকারী শিক্ষক",
+      "designation": "Assistant Teacher",
+      "department_bn": "হিসাববিজ্ঞান",
+      "department": "Accounting",
+      "qualification": "BCom (Hons) MCom (Accounting) NU",
+      "training": "Dissemination of New Curriculum Scheme"
+    },
+    {
+      "sort_order": 35,
+      "website_group": "school",
+      "name_bn": "সুমাইয়া আক্তার সাথী",
+      "name_en": "Sumiya Akter Sathey",
+      "designation_bn": "সহকারী শিক্ষক",
+      "designation": "Assistant Teacher",
+      "department_bn": "ইংরেজি",
+      "department": "English",
+      "qualification": "BA(Hons) English, Govt Shahid Suhrawardy College (Affiliated DU)",
+      "training": "Dissemination of New Curriculum Scheme"
+    },
+    {
+      "sort_order": 36,
+      "website_group": "school",
+      "name_bn": "সাদিয়া জাহান",
+      "name_en": "Sadia Jahan",
+      "designation_bn": "সহকারী শিক্ষক",
+      "designation": "Assistant Teacher",
+      "department_bn": "গণিত",
+      "department": "Mathematics",
+      "qualification": "BSc (Hons) MSc (Applied Math) Chittagong University",
+      "training": "Dissemination of New Curriculum Scheme"
+    },
+    {
+      "sort_order": 37,
+      "website_group": "school",
+      "name_bn": "জীবুনা রশীদ",
+      "name_en": "Zibuna Rashid",
+      "designation_bn": "সহকারী শিক্ষক",
+      "designation": "Assistant Teacher",
+      "department_bn": "সামাজিক বিজ্ঞান",
+      "department": "Social Science",
+      "qualification": "BSS (Hons), MSS (Political Science), Chittagong University. B.Ed (NU)",
+      "training": "Dissemination of New Curriculum Scheme"
+    },
+    {
+      "sort_order": 38,
+      "website_group": "school",
+      "name_bn": "শারমিন শীলা",
+      "name_en": "Sarmin Shila",
+      "designation_bn": "সহকারী শিক্ষক",
+      "designation": "Assistant Teacher",
+      "department_bn": "ইসলাম শিক্ষা",
+      "department": "Islamic Studies",
+      "qualification": "BA (Hons) (Islamic Studies) (DU), MA(English) Jagannath University, M.Ed (DU)",
+      "training": "Former Navel cadet of BNCC"
+    },
+    {
+      "sort_order": 39,
+      "website_group": "school",
+      "name_bn": "আসমা নাহার উপমা",
+      "name_en": "Asma Nahar Upoma",
+      "designation_bn": "সহকারী শিক্ষক",
+      "designation": "Assistant Teacher",
+      "department_bn": "সামাজিক বিজ্ঞান",
+      "department": "Social Science",
+      "qualification": "M.A (Political Science), MS (Information Science & Library Management), MSS (IR) (DU)",
+      "training": "Dissemination of New curriculum Scheme"
+    },
+    {
+      "sort_order": 40,
+      "website_group": "school",
+      "name_bn": "সাবরিনা আক্তার",
+      "name_en": "Sabrina Akter",
+      "designation_bn": "সহকারী শিক্ষক",
+      "designation": "Assistant Teacher",
+      "department_bn": "সমাজবিজ্ঞান",
+      "department": "Sociology",
+      "qualification": "BA (pass), MA (Islamic History & Culture) (NU)",
+      "training": "—"
+    },
+    {
+      "sort_order": 41,
+      "website_group": "school",
+      "name_bn": "আইরীন পারভীন লিজা",
+      "name_en": "Airin Pervin Liza",
+      "designation_bn": "সহকারী শিক্ষক",
+      "designation": "Assistant Teacher",
+      "department_bn": "জীববিজ্ঞান",
+      "department": "Biology",
+      "qualification": "BSc (Hons), MSc (Botany) (NU)",
+      "training": "Dissemination of New Curriculum Scheme"
+    },
+    {
+      "sort_order": 42,
+      "website_group": "school",
+      "name_bn": "ফাতেমা আক্তার স্বর্ণা",
+      "name_en": "Fatema Akter Swarna",
+      "designation_bn": "সহকারী শিক্ষক",
+      "designation": "Assistant Teacher",
+      "department_bn": "ইংরেজি",
+      "department": "English",
+      "qualification": "BA (Honours), MA (English) Kabi Nazrul Government College, (Affiliated DU)",
+      "training": "Training on Performance Based Management (PBM) organized by NAEM. Training on new curriculum.Also Have the certificate of becoming champion in English Olympiad presented by 7 National English Carnival and NTRCA"
+    },
+    {
+      "sort_order": 43,
+      "website_group": "school",
+      "name_bn": "সুরাইয়া আক্তার শশী",
+      "name_en": "Suraiya Akter Shoshi",
+      "designation_bn": "সহকারী শিক্ষক",
+      "designation": "Assistant Teacher",
+      "department_bn": "রসায়ন",
+      "department": "Chemistry",
+      "qualification": "BSc (Hons) (Chemistry) (NU)",
+      "training": "—"
+    },
+    {
+      "sort_order": 44,
+      "website_group": "school",
+      "name_bn": "জাকিয়া রিজভী",
+      "name_en": "Zakia Rizvi",
+      "designation_bn": "সহকারী শিক্ষক",
+      "designation": "Assistant Teacher",
+      "department_bn": "গণিত",
+      "department": "Mathematics",
+      "qualification": "BSC (Hons), MSC (Math) Eden College, (Affiliated DU)",
+      "training": "—"
+    },
+    {
+      "sort_order": 45,
+      "website_group": "school",
+      "name_bn": "সায়মা আহমেদ",
+      "name_en": "Saima Ahmed",
+      "designation_bn": "সহকারী শিক্ষক",
+      "designation": "Assistant Teacher",
+      "department_bn": "ইংরেজি",
+      "department": "English",
+      "qualification": "BA (Hons), MA (English) (NU)",
+      "training": "—"
+    },
+    {
+      "sort_order": 46,
+      "website_group": "school",
+      "name_bn": "কানিজ ফাতেমা ফারিহা",
+      "name_en": "Kaniz Fatema Fariha",
+      "designation_bn": "সহকারী শিক্ষক",
+      "designation": "Assistant Teacher",
+      "department_bn": "রসায়ন",
+      "department": "Chemistry",
+      "qualification": "BSc(Hons) MSc(Chemistry) Jagannath University",
+      "training": "—"
+    },
+    {
+      "sort_order": 47,
+      "website_group": "school",
+      "name_bn": "মেহেরীন আক্তার",
+      "name_en": "Mehrin Akhter",
+      "designation_bn": "সহকারী শিক্ষক",
+      "designation": "Assistant Teacher",
+      "department_bn": "ব্যবস্থাপনা",
+      "department": "Management",
+      "qualification": "BBA (Hons), MBA (Management) Eden College (Affiliated DU)",
+      "training": "—"
+    },
+    {
+      "sort_order": 48,
+      "website_group": "school",
+      "name_bn": "হাসনাতুজ জোহরা প্রেমা",
+      "name_en": "Hasnatuz Zohara Prema",
+      "designation_bn": "সহকারী শিক্ষক",
+      "designation": "Assistant Teacher",
+      "department_bn": "আইসিটি",
+      "department": "ICT",
+      "qualification": "BSc in CSE (NU)",
+      "training": "—"
+    },
+    {
+      "sort_order": 49,
+      "website_group": "school",
+      "name_bn": "রাবেয়া আক্তার জেবা",
+      "name_en": "Rabeya Akter",
+      "designation_bn": "সহকারী শিক্ষক",
+      "designation": "Assistant Teacher",
+      "department_bn": "সমাজবিজ্ঞান",
+      "department": "Sociology",
+      "qualification": "BBS (Hons), MSS (Political Science) (NU), B.Ed (NU)",
+      "training": "—"
+    },
+    {
+      "sort_order": 50,
+      "website_group": "school",
+      "name_bn": "জিনাত আরা",
+      "name_en": "Zinat Ara",
+      "designation_bn": "সহকারী শিক্ষক",
+      "designation": "Assistant Teacher",
+      "department_bn": "বাংলা",
+      "department": "Bangla",
+      "qualification": "BA (Hons), MA (Bangla) (DU)",
+      "training": "—"
+    },
+    {
+      "sort_order": 51,
+      "website_group": "other",
+      "name_bn": "মোঃ ইজাজ আহমেদ",
+      "name_en": "Md. Izaz Ahmed",
+      "designation_bn": "প্রদর্শক",
+      "designation": "Demonstrator",
+      "department_bn": "জীববিজ্ঞান",
+      "department": "Biology",
+      "qualification": "BSc(Hons), MSc (Botany), Dhaka College (Affiliated DU)",
+      "training": "Dissemination of New Curriculum Scheme"
+    },
+    {
+      "sort_order": 52,
+      "website_group": "other",
+      "name_bn": "ইসমাইল হোসেন সজীব",
+      "name_en": "Ismail Hosen Sajib",
+      "designation_bn": "সহকারী লাইব্রেরিয়ান",
+      "designation": "Assistant Librarian",
+      "department_bn": "তথ্যবিজ্ঞান ও গ্রন্থাগার ব্যবস্থাপনা",
+      "department": "Information Science and Library Management",
+      "qualification": "MA in Information Science and Library Management (DU)",
+      "training": "PGDHRM#BIM"
+    }
+  ],
+  "gallery_items": [
+    {
+      "sort": 1,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/festive-group.jpg",
+      "caption_bn": "উৎসবের দিনে শিক্ষক-শিক্ষার্থী",
+      "caption_en": "Festive day",
+      "category": "events"
+    },
+    {
+      "sort": 2,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/fest-innovation-kids.jpg",
+      "caption_bn": "জ্ঞান ও উদ্ভাবন উৎসব ২০২৬",
+      "caption_en": "Innovation Festival 2026",
+      "category": "science"
+    },
+    {
+      "sort": 3,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/science-fair-visit.jpg",
+      "caption_bn": "প্রকল্প পরিদর্শন",
+      "caption_en": "Visiting projects",
+      "category": "science"
+    },
+    {
+      "sort": 4,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/dance-kids-1.jpg",
+      "caption_bn": "সাংস্কৃতিক সপ্তাহে নৃত্য",
+      "caption_en": "Dance at Cultural Week",
+      "category": "culture"
+    },
+    {
+      "sort": 5,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/exam-primary-class.jpg",
+      "caption_bn": "শ্রেণিকক্ষে পরীক্ষা",
+      "caption_en": "Class test",
+      "category": "classroom"
+    },
+    {
+      "sort": 6,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/boishakh-kids.jpg",
+      "caption_bn": "বাংলা নববর্ষ",
+      "caption_en": "Pohela Boishakh",
+      "category": "events preprimary"
+    },
+    {
+      "sort": 7,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/library-reading.jpg",
+      "caption_bn": "লাইব্রেরি",
+      "caption_en": "Library",
+      "category": "classroom"
+    },
+    {
+      "sort": 8,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/preprimary-craft-happy.jpg",
+      "caption_bn": "হাতের কাজে আনন্দ",
+      "caption_en": "Craft time",
+      "category": "preprimary"
+    },
+    {
+      "sort": 9,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/science-human-heart.jpg",
+      "caption_bn": "মানব হৃদপিণ্ড পোস্টার",
+      "caption_en": "Human heart poster",
+      "category": "science"
+    },
+    {
+      "sort": 10,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/scouts-scarf.jpg",
+      "caption_bn": "স্কাউটিং",
+      "caption_en": "Scouting",
+      "category": "events"
+    },
+    {
+      "sort": 11,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/teachers-staff-group.jpg",
+      "caption_bn": "শিক্ষক ও কর্মকর্তাবৃন্দ",
+      "caption_en": "Teachers & staff",
+      "category": "events"
+    },
+    {
+      "sort": 12,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/prize-cultural-wide.jpg",
+      "caption_bn": "বিজয়ীদের সনদ প্রদান",
+      "caption_en": "Certificates for winners",
+      "category": "culture"
+    },
+    {
+      "sort": 13,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/college-classroom.jpg",
+      "caption_bn": "কলেজের শ্রেণিকক্ষ",
+      "caption_en": "College classroom",
+      "category": "classroom"
+    },
+    {
+      "sort": 14,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/preprimary-dino-party.jpg",
+      "caption_bn": "ডিনো পার্টি",
+      "caption_en": "Dino party",
+      "category": "preprimary events"
+    },
+    {
+      "sort": 15,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/science-judging.jpg",
+      "caption_bn": "প্রকল্প মূল্যায়ন",
+      "caption_en": "Judging",
+      "category": "science"
+    },
+    {
+      "sort": 16,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/recitation-girl.jpg",
+      "caption_bn": "আবৃত্তি",
+      "caption_en": "Recitation",
+      "category": "culture"
+    },
+    {
+      "sort": 17,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/lab-chemistry.jpg",
+      "caption_bn": "রসায়ন ব্যবহারিক",
+      "caption_en": "Chemistry practical",
+      "category": "classroom science"
+    },
+    {
+      "sort": 18,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/art-class-shaheed-minar.jpg",
+      "caption_bn": "মাতৃভাষা দিবসের চিত্রাঙ্কন",
+      "caption_en": "Mother Language Day art",
+      "category": "events"
+    },
+    {
+      "sort": 19,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/kg-girls-uniform.jpg",
+      "caption_bn": "কেজির শিক্ষার্থীরা",
+      "caption_en": "KG students",
+      "category": "preprimary"
+    },
+    {
+      "sort": 20,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/science-projects-1.jpg",
+      "caption_bn": "বিজ্ঞান প্রকল্প",
+      "caption_en": "Science projects",
+      "category": "science"
+    },
+    {
+      "sort": 21,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/dance-teachers-1.jpg",
+      "caption_bn": "শিক্ষকদের পরিবেশনা",
+      "caption_en": "Teachers perform",
+      "category": "culture"
+    },
+    {
+      "sort": 22,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/playgroup-lotus.jpg",
+      "caption_bn": "প্লে গ্রুপের সহশিক্ষা",
+      "caption_en": "Play Group activity",
+      "category": "preprimary"
+    },
+    {
+      "sort": 23,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/auditorium-assembly.jpg",
+      "caption_bn": "অডিটোরিয়ামে সমাবেশ",
+      "caption_en": "Auditorium assembly",
+      "category": "events"
+    },
+    {
+      "sort": 24,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/art-girl-drawing.jpg",
+      "caption_bn": "চিত্রাঙ্কন",
+      "caption_en": "Drawing",
+      "category": "classroom"
+    },
+    {
+      "sort": 25,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/winners-group.jpg",
+      "caption_bn": "প্রতিযোগিতার বিজয়ীরা",
+      "caption_en": "Winners",
+      "category": "culture"
+    },
+    {
+      "sort": 26,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/science-ai-human.jpg",
+      "caption_bn": "AI বনাম মানুষ",
+      "caption_en": "AI vs Human",
+      "category": "science"
+    },
+    {
+      "sort": 27,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/playgroup-craft-teacher.jpg",
+      "caption_bn": "শিক্ষিকার সঙ্গে হাতের কাজ",
+      "caption_en": "Craft with teacher",
+      "category": "preprimary classroom"
+    },
+    {
+      "sort": 28,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/scouts-assembly.jpg",
+      "caption_bn": "স্কাউট সমাবেশ",
+      "caption_en": "Scout assembly",
+      "category": "events"
+    },
+    {
+      "sort": 29,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/book-fair.jpg",
+      "caption_bn": "বই মেলা",
+      "caption_en": "Book fair",
+      "category": "events"
+    },
+    {
+      "sort": 30,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/dance-kids-2.jpg",
+      "caption_bn": "নৃত্য পরিবেশনা",
+      "caption_en": "Dance",
+      "category": "culture"
+    },
+    {
+      "sort": 31,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/class-cell-poster.jpg",
+      "caption_bn": "দলগত কাজ",
+      "caption_en": "Group work",
+      "category": "classroom science"
+    },
+    {
+      "sort": 32,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/teachers-pitha.jpg",
+      "caption_bn": "পিঠা উৎসব",
+      "caption_en": "Pitha festival",
+      "category": "events"
+    },
+    {
+      "sort": 33,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/preprimary-round-table.jpg",
+      "caption_bn": "গোল টেবিলে খুদেরা",
+      "caption_en": "Little ones",
+      "category": "preprimary"
+    },
+    {
+      "sort": 34,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/prize-boys-1.jpg",
+      "caption_bn": "বিজয়ী শিক্ষার্থী",
+      "caption_en": "Winners",
+      "category": "culture"
+    },
+    {
+      "sort": 35,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/student-moon-phases.jpg",
+      "caption_bn": "চাঁদের দশা",
+      "caption_en": "Moon phases",
+      "category": "science"
+    },
+    {
+      "sort": 36,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/art-boy-flag.jpg",
+      "caption_bn": "পতাকার ছবি",
+      "caption_en": "Flag painting",
+      "category": "classroom"
+    },
+    {
+      "sort": 37,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/stage-teachers.jpg",
+      "caption_bn": "মঞ্চে শিক্ষকবৃন্দ",
+      "caption_en": "Teachers on stage",
+      "category": "culture"
+    },
+    {
+      "sort": 38,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/kg-coloring.jpg",
+      "caption_bn": "রং করা",
+      "caption_en": "Colouring",
+      "category": "preprimary"
+    },
+    {
+      "sort": 39,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/science-projects-2.jpg",
+      "caption_bn": "পরিবেশবান্ধব প্রকল্প",
+      "caption_en": "Eco project",
+      "category": "science"
+    },
+    {
+      "sort": 40,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/singing-boys.jpg",
+      "caption_bn": "সংগীত পরিবেশনা",
+      "caption_en": "Singing",
+      "category": "culture"
+    },
+    {
+      "sort": 41,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/teacher-checks-poster.jpg",
+      "caption_bn": "পোস্টার যাচাই",
+      "caption_en": "Checking posters",
+      "category": "classroom"
+    },
+    {
+      "sort": 42,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/auditorium-podium.jpg",
+      "caption_bn": "৭ই নভেম্বর",
+      "caption_en": "7 November",
+      "category": "events"
+    },
+    {
+      "sort": 43,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/innovation-banner.jpg",
+      "caption_bn": "উৎসবের ব্যানার",
+      "caption_en": "Festival banner",
+      "category": "science"
+    },
+    {
+      "sort": 44,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/prize-boys-3.jpg",
+      "caption_bn": "পুরস্কার বিতরণ",
+      "caption_en": "Prize-giving",
+      "category": "culture"
+    },
+    {
+      "sort": 45,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/science-tech-poster.jpg",
+      "caption_bn": "বিজ্ঞান ও প্রযুক্তি",
+      "caption_en": "Science & technology",
+      "category": "science"
+    },
+    {
+      "sort": 46,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/dance-kids-3.jpg",
+      "caption_bn": "খুদে শিল্পীরা",
+      "caption_en": "Young performers",
+      "category": "culture"
+    },
+    {
+      "sort": 47,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/teachers-female-group.jpg",
+      "caption_bn": "শিক্ষিকাবৃন্দ",
+      "caption_en": "Teachers",
+      "category": "culture"
+    },
+    {
+      "sort": 48,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/student-universe.jpg",
+      "caption_bn": "মহাবিশ্ব পোস্টার",
+      "caption_en": "Universe poster",
+      "category": "science"
+    },
+    {
+      "sort": 49,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/prize-kids-3.jpg",
+      "caption_bn": "খুদে বিজয়ীরা",
+      "caption_en": "Young winners",
+      "category": "culture"
+    },
+    {
+      "sort": 50,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/teacher-award.jpg",
+      "caption_bn": "শিক্ষক সম্মাননা",
+      "caption_en": "Teacher honoured",
+      "category": "culture"
+    },
+    {
+      "sort": 51,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/prize-cultural-1.jpg",
+      "caption_bn": "বই পুরস্কার",
+      "caption_en": "Book prizes",
+      "category": "culture"
+    },
+    {
+      "sort": 52,
+      "kind": "photo",
+      "path_or_url": "/assets/images/photos/prize-cultural-2.jpg",
+      "caption_bn": "সনদ হাতে বিজয়ীরা",
+      "caption_en": "Winners with certificates",
+      "category": "culture"
+    },
+    {
+      "sort": 53,
+      "kind": "photo",
+      "path_or_url": "/assets/images/school-01.jpg",
+      "caption_bn": "আর্কাইভ",
+      "caption_en": "Archive",
+      "category": "archive"
+    },
+    {
+      "sort": 54,
+      "kind": "photo",
+      "path_or_url": "/assets/images/school-02.jpg",
+      "caption_bn": "আর্কাইভ",
+      "caption_en": "Archive",
+      "category": "archive"
+    },
+    {
+      "sort": 55,
+      "kind": "photo",
+      "path_or_url": "/assets/images/school-03.jpg",
+      "caption_bn": "আর্কাইভ",
+      "caption_en": "Archive",
+      "category": "archive"
+    },
+    {
+      "sort": 56,
+      "kind": "photo",
+      "path_or_url": "/assets/images/school-04.jpg",
+      "caption_bn": "আর্কাইভ",
+      "caption_en": "Archive",
+      "category": "archive"
+    },
+    {
+      "sort": 57,
+      "kind": "photo",
+      "path_or_url": "/assets/images/school-05.jpg",
+      "caption_bn": "আর্কাইভ",
+      "caption_en": "Archive",
+      "category": "archive"
+    },
+    {
+      "sort": 58,
+      "kind": "photo",
+      "path_or_url": "/assets/images/school-06.jpg",
+      "caption_bn": "আর্কাইভ",
+      "caption_en": "Archive",
+      "category": "archive"
+    },
+    {
+      "sort": 59,
+      "kind": "photo",
+      "path_or_url": "/assets/images/school-07.jpg",
+      "caption_bn": "আর্কাইভ",
+      "caption_en": "Archive",
+      "category": "archive"
+    },
+    {
+      "sort": 60,
+      "kind": "photo",
+      "path_or_url": "/assets/images/school-08.jpg",
+      "caption_bn": "আর্কাইভ",
+      "caption_en": "Archive",
+      "category": "archive"
+    },
+    {
+      "sort": 61,
+      "kind": "photo",
+      "path_or_url": "/assets/images/school-09.jpg",
+      "caption_bn": "আর্কাইভ",
+      "caption_en": "Archive",
+      "category": "archive"
+    },
+    {
+      "sort": 62,
+      "kind": "photo",
+      "path_or_url": "/assets/images/school-10.jpg",
+      "caption_bn": "আর্কাইভ",
+      "caption_en": "Archive",
+      "category": "archive"
+    },
+    {
+      "sort": 63,
+      "kind": "photo",
+      "path_or_url": "/assets/images/school-11.jpg",
+      "caption_bn": "আর্কাইভ",
+      "caption_en": "Archive",
+      "category": "archive"
+    },
+    {
+      "sort": 64,
+      "kind": "photo",
+      "path_or_url": "/assets/images/school-12.jpg",
+      "caption_bn": "আর্কাইভ",
+      "caption_en": "Archive",
+      "category": "archive"
+    },
+    {
+      "sort": 65,
+      "kind": "photo",
+      "path_or_url": "/assets/images/school-13.jpg",
+      "caption_bn": "আর্কাইভ",
+      "caption_en": "Archive",
+      "category": "archive"
+    },
+    {
+      "sort": 66,
+      "kind": "photo",
+      "path_or_url": "/assets/images/school-14.jpg",
+      "caption_bn": "আর্কাইভ",
+      "caption_en": "Archive",
+      "category": "archive"
+    },
+    {
+      "sort": 67,
+      "kind": "photo",
+      "path_or_url": "/assets/images/school-15.jpg",
+      "caption_bn": "আর্কাইভ",
+      "caption_en": "Archive",
+      "category": "archive"
+    },
+    {
+      "sort": 68,
+      "kind": "photo",
+      "path_or_url": "/assets/images/school-16.jpg",
+      "caption_bn": "আর্কাইভ",
+      "caption_en": "Archive",
+      "category": "archive"
+    },
+    {
+      "sort": 69,
+      "kind": "photo",
+      "path_or_url": "/assets/images/school-17.jpg",
+      "caption_bn": "আর্কাইভ",
+      "caption_en": "Archive",
+      "category": "archive"
+    }
+  ]
+}

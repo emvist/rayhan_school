@@ -170,3 +170,40 @@ Entry format:
 - Bug found and fixed in `bootstrap/app.php`: a 5xx other than 500 (for example `abort(502, '...')`) returned `http_error` with the exception message. Now every 5xx gives `server_error` with a generic message, and 503 (maintenance mode) gives `service_unavailable`.
 - `php artisan test`: 85 of 85 pass. `pint --dirty` fixed import order in the new test.
 - Step 2 is done. `develop` merged into `main`.
+
+## T3.1: Public read endpoints with API Resources (2026-12-03)
+
+- Wrote the Step 3 plan, `docs/plans/phase-3-public-api.md` (Global Constraints, tasks T3.1 to T3.4). Decisions recorded there: times stored in UTC and sent as ISO 8601 with an offset; notices send both languages (`?lang=` dropped); new `staff.website_group` for the senior/school/other filter; gallery categories space-separated; the `PublicUrl` rule (`/...` and `http...` unchanged, other paths become public-disk URLs); collections wrapped in `data`, only notices paginated; the content import is a T3.3 seeder that needs a Super Admin for `created_by`.
+- Routes, inside `throttle:60,1`: `GET /notices` (`Notice::onWebsite()`: audience public, `published_at` set and not in the future; newest first; 10 per page), `GET /notices/{notice}` (numeric id; otherwise 404), `GET /teachers` (`show_on_website`; `sort_order` with nulls last, then id), `GET /gallery?category=` (validated against `GalleryItem::CATEGORIES`; whole-word match on the space-separated list; newest `taken_on` first).
+- New: models `Notice` and `GalleryItem`; `HasFactory` on `Staff`; `App\Support\PublicUrl`; `NoticeResource`, `TeacherResource` (no phone, nid or user_id), `GalleryItemResource`; controllers in `app/Http/Controllers/Api/V1/Public/`; migration `2026_12_03_200000_add_website_group_to_staff` (run on the dev DB); factories for Staff, Notice and GalleryItem.
+- Tests in `tests/Feature/Public/`: notice filters, a 404 for draft, future, students and staff notices, exact fields, a Bangla round-trip, the offset time format, pagination; teacher order, the hidden filter, exact keys, no phone or NID in the body, the URL rule; gallery order, categories array, whole-word filter including two-category items, 422 for unknown or injection-like values; no log-in needed, 405 on POST, 429 after 60 requests. `php artisan test`: 112 of 112 pass. `pint --dirty` passed.
+- Manual check on `php artisan serve`: `/teachers` and `/notices` returned the probe rows with only the public fields; `/gallery?category=x` gave 422 in the error shape; the `X-RateLimit-*` headers were present. The probe rows were removed afterwards.
+
+### T3.1 follow-up: MySQL session in UTC (2026-12-03)
+
+- Found: the MySQL server clock is +06:00 (`now()` 14:07, `utc_timestamp()` 08:07), so `useCurrent()` column defaults were written in Dhaka time, while Laravel writes UTC. `login_attempts` was not affected (it sets `created_at` with Laravel's `now()`). `audit_logs` rows and the T3.2 form tables would have been.
+- Fix: `'timezone' => '+00:00'` on the mysql connection in `config/database.php`. Test `tests/Feature/DatabaseClockTest.php`. Plan note added. 113 of 113 pass.
+
+## T3.2: Admission and contact form endpoints (2026-12-03)
+
+- `POST /admission-enquiries` (`StoreAdmissionEnquiryRequest`) and `POST /contact-messages` (`StoreContactMessageRequest`), both on the shared `PublicFormRequest`: phone normalised (spaces, dashes, `+88`/`88` removed) and checked as `01[3-9]` + 8 digits; honeypot field `website` (filled = 201, nothing stored). `class_code` must exist in `classes`; `version` `bangla`/`english` (default `bangla`; English only PG to V); `topic` `admission`/`academic`/`fees`/`other`. Answer 201 `{"data":{"status":"received"}}`, no id.
+- Models `AdmissionEnquiry` and `ContactMessage` (`created_at` only, from Laravel). Only validated fields are stored, so `status` and `handled_by` cannot be set from outside.
+- Rate limits moved to named limiters in `AppServiceProvider`: `public-read` (60 a minute) and `public-forms` (5 per 10 minutes, both forms together). Found while planning: plain `throttle:x,y` middleware keys only by IP, so the read and form limits would have shared one counter. A test reads 10 pages and then posts a form.
+- Tests: `tests/Feature/Public/AdmissionEnquiryTest.php` and `ContactMessageTest.php` (storing with Bangla text, version default, 5 phone formats, 18 refusal cases, English version range, honeypot, ignored extra fields, 429 across both forms and recovery after 10 minutes, separate counters, 419 without the CSRF token from the website and 201 with it). `php artisan test`: 147 of 147 pass. `pint --dirty` passed.
+- Manual check on `php artisan serve`: an enquiry with `+880 1711-223344` was stored as `01711223344` with a UTC `created_at`; a bad phone gave 422 with the custom message; a honeypot post gave 201 and stored nothing. The probe rows were removed afterwards.
+
+## 2026-12-03 T3.3 Wire the website to the API
+
+- `tools/extract-content.mjs` read the teachers (52), gallery (69) and dated notices (3) from the Bn/En pages into `api/database/data/website-content.json`. Run once only: the pages now render from that JSON.
+- `WebsiteContentSeeder` (run by hand) imports it without duplicates and stops when no Super Admin exists. New staff columns `designation_bn`, `department_bn`.
+- Web: `lib/api.ts` (GET, POST with Sanctum CSRF), `lib/live-content.ts`, `components/site/live/*`. Teachers, gallery, notice and home pages fetch from the API and keep the snapshot as fallback; `CONTENT_EVENT` re-applies filters; the lightbox uses a delegated click.
+- Forms: fields renamed to the API names, options carry codes, honeypot `website`, `data-api-form` handler with 422/429/offline messages in both languages.
+- The edited pages must not be regenerated by `tools/convert-site.mjs`.
+- Checks: Pest 151/151, Vitest 38/38, tsc, build, prerender HTML unchanged, Playwright live check (API data shown, filters, lightbox, one notice request, form post 201 with CSRF, 422 marks fields, fallback when the API fails), visual diff 24/24.
+
+## 2026-12-03 Step 4 plan
+
+- Wrote `docs/plans/phase-4-portal-core.md`: T4.1 to T4.9 (portal shell, users and permissions, academic setup, students and CSV import, attendance and SMS, notices/enquiries/messages/dashboards, student pages, staff and website content, settings/audit/backups).
+- User decisions: student pages, staff, website content, settings, audit log and backups are in Step 4; the absence SMS keeps the full Bangla text (2 parts).
+- Measured: one argon2id hash takes about 0.5 s on the dev PC, so student log-ins are made 40 per request, apart from the CSV import.
+- Merged `develop` into `main` at the end of Step 3 (T3.4 deploy deferred).
