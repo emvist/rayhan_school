@@ -95,7 +95,7 @@ rayhan/
 
 **Files:** `AppServiceProvider.php`, `app/Services/AuditLogger.php`, `app/Models/AuditLog.php`.
 
-- [ ] `Gate::before`: Super Admin returns `true`. One `Gate::define(code)` per permission code reads the user's role permissions (cached per request).
+- [ ] `Gate::before`: Super Admin returns `true`; any other dotted ability is a permission code, allowed only if the user's role has it (cached per request). Done without one `Gate::define` per code, which would query the database on every boot, even before migrations.
 - [ ] Routes use `->can('<code>')`. A missing permission gives 403 in the error shape.
 - [ ] `AuditLogger::log(action, subject, changes)` writes user, IP, action and changed fields; it drops `password`, `token` and `nid` keys. Log in, log out and failed logins are audited.
 

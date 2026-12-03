@@ -30,6 +30,9 @@ class User extends Authenticatable
         'superadmin' => 'superadmin',
     ];
 
+    /** Permission codes, loaded once per request (each request gets a fresh User). */
+    private ?array $permissionCodesCache = null;
+
     protected function casts(): array
     {
         return [
@@ -64,10 +67,14 @@ class User extends Authenticatable
     /** @return list<string> Sorted permission codes. The Super Admin has every code. */
     public function permissionCodes(): array
     {
-        $codes = $this->isSuperAdmin()
-            ? Permission::pluck('code')
-            : $this->role->permissions()->pluck('code');
+        if ($this->permissionCodesCache === null) {
+            $codes = $this->isSuperAdmin()
+                ? Permission::pluck('code')
+                : $this->role->permissions()->pluck('code');
 
-        return $codes->sort()->values()->all();
+            $this->permissionCodesCache = $codes->sort()->values()->all();
+        }
+
+        return $this->permissionCodesCache;
     }
 }

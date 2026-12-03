@@ -1,6 +1,6 @@
 # Rayhan School & College rebuild
 
-**Next task:** T2.4, permission Gate and audit log. Plan: `docs/plans/phase-2-api-foundation.md`, Task 4.
+**Next task:** T2.5, auth and permission tests (much is already covered by T2.3 and T2.4: review for gaps). Plan: `docs/plans/phase-2-api-foundation.md`, Task 5.
 
 ## Start of a session
 - Read only the next task's section of its plan, plus that plan's `## Global Constraints` section. Find both with grep, then read with offset/limit.

@@ -4,7 +4,7 @@
 
 **Version:** 1.0
 **Last updated:** 3 December 2026
-**Current stage:** Step 2 in progress. T2.1 to T2.3 done (Laravel 13.45 API, 33 tables on MySQL `rayhan_school`, log-in with session or token). The next task is T2.4. Plan: `docs/plans/phase-2-api-foundation.md`.
+**Current stage:** Step 2 in progress. T2.1 to T2.4 done (Laravel 13.45 API, 33 tables on MySQL `rayhan_school`, log-in with session or token, permission Gate, audit log). The next task is T2.5. Plan: `docs/plans/phase-2-api-foundation.md`.
 **Governing specification:** `../rayhan-school-college-v3/` (old site and `backend/` design, reference only) and `docs/ARCHITECTURE.md`
 
 ---
@@ -122,7 +122,7 @@ This file is the human dashboard. Claude updates it but does not read it in full
 - [x] T2.1 Scaffold `api/` (Laravel 13, Sanctum, Pest) on local MySQL.
 - [x] T2.2 Migrations and seeders from `schema.sql`.
 - [x] T2.3 Auth endpoints and the login limit.
-- [ ] T2.4 Permission Gate and audit log.
+- [x] T2.4 Permission Gate and audit log.
 - [ ] T2.5 Auth and permission tests.
 
 ## Step 3: Public API and launch (Phase 3)
@@ -152,9 +152,9 @@ These are planned when Step 3 is done. They follow sections 7 to 10.
 
 # 13. CURRENT TASK AND NEXT TASK
 
-**Last completed:** T2.3, auth: `POST /auth/login` (web session cookie + CSRF, or bearer token with `device_name`), `/auth/me`, `/auth/logout`, `/auth/password`. Portal comes from the role, not the tab. Log-in limit in 15 minutes: 5 per username+IP, 20 per IP, 30 per username. Argon2id passwords. 42 of 42 Pest tests pass; both flows checked on `php artisan serve` with curl.
+**Last completed:** T2.4, permission Gate (`Gate::before`: Super Admin passes, other roles need the code in `role_permissions`; routes use `->can('<code>')`, 403 in the error shape) and audit log (`AuditLogger`, secrets dropped at any depth; log-in, failed log-in with reason, log-out and password change are audited). 63 of 63 Pest tests pass.
 
-**Next task:** T2.4, permission Gate and audit log. Plan: `docs/plans/phase-2-api-foundation.md`, Task 4.
+**Next task:** T2.5, auth and permission tests (much is already covered in T2.3 and T2.4: review for gaps). Plan: `docs/plans/phase-2-api-foundation.md`, Task 5.
 
 **Open issue:** React Router 8 warns that it requires Node above 22.22.0 (installed: 22.18.0). The build passes. Upgrade Node soon.
 

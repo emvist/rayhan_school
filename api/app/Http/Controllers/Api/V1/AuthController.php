@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\UserResource;
 use App\Models\User;
+use App\Services\AuditLogger;
 use App\Services\LoginThrottle;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -29,7 +30,7 @@ class AuthController extends Controller
      * App: send device_name; a bearer token is returned.
      * The optional `role` (the log-in tab) is accepted and ignored: the portal comes from the account.
      */
-    public function login(Request $request, LoginThrottle $throttle): JsonResponse
+    public function login(Request $request, LoginThrottle $throttle, AuditLogger $audit): JsonResponse
     {
         $data = $request->validate([
             'username' => ['required', 'string', 'max:50'],
@@ -57,6 +58,16 @@ class AuthController extends Controller
 
         if (! $user || ! $passwordOk || ! $user->canLogIn()) {
             $throttle->record($data['username'], $ip, false);
+            // Internal only: the reason is never sent to the caller.
+            $audit->log('auth.login_failed', $user, [
+                'username' => $data['username'],
+                'reason' => match (true) {
+                    ! $user => 'unknown_user',
+                    ! $passwordOk => 'wrong_password',
+                    ! $user->is_active => 'inactive',
+                    default => 'no_portal',
+                },
+            ]);
 
             return response()->json(['error' => [
                 'code' => 'invalid_credentials',
@@ -66,6 +77,7 @@ class AuthController extends Controller
 
         $throttle->record($data['username'], $ip, true);
         $user->forceFill(['last_login_at' => now()])->save();
+        $audit->log('auth.login', $user, ['method' => empty($data['device_name']) ? 'session' : 'token'], $user->id);
 
         if (! empty($data['device_name'])) {
             $token = $user->createToken($data['device_name'])->plainTextToken;
@@ -84,8 +96,10 @@ class AuthController extends Controller
         return new UserResource($request->user()->load('role'));
     }
 
-    public function logout(Request $request): JsonResponse
+    public function logout(Request $request, AuditLogger $audit): JsonResponse
     {
+        $audit->log('auth.logout', $request->user());
+
         $token = $request->user()->currentAccessToken();
 
         if ($token instanceof PersonalAccessToken) {
@@ -99,7 +113,7 @@ class AuthController extends Controller
         return response()->json(['status' => 'ok']);
     }
 
-    public function changePassword(Request $request): JsonResponse
+    public function changePassword(Request $request, AuditLogger $audit): JsonResponse
     {
         $user = $request->user();
 
@@ -109,6 +123,7 @@ class AuthController extends Controller
         ]);
 
         $user->forceFill(['password' => $data['password'], 'must_change_password' => false])->save();
+        $audit->log('auth.password_change', $user);
 
         // Sign out every other device; keep the one that made this request.
         $current = $user->currentAccessToken();

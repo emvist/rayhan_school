@@ -151,3 +151,13 @@ Entry format:
 
 - The user chose to add a cap: `LoginThrottle::MAX_PER_USERNAME = 30` failures in 15 minutes for one username from all IPs together. This stops an attack spread over many IPs. The cost: such an attack can lock that one account for up to 15 minutes. A success clears the username count, as it does for the pair.
 - New test: 30 failures from 6 IPs (5 each, so no pair or IP limit is hit) lock the username; a fresh IP with the right password gets 429; other usernames still log in; it unlocks after 15 minutes. `php artisan test`: 42 of 42 pass. `pint --dirty` passed.
+
+## T2.4: Permission Gate and audit log (2026-12-03)
+
+- `AppServiceProvider::boot`: one `Gate::before`. The Super Admin passes every ability. Any other ability with a dot is a permission code: allowed only if `User::permissionCodes()` has it, so an unknown code is denied. Abilities without a dot fall through to policies. This replaces the plan's "one `Gate::define` per code", which would query the database on every boot, even before migrations.
+- `User::permissionCodes()` is cached on the model instance (one query per request). A matrix change applies on the next request.
+- Routes use `->can('<code>')`. A missing code gives 403 `{"error":{"code":"forbidden",...}}` (the T2.1 renderer).
+- `App\Models\AuditLog` (`created_at` only, `details` as JSON) and `App\Services\AuditLogger::log(action, ?subject, details, ?userId)`: writes user (default: signed-in user), IP, action, `entity` (table) and `entity_id`. Drops `password`, `password_confirmation`, `current_password`, `new_password`, `token`, `remember_token`, `nid` and `otp` keys at any depth, ignoring case.
+- `AuthController` audits `auth.login` (method session/token), `auth.login_failed` (`user_id` null; the attempted username and an internal reason: unknown_user, wrong_password, inactive, no_portal; never sent to the caller), `auth.logout` and `auth.password_change` (no details).
+- Tests: `tests/Feature/Permission/GateTest.php` (every role against every code from the seeded matrix, unknown code, matrix change, `->can()` routes per role, 403 shape) and `AuditLogTest.php` (log-in and log-out rows, failed log-in reasons, password change without secrets, nested secret removal, no password or token text in any row). MySQL JSON re-orders object keys, so `details` is compared with `toEqual`. `php artisan test`: 63 of 63 pass. `pint --dirty` passed.
+- Manual check on `php artisan serve`: a wrong password, a log-in and a log-out wrote 3 rows as expected (`auth.login_failed` with `user_id` NULL and reason `wrong_password`; `auth.login`; `auth.logout`). Test rows were removed afterwards.
