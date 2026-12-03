@@ -1,12 +1,23 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\Public\GalleryController;
+use App\Http\Controllers\Api\V1\Public\NoticeController;
+use App\Http\Controllers\Api\V1\Public\TeacherController;
 use App\Http\Middleware\EnsureAccountIsUsable;
 use Illuminate\Support\Facades\Route;
 
 // All routes here are served under /api/v1 (see bootstrap/app.php).
 
 Route::get('/health', fn () => ['status' => 'ok']);
+
+// Public website data (no log-in), 60 requests a minute per IP.
+Route::middleware('throttle:60,1')->group(function () {
+    Route::get('/notices', [NoticeController::class, 'index'])->name('notices.index');
+    Route::get('/notices/{notice}', [NoticeController::class, 'show'])->whereNumber('notice')->name('notices.show');
+    Route::get('/teachers', [TeacherController::class, 'index'])->name('teachers.index');
+    Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index');
+});
 
 Route::post('/auth/login', [AuthController::class, 'login'])->name('auth.login');
 

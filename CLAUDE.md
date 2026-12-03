@@ -1,6 +1,6 @@
 # Rayhan School & College rebuild
 
-**Next task:** T3.1, public read endpoints with API Resources. No plan yet: write `docs/plans/phase-3-public-api.md` first.
+**Next task:** T3.2, admission and contact form endpoints. Plan: `docs/plans/phase-3-public-api.md`, Task 2.
 
 ## Start of a session
 - Read only the next task's section of its plan, plus that plan's `## Global Constraints` section. Find both with grep, then read with offset/limit.

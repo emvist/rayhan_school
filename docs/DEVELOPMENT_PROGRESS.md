@@ -4,7 +4,7 @@
 
 **Version:** 1.0
 **Last updated:** 3 December 2026
-**Current stage:** Step 2 done (Laravel 13.45 API on MySQL `rayhan_school`: 33 tables, log-in, permissions, audit log, 85 tests). The next task is T3.1, after the Step 3 plan is written.
+**Current stage:** Step 3 in progress. T3.1 done (public `GET /notices`, `/notices/{id}`, `/teachers`, `/gallery`). The next task is T3.2.
 **Governing specification:** `../rayhan-school-college-v3/` (old site and `backend/` design, reference only) and `docs/ARCHITECTURE.md`
 
 ---
@@ -127,7 +127,7 @@ This file is the human dashboard. Claude updates it but does not read it in full
 
 ## Step 3: Public API and launch (Phase 3)
 
-- [ ] T3.1 Public read endpoints with API Resources.
+- [x] T3.1 Public read endpoints with API Resources.
 - [ ] T3.2 Admission and contact form endpoints.
 - [ ] T3.3 Wire the website to the API.
 - [ ] T3.4 Write `DEPLOYMENT.md` and deploy to cPanel. (Deferred until the user decides to go live.)
@@ -152,9 +152,9 @@ These are planned when Step 3 is done. They follow sections 7 to 10.
 
 # 13. CURRENT TASK AND NEXT TASK
 
-**Last completed:** T2.5, auth and permission tests: filled the gaps (CSRF enforced on web log-in, new session id at log-in, disabled session user signed out, locked tries not counted, `Retry-After`, `/auth/me` fields, bad token, error shape for 400 to 503). Fixed: a 5xx `abort()` passed its message on; now every 5xx is `server_error` (503 is `service_unavailable`). 85 of 85 Pest tests pass. Step 2 is done.
+**Last completed:** T3.1, public read endpoints: `GET /notices` (public, published, not future; both languages; 10 per page), `/notices/{id}`, `/teachers` (no phone, NID or user id; new `staff.website_group`), `/gallery?category=` (space-separated categories, whole-word filter, 422 on unknown). `throttle:60,1`. Step 3 plan: `docs/plans/phase-3-public-api.md`. 112 of 112 Pest tests pass.
 
-**Next task:** T3.1, public read endpoints with API Resources. First write the Step 3 plan in `docs/plans/`.
+**Next task:** T3.2, admission and contact form endpoints. Plan: `docs/plans/phase-3-public-api.md`, Task 2.
 
 **Open issue:** React Router 8 warns that it requires Node above 22.22.0 (installed: 22.18.0). The build passes. Upgrade Node soon.
 
