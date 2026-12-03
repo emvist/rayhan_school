@@ -15,7 +15,7 @@
 1. Tick the task in `docs/DEVELOPMENT_PROGRESS.md` (grep the ID, edit that line) and update its header and section 13.
 2. Append a log entry to `docs/IMPLEMENTATION_LOG.md` with `>>`. Do not read the file.
 3. Update the **Next task** line above.
-4. Commit on `develop`: `git add -A && git commit -m "feat(T1.1): ..."`. At the end of a step, merge `develop` into `main`.
+4. Commit on `develop`: `git add -A && git commit -m "feat(T1.1): ..."`, then `git push origin develop`. At the end of a step, merge `develop` into `main` and `git push origin main`.
 5. Stop and wait for the user.
 
 No live deploy for now (T1.7 and T3.4 are deferred). Never commit `.env`, `vendor/`, `node_modules/` or build output.
