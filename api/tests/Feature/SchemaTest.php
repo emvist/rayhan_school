@@ -73,7 +73,7 @@ it('hashes passwords', function () {
 
     expect(DB::table('users')->where('id', $user->id)->value('password'))
         ->not->toBe('secret-123')
-        ->toStartWith('$2y$');
+        ->toStartWith('$argon2id$');
 });
 
 it('stores staff NID encrypted and never serializes it', function () {

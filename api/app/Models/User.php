@@ -18,6 +18,18 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, Notifiable;
 
+    /**
+     * Role code => portal. The portal comes from the role, not from the log-in tab.
+     * Guardian has no portal yet, so guardians cannot log in.
+     */
+    public const PORTALS = [
+        'student' => 'student',
+        'admin' => 'admin',
+        'teacher' => 'admin',
+        'accountant' => 'admin',
+        'superadmin' => 'superadmin',
+    ];
+
     protected function casts(): array
     {
         return [
@@ -32,5 +44,30 @@ class User extends Authenticatable
     public function role(): BelongsTo
     {
         return $this->belongsTo(Role::class);
+    }
+
+    public function portal(): ?string
+    {
+        return self::PORTALS[$this->role->code] ?? null;
+    }
+
+    public function canLogIn(): bool
+    {
+        return $this->is_active && $this->portal() !== null;
+    }
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->role->code === 'superadmin';
+    }
+
+    /** @return list<string> Sorted permission codes. The Super Admin has every code. */
+    public function permissionCodes(): array
+    {
+        $codes = $this->isSuperAdmin()
+            ? Permission::pluck('code')
+            : $this->role->permissions()->pluck('code');
+
+        return $codes->sort()->values()->all();
     }
 }

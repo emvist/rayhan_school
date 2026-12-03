@@ -4,7 +4,7 @@
 
 **Version:** 1.0
 **Last updated:** 3 December 2026
-**Current stage:** Step 2 in progress. T2.1 and T2.2 done (Laravel 13.45 API, all 33 tables on MySQL `rayhan_school`). The next task is T2.3. Plan: `docs/plans/phase-2-api-foundation.md`.
+**Current stage:** Step 2 in progress. T2.1 to T2.3 done (Laravel 13.45 API, 33 tables on MySQL `rayhan_school`, log-in with session or token). The next task is T2.4. Plan: `docs/plans/phase-2-api-foundation.md`.
 **Governing specification:** `../rayhan-school-college-v3/` (old site and `backend/` design, reference only) and `docs/ARCHITECTURE.md`
 
 ---
@@ -121,7 +121,7 @@ This file is the human dashboard. Claude updates it but does not read it in full
 
 - [x] T2.1 Scaffold `api/` (Laravel 13, Sanctum, Pest) on local MySQL.
 - [x] T2.2 Migrations and seeders from `schema.sql`.
-- [ ] T2.3 Auth endpoints and the login limit.
+- [x] T2.3 Auth endpoints and the login limit.
 - [ ] T2.4 Permission Gate and audit log.
 - [ ] T2.5 Auth and permission tests.
 
@@ -152,9 +152,9 @@ These are planned when Step 3 is done. They follow sections 7 to 10.
 
 # 13. CURRENT TASK AND NEXT TASK
 
-**Last completed:** T2.2, migrations and seeders: all 33 `schema.sql` tables (8 migrations, rollback works), 6 roles, 24 permission codes with a default matrix (teacher has `homework.manage`), 15 classes, 5 fee heads. Demo log-ins are seeded only when `APP_ENV=local`. `staff.nid` and `guardians.nid` are encrypted. 13 of 13 Pest tests pass.
+**Last completed:** T2.3, auth: `POST /auth/login` (web session cookie + CSRF, or bearer token with `device_name`), `/auth/me`, `/auth/logout`, `/auth/password`. Portal comes from the role, not the tab. Log-in limit 5 per username+IP and 20 per IP in 15 minutes. Argon2id passwords. 41 of 41 Pest tests pass; both flows checked on `php artisan serve` with curl.
 
-**Next task:** T2.3, auth endpoints and the login limit. Plan: `docs/plans/phase-2-api-foundation.md`, Task 3.
+**Next task:** T2.4, permission Gate and audit log. Plan: `docs/plans/phase-2-api-foundation.md`, Task 4.
 
 **Open issue:** React Router 8 warns that it requires Node above 22.22.0 (installed: 22.18.0). The build passes. Upgrade Node soon.
 
