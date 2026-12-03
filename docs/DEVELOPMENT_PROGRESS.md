@@ -4,7 +4,7 @@
 
 **Version:** 1.0
 **Last updated:** 3 December 2026
-**Current stage:** Step 3 in progress. T3.1 and T3.2 done (public read endpoints, admission and contact form posts). The next task is T3.3.
+**Current stage:** Step 3 done apart from the deferred deploy (T3.4). The website reads notices, teachers and the gallery from the API and posts its forms to it.
 **Governing specification:** `../rayhan-school-college-v3/` (old site and `backend/` design, reference only) and `docs/ARCHITECTURE.md`
 
 ---
@@ -66,9 +66,9 @@ Status: Not started. Detailed plan: `docs/plans/phase-1-website-port.md`.
 
 # 6. PHASE 3: PUBLIC API AND LAUNCH
 
-- [ ] Notices, teachers, gallery, vacancies endpoints (no phone, no NID).
-- [ ] Admission and contact forms saved, with honeypot and rate limit.
-- [ ] Website wired to the API.
+- [x] Notices, teachers, gallery, vacancies endpoints (no phone, no NID).
+- [x] Admission and contact forms saved, with honeypot and rate limit.
+- [x] Website wired to the API.
 - [ ] `docs/DEPLOYMENT.md` written and tested. (Deferred: no live deploy for now.)
 - [ ] Website live on cPanel with HTTPS. (Deferred.)
 
@@ -129,7 +129,7 @@ This file is the human dashboard. Claude updates it but does not read it in full
 
 - [x] T3.1 Public read endpoints with API Resources.
 - [x] T3.2 Admission and contact form endpoints.
-- [ ] T3.3 Wire the website to the API.
+- [x] T3.3 Wire the website to the API.
 - [ ] T3.4 Write `DEPLOYMENT.md` and deploy to cPanel. (Deferred until the user decides to go live.)
 
 ## Steps 4 to 7
@@ -152,9 +152,9 @@ These are planned when Step 3 is done. They follow sections 7 to 10.
 
 # 13. CURRENT TASK AND NEXT TASK
 
-**Last completed:** T3.2, `POST /admission-enquiries` and `POST /contact-messages`: validated (codes, Bangladeshi mobile normalised to 01XXXXXXXXX), honeypot `website`, 5 posts per 10 minutes per IP on a named limiter separate from page reads, 201 with no id. 147 of 147 Pest tests pass.
+**Last completed:** T3.3, website wired to the API. `WebsiteContentSeeder` imports 52 staff, 69 gallery items and 3 notices from `api/database/data/website-content.json` (made once by `tools/extract-content.mjs`). The teachers, gallery, notice and home pages render from the API, with the same JSON as the fallback; filters and lightbox still work. Admission and contact forms post to the API with CSRF and a honeypot. 151 Pest, 38 Vitest, visual diff 24 of 24 pass.
 
-**Next task:** T3.3, wire the website to the API (content import seeder first). Plan: `docs/plans/phase-3-public-api.md`, Task 3.
+**Next task:** plan Step 4 (portal core, section 7) with the user. T3.4 (deploy) stays deferred.
 
 **Open issue:** React Router 8 warns that it requires Node above 22.22.0 (installed: 22.18.0). The build passes. Upgrade Node soon.
 

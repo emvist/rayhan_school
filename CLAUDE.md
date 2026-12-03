@@ -1,6 +1,6 @@
 # Rayhan School & College rebuild
 
-**Next task:** T3.3, wire the website to the API (content import seeder first). Plan: `docs/plans/phase-3-public-api.md`, Task 3.
+**Next task:** plan Step 4 (portal core, section 7) with the user. T3.4 (deploy) stays deferred.
 
 ## Start of a session
 - Read only the next task's section of its plan, plus that plan's `## Global Constraints` section. Find both with grep, then read with offset/limit.

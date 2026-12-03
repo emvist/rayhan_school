@@ -70,9 +70,18 @@ Decisions (2026-12-03):
 
 ## Task 3 (T3.3): Wire the website to the API
 
-- [ ] `WebsiteContentSeeder`: a script reads the current teacher table (52 rows), gallery figures (69) and notices from the TSX pages and fills `staff`, `gallery_items` and `notices`. Runs again without duplicates.
-- [ ] `created_by` needs a user. Outside `local` no user is seeded, so the import uses the first Super Admin account, created by hand on the server before the import (written in `DEPLOYMENT.md`, T3.4). The seeder stops with a clear message when none exists.
-- [ ] The notice, teachers, gallery and home pages fetch from the API, keep the static markup as the fallback when the API fails, and keep the current filters.
+Decisions (2026-12-03):
+
+- **One content file:** `tools/extract-content.mjs` read the pages once into `api/database/data/website-content.json`. The seeder imports it, and the pages use it as their fallback. Do not re-run the extractor or `convert-site.mjs` over the edited pages.
+- **Staff in two languages:** new columns `staff.designation_bn` and `department_bn`; `TeacherResource` sends `designation_bn/en` and `department_bn/en`.
+- **Fallback:** the pages prerender the JSON snapshot. The API list replaces it only when the request succeeds and the list is not empty.
+- **The "Admit / Open" notice** is not dated, so it stays static text on the pages.
+- **Forms** post with `data-api-form="<path>"`; the options carry the API codes; the honeypot is an off-screen `website` input.
+
+- [x] `WebsiteContentSeeder`: a script reads the current teacher table (52 rows), gallery figures (69) and notices from the TSX pages and fills `staff`, `gallery_items` and `notices`. Runs again without duplicates.
+- [x] `created_by` needs a user. Outside `local` no user is seeded, so the import uses the first Super Admin account, created by hand on the server before the import (written in `DEPLOYMENT.md`, T3.4). The seeder stops with a clear message when none exists.
+- [x] The notice, teachers, gallery and home pages fetch from the API, keep the static markup as the fallback when the API fails, and keep the current filters.
+- [x] The admission and contact forms post to the API (CSRF cookie first) and show 422, 429 and network errors in both languages.
 
 ## Task 4 (T3.4): `DEPLOYMENT.md` and cPanel deploy
 

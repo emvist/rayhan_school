@@ -46,16 +46,64 @@ describe("initSiteBehaviors", () => {
     expect(document.querySelectorAll(".reveal.in").length).toBe(2);
   });
 
-  test("demo form shows the thank-you text, resets and stores nothing", () => {
-    document.body.innerHTML = '<form data-demo-form data-store="admissions"><input name="n" value="x"><p class="form-response"></p></form>';
-    cleanup = initSiteBehaviors(document.body, "en");
-    const form = document.querySelector("form")!;
-    const input = form.querySelector("input")!;
-    input.value = "typed";
-    form.dispatchEvent(new Event("submit", { cancelable: true }));
-    expect(form.querySelector(".form-response")!.textContent).toMatch(/^Thank you!/);
-    expect(input.value).toBe("x");
-    expect(localStorage.length).toBe(0);
+  describe("API forms", () => {
+    const flush = () => vi.runAllTimersAsync();
+    const setup = (lang: "bn" | "en") => {
+      document.cookie = "XSRF-TOKEN=tok%3D; path=/";
+      document.body.innerHTML =
+        '<form data-api-form="/contact-messages"><input name="name" value="x"><input name="phone">' +
+        '<input name="website"><button type="submit"></button><p class="form-response"></p></form>';
+      cleanup = initSiteBehaviors(document.body, lang);
+      const form = document.querySelector("form")!;
+      (form.elements.namedItem("name") as HTMLInputElement).value = " Rahim ";
+      return form;
+    };
+    const reply = (status: number, body: unknown) =>
+      vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(JSON.stringify(body), { status }));
+    afterEach(() => vi.restoreAllMocks());
+
+    test("posts trimmed, non-empty fields with the CSRF header, then thanks and resets", async () => {
+      const fetch = reply(201, { data: { status: "received" } });
+      const form = setup("en");
+      form.dispatchEvent(new Event("submit", { cancelable: true }));
+      await flush();
+
+      const [url, init] = fetch.mock.calls[0];
+      expect(url).toBe("/api/v1/contact-messages");
+      expect(JSON.parse(String(init!.body))).toEqual({ name: "Rahim" });
+      expect((init!.headers as Record<string, string>)["X-XSRF-TOKEN"]).toBe("tok=");
+      expect(form.querySelector(".form-response")!.textContent).toMatch(/^Thank you!/);
+      expect((form.elements.namedItem("name") as HTMLInputElement).value).toBe("x");
+      expect(localStorage.length).toBe(0);
+    });
+
+    test("marks the fields of a 422 and keeps the input", async () => {
+      reply(422, { error: { code: "validation_failed", message: "x", fields: { phone: ["Enter a mobile number like 01XXXXXXXXX."] } } });
+      const form = setup("en");
+      form.dispatchEvent(new Event("submit", { cancelable: true }));
+      await flush();
+
+      expect(form.querySelector('[name="phone"]')!.getAttribute("aria-invalid")).toBe("true");
+      expect(document.activeElement).toBe(form.querySelector('[name="phone"]'));
+      expect(form.querySelector(".form-response")!.textContent).toContain("01XXXXXXXXX");
+      expect((form.elements.namedItem("name") as HTMLInputElement).value).toBe(" Rahim ");
+      expect(form.querySelector("button")!.disabled).toBe(false);
+    });
+
+    test("explains 429 and network failure in Bangla", async () => {
+      reply(429, { error: { code: "too_many_requests", message: "x" } });
+      let form = setup("bn");
+      form.dispatchEvent(new Event("submit", { cancelable: true }));
+      await flush();
+      expect(form.querySelector(".form-response")!.textContent).toMatch(/^অনেকবার/);
+
+      cleanup();
+      vi.spyOn(globalThis, "fetch").mockRejectedValue(new TypeError("Failed to fetch"));
+      form = setup("bn");
+      form.dispatchEvent(new Event("submit", { cancelable: true }));
+      await flush();
+      expect(form.querySelector(".form-response")!.textContent).toMatch(/^পাঠানো যায়নি/);
+    });
   });
 
   test("teacher table search and filter", () => {
