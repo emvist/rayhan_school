@@ -18,8 +18,10 @@ it('sends only the public fields, never phone or NID', function () {
     Staff::factory()->create([
         'name_bn' => 'মোহাম্মদ আল-মামুন',
         'name_en' => 'Mohammad Al-Mamun',
-        'designation' => 'সহকারী অধ্যাপক',
-        'department' => 'গণিত',
+        'designation_bn' => 'সহকারী অধ্যাপক',
+        'designation' => 'Assistant Professor',
+        'department_bn' => 'গণিত',
+        'department' => 'Mathematics',
         'phone' => '01711223344',
         'nid' => '19901234567890123',
         'photo_path' => 'staff/mamun.jpg',
@@ -29,9 +31,10 @@ it('sends only the public fields, never phone or NID', function () {
     $response = $this->getJson('/api/v1/teachers')->assertOk();
     $item = $response->json('data.0');
 
-    expect(array_keys($item))->toBe(['id', 'name_bn', 'name_en', 'designation', 'department', 'qualification', 'training', 'group', 'photo_url'])
+    expect(array_keys($item))->toBe(['id', 'name_bn', 'name_en', 'designation_bn', 'designation_en', 'department_bn', 'department_en', 'qualification', 'training', 'group', 'photo_url'])
         ->and($item['name_bn'])->toBe('মোহাম্মদ আল-মামুন')
-        ->and($item['department'])->toBe('গণিত')
+        ->and($item['department_bn'])->toBe('গণিত')
+        ->and($item['designation_en'])->toBe('Assistant Professor')
         ->and($item['group'])->toBe('senior')
         ->and($item['photo_url'])->toEndWith('/storage/staff/mamun.jpg')
         ->and($response->getContent())->not->toContain('01711223344')
