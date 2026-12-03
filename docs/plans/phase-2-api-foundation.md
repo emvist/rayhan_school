@@ -46,6 +46,7 @@ rayhan/
 
 - `utf8mb4` everywhere: Bangla names must round-trip (T2.2 test).
 - The login limit counts per username **and** per IP: 5 failures in 15 minutes gives 429 (T2.3).
+- Log-in errors never reveal whether a username exists, its role, or that it is inactive: one 401 message for all (T2.3).
 - A web login must use the session cookie + CSRF, never a token stored in `localStorage` (T2.3).
 - Super Admin passes every Gate; any other role passes only codes in `role_permissions` (T2.4).
 - The audit log must not store passwords or tokens (T2.4).
@@ -83,8 +84,9 @@ rayhan/
 
 **Files:** `AuthController.php`, `UserResource.php`, `routes/api.php`, `config/cors.php`, `app/Providers/AppServiceProvider.php` (rate limiter).
 
-- [ ] Endpoints from `API.md`: `POST /auth/login` `{username, password, role}`, `POST /auth/logout`, `GET /auth/me` (user, role, permission codes), `POST /auth/password`. Web: session cookie after `GET /sanctum/csrf-cookie`. App: `device_name` in the body returns a bearer token.
-- [ ] Passwords: set `HASH_DRIVER=argon2id` (backend/README.md; PHP has `PASSWORD_ARGON2ID`). T2.2 seeds bcrypt, which `Hash::check` still accepts and `needsRehash` upgrades on login.
+- [ ] Endpoints from `API.md`: `POST /auth/login` `{username, password, role?}`, `POST /auth/logout`, `GET /auth/me` (user, role, permission codes), `POST /auth/password`. Web: session cookie after `GET /sanctum/csrf-cookie`. App: `device_name` in the body returns a bearer token.
+- [ ] Passwords: set `HASH_DRIVER=argon2id` (backend/README.md; PHP has `PASSWORD_ARGON2ID`). Laravel's `hashing.verify` rejects a bcrypt hash under the argon driver, so re-run `php artisan db:seed` after the switch: only the local demo users have bcrypt hashes.
+- [ ] Portal is chosen by the account's role, not by the log-in tab (user decision, 2026-12-03). The page keeps its 3 tabs (Student, Admin, Super Admin) for the design; the tab only changes the label and demo hint. The API accepts `role` but ignores it, so a wrong tab is not a failed log-in and does not count toward the limit. `/auth/login` and `/auth/me` return `portal`: `student` → `student`; `admin`, `teacher`, `accountant` → `admin` (menus follow permission codes); `superadmin` → `superadmin`. `guardian` log-in is refused (same 401 as a wrong password) until guardian log-in is switched on. An inactive user (`is_active = false`) gets the same 401.
 - [ ] Login limit: 5 failures per 15 minutes per username and per IP, recorded in `login_attempts`; the 6th try returns 429.
 - [ ] `must_change_password` users can only call `/auth/password`, `/auth/me` and `/auth/logout`.
 - [ ] `POST /auth/forgot` (SMS OTP) waits for `SmsService` in a later phase.
