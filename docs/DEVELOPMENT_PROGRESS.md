@@ -4,7 +4,7 @@
 
 **Version:** 1.0
 **Last updated:** 3 December 2026
-**Current stage:** Step 1 done (T1.7 deferred to launch). The next task is T2.1, after the Step 2 plan is written.
+**Current stage:** Step 2 in progress. T2.1 done (`api/` on Laravel 13.45, MySQL `rayhan_school`). The next task is T2.2. Plan: `docs/plans/phase-2-api-foundation.md`.
 **Governing specification:** `../rayhan-school-college-v3/` (old site and `backend/` design, reference only) and `docs/ARCHITECTURE.md`
 
 ---
@@ -119,7 +119,7 @@ This file is the human dashboard. Claude updates it but does not read it in full
 
 ## Step 2: API foundation (Phase 2)
 
-- [ ] T2.1 Scaffold `api/` (Laravel 13, Sanctum, Pest) on local MySQL.
+- [x] T2.1 Scaffold `api/` (Laravel 13, Sanctum, Pest) on local MySQL.
 - [ ] T2.2 Migrations and seeders from `schema.sql`.
 - [ ] T2.3 Auth endpoints and the login limit.
 - [ ] T2.4 Permission Gate and audit log.
@@ -152,9 +152,9 @@ These are planned when Step 3 is done. They follow sections 7 to 10.
 
 # 13. CURRENT TASK AND NEXT TASK
 
-**Last completed:** T1.6, visual diff (`tools/visual-diff.mjs`): 68 of 68 rows PASS at 0.00% (34 pages at 1280 and 375). Fixed: the mobile quick bar (`nav.mobile-bar`) was missing, now `MobileBarBn/En` in `SiteLayout`.
+**Last completed:** T2.1, `api/` scaffold: Laravel 13.45, Sanctum 4, Pest 4 on MySQL 8.0.30 (`rayhan_school`, tests on `rayhan_school_test`). `GET /api/v1/health` works, and every API error uses the error shape. 5 of 5 Pest tests pass.
 
-**Next task:** T2.1, scaffold `api/` (Laravel 13, Sanctum, Pest) on local MySQL. First write the Step 2 plan in `docs/plans/` and verify MySQL.
+**Next task:** T2.2, migrations and seeders from `schema.sql` (33 tables). Plan: `docs/plans/phase-2-api-foundation.md`, Task 2.
 
 **Open issue:** React Router 8 warns that it requires Node above 22.22.0 (installed: 22.18.0). The build passes. Upgrade Node soon.
 

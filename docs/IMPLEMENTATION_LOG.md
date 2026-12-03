@@ -95,3 +95,15 @@ Entry format:
 - Fix: `tools/convert-site.mjs` now also extracts `nav.mobile-bar` into `MobileBarBn.tsx` and `MobileBarEn.tsx` (the bar is identical on all 17 pages of each language). `SiteLayout` renders it after the footer. The regenerated pages were unchanged.
 - Final run: 68 of 68 PASS, every row 0.00%. `tsc` and `npm run build` are clean.
 - Step 1 is done. T1.7 (redirects) stays deferred to launch.
+
+## T2.1: Scaffold `api/` (2026-12-03)
+
+- Wrote `docs/plans/phase-2-api-foundation.md` (Step 2 plan, tasks T2.1 to T2.5).
+- MySQL 8.0.30 (Laragon) verified. The user made `rayhan_school`; added `rayhan_school_test`. Both are `utf8mb4_unicode_ci`.
+- `composer create-project laravel/laravel:^13.0 api` gave Laravel 13.45.0. `.env` and `.env.example` use MySQL; session, cache and queue use the `database` driver. `database/database.sqlite` removed. `.env.example` has no password.
+- `php artisan install:api` added Sanctum 4 and the `personal_access_tokens` migration. `HasApiTokens` added to `User`.
+- PHPUnit swapped for Pest 4 with `pest-plugin-laravel`. `pest --init` hangs on its interactive prompt after writing `tests/Pest.php`, so it was stopped there.
+- `bootstrap/app.php`: API prefix `api/v1`, `statefulApi()`, and one renderer that turns every `api/*` exception into `{ "error": { "code", "message" } }` (422 adds `fields`; 500 hides the detail).
+- `routes/api.php`: `GET /health` returns `{"status":"ok"}`. `phpunit.xml` uses MySQL `rayhan_school_test`, not SQLite.
+- `tests/Feature/HealthTest.php`: health, 404 shape, 405, hidden 500, MySQL test DB. `php artisan test`: 5 of 5 pass. Example tests removed.
+- Laravel Boost (suggested by the skeleton's `api/CLAUDE.md`) was not installed: no task needs it.
